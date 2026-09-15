@@ -52,7 +52,7 @@ body {
     height: 160px;
     min-width: 160px;
     overflow: hidden;
-    border-radius: 50%;
+    border-radius: 100px;
     border: 5px solid white;
 }
 
@@ -295,38 +295,4 @@ table tr:hover {
 
 .footer p {
     margin: 3px;
-}
-
-
-/* =====================================================
-   DISEÑO RESPONSIVO
-   ===================================================== */
-
-/* Tablets */
-@media (max-width: 768px) {
-
-    .cv {
-        width: 95%;
-        margin: 20px auto;
-    }
-
-    .encabezado {
-        flex-direction: column;
-        text-align: center;
-        padding: 30px 20px;
-    }
-
-    .datos-contacto {
-        justify-content: center;
-    }
-
-    .seccion {
-        padding: 25px 20px;
-    }
-
-    .competencias,
-    .idiomas {
-        grid-template-columns: 1fr;
-    }
-
 }
