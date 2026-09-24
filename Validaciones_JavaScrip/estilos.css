@@ -1,0 +1,187 @@
+/* Configuración general */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #dbeafe, #eff6ff);
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+}
+
+/* Contenedor principal */
+.contenedor {
+    width: 100%;
+    max-width: 600px;
+    background-color: white;
+
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+
+    overflow: hidden;
+}
+
+/* Encabezado */
+.encabezado {
+    background: #2563eb;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+.encabezado h1 {
+    margin-bottom: 8px;
+    font-size: 28px;
+}
+
+.encabezado p {
+    font-size: 15px;
+}
+
+/* Formulario */
+form {
+    padding: 30px;
+}
+
+/* Campos */
+.campo {
+    position: relative;
+    margin-bottom: 22px;
+}
+
+.campo label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #1f2937;
+}
+
+/* Inputs */
+.campo input {
+    width: 100%;
+    padding: 12px 14px;
+
+    border: 2px solid #d1d5db;
+    border-radius: 8px;
+
+    font-size: 15px;
+    outline: none;
+
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.campo input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Input válido */
+.campo input.valido {
+    border-color: #16a34a;
+}
+
+/* Input inválido */
+.campo input.invalido {
+    border-color: #dc2626;
+}
+
+/* Mensajes de error */
+.error {
+    display: block;
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 5px;
+    min-height: 16px;
+}
+
+/* Contadores */
+.contador {
+    display: block;
+    text-align: right;
+    color: #6b7280;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* Botones */
+.botones {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.botones button {
+    flex: 1;
+    padding: 13px;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.botones button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+/* Botón registrar */
+.btn-registrar {
+    background-color: #2563eb;
+    color: white;
+}
+
+/* Botón limpiar */
+.btn-limpiar {
+    background-color: #6b7280;
+    color: white;
+}
+
+/* Mensaje de éxito */
+.mensaje-exito {
+    display: none;
+
+    margin-top: 20px;
+    padding: 14px;
+
+    border-radius: 8px;
+
+    background-color: #dcfce7;
+    color: #166534;
+
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Diseño para celulares */
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .encabezado h1 {
+        font-size: 23px;
+    }
+
+    form {
+        padding: 20px;
+    }
+
+    .botones {
+        flex-direction: column;
+    }
+}
