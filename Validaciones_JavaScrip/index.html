@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Clientes</title>
+
+    <!-- Archivo CSS -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <div class="contenedor">
+        
+        <div class="encabezado">
+            <h1>Registro de Clientes</h1>
+            <p>Ingrese los datos del cliente</p>
+        </div>
+
+        <form id="formularioCliente">
+
+            <!-- Cédula -->
+            <div class="campo">
+                <label for="cedula">Cédula:</label>
+                <input 
+                    type="text" 
+                    id="cedula" 
+                    name="cedula"
+                    maxlength="10"
+                    placeholder="Ingrese 10 dígitos"
+                >
+                <span class="error" id="errorCedula"></span>
+            </div>
+
+            <!-- Nombre -->
+            <div class="campo">
+                <label for="nombre">Nombre:</label>
+                <input 
+                    type="text" 
+                    id="nombre" 
+                    name="nombre"
+                    maxlength="30"
+                    placeholder="Ingrese el nombre completo"
+                >
+                <span class="contador" id="contadorNombre">0/30</span>
+                <span class="error" id="errorNombre"></span>
+            </div>
+
+            <!-- Dirección -->
+            <div class="campo">
+                <label for="direccion">Dirección:</label>
+                <input 
+                    type="text" 
+                    id="direccion" 
+                    name="direccion"
+                    maxlength="50"
+                    placeholder="Ingrese la dirección"
+                >
+                <span class="contador" id="contadorDireccion">0/50</span>
+                <span class="error" id="errorDireccion"></span>
+            </div>
+
+            <!-- Teléfono -->
+            <div class="campo">
+                <label for="telefono">Teléfono celular:</label>
+                <input 
+                    type="text" 
+                    id="telefono" 
+                    name="telefono"
+                    maxlength="10"
+                    placeholder="Ingrese 10 dígitos"
+                >
+                <span class="error" id="errorTelefono"></span>
+            </div>
+
+            <!-- Correo -->
+            <div class="campo">
+                <label for="correo">Correo electrónico:</label>
+                <input 
+                    type="email" 
+                    id="correo" 
+                    name="correo"
+                    placeholder="ejemplo@correo.com"
+                >
+                <span class="error" id="errorCorreo"></span>
+            </div>
+
+            <!-- Botones -->
+            <div class="botones">
+                <button type="submit" class="btn-registrar">
+                    Registrar cliente
+                </button>
+
+                <button type="reset" class="btn-limpiar" id="btnLimpiar">
+                    Limpiar
+                </button>
+            </div>
+
+            <!-- Mensaje de éxito -->
+            <div id="mensajeExito" class="mensaje-exito"></div>
+
+        </form>
+    </div>
+
+    <!-- Archivo JavaScript -->
+    <script src="validaciones.js"></script>
+
+</body>
+</html>
