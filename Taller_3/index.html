@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operaciones Matemáticas</title>
+
+    <!-- Enlace al archivo CSS -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <h1>Operaciones Matemáticas</h1>
+
+        <p>
+            Ingrese dos números para realizar las cinco operaciones
+            matemáticas mediante un bucle de 5 iteraciones.
+        </p>
+
+        <!-- Entrada del primer número -->
+        <label for="numero1">Primer número:</label>
+        <input type="number" id="numero1" placeholder="Ingrese el primer número">
+
+        <!-- Entrada del segundo número -->
+        <label for="numero2">Segundo número:</label>
+        <input type="number" id="numero2" placeholder="Ingrese el segundo número">
+
+        <!-- Botón para ejecutar las operaciones -->
+        <button onclick="realizarOperaciones()">Calcular</button>
+
+        <!-- Área donde aparecerán los resultados -->
+        <div id="resultados"></div>
+
+    </div>
+
+    <!-- Enlace al archivo JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
