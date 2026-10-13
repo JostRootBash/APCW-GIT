@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gestor de tareas académicas con almacenamiento local y exportación JSON/XML.">
+  <title>Taller 4: Gestor de Tareas Académicas</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="aplicacion.js" defer></script>
+</head>
+<body>
+  <main class="contenedor">
+    <header class="encabezado">
+      <p class="etiqueta">TALLER 4 · FORMATOS SEMIESTRUCTURADOS</p>
+      <h1>Gestor de Tareas Académicas</h1>
+      <p class="subtitulo">Organiza tus actividades y exporta tus datos a JSON o XML.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="titulo-formulario">
+      <h2 id="titulo-formulario">Registrar una tarea</h2>
+      <form id="formulario-tareas">
+        <label for="titulo-tarea">Título</label>
+        <input type="text" id="titulo-tarea" name="titulo" maxlength="120"
+               placeholder="Ej. Investigar formatos JSON" required>
+
+        <label for="descripcion-tarea">Descripción</label>
+        <textarea id="descripcion-tarea" name="descripcion" rows="4" maxlength="1000"
+                  placeholder="Describe lo que debes realizar..." required></textarea>
+
+        <button type="submit" class="btn-principal">Agregar tarea</button>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-exportacion">
+      <h2 id="titulo-exportacion">Exportación de datos</h2>
+      <p class="ayuda">Descarga una copia de tus tareas en el formato que necesites.</p>
+      <div class="acciones-datos">
+        <button type="button" id="btn-exportar-json" class="btn-secundario">Exportar a JSON</button>
+        <button type="button" id="btn-exportar-xml" class="btn-secundario">Exportar a XML</button>
+      </div>
+      <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="titulo-lista">
+      <div class="titulo-lista">
+        <h2 id="titulo-lista">Mis tareas</h2>
+        <span id="contador-tareas" class="contador">0 tareas</span>
+      </div>
+      <ul id="lista-tareas" class="lista-tareas"></ul>
+      <p id="estado-vacio" class="estado-vacio">Todavía no hay tareas. Agrega la primera usando el formulario.</p>
+    </section>
+
+    <footer>
+      <p>Práctica de HTML5, CSS3, JavaScript ES6, LocalStorage, JSON y XML.</p>
+    </footer>
+  </main>
+</body>
+</html>
