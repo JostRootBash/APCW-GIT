@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Prototipo académico ULEAM" name="description" />
+    <title>
+        Explorar la comunidad científica | ULEAM
+    </title>
+    <link href="../styles/main.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div>
+                <div class="brand">
+                    ULEAM
+                    <small>
+                        Universidad Laica Eloy Alfaro
+                        <br />
+                        de Manabí
+                    </small>
+                </div>
+                <p class="hint" style="margin-top:25px">
+                    Gestión de Publicaciones
+                    <br />
+                    Científicas
+                </p>
+            </div>
+            <div>
+                <p class="side-label">
+                    ESPACIO ACADÉMICO
+                </p>
+                <nav aria-label="Navegación principal" class="nav">
+                    <a class="" href="inicio.html">
+                        <span aria-hidden="true">
+                            ⌂
+                        </span>
+                        Inicio
+                    </a>
+                    <a class="" href="publicaciones.html">
+                        <span aria-hidden="true">
+                            ▤
+                        </span>
+                        Publicaciones
+                    </a>
+                    <a class="" href="nueva-publicacion.html">
+                        <span aria-hidden="true">
+                            ⊕
+                        </span>
+                        Nueva publicación
+                    </a>
+                    <a class="active" href="explorar.html">
+                        <span aria-hidden="true">
+                            ⌕
+                        </span>
+                        Explorar
+                    </a>
+                    <a class="" href="investigadores.html">
+                        <span aria-hidden="true">
+                            ♙
+                        </span>
+                        Investigadores
+                    </a>
+                    <a class="" href="reportes.html">
+                        <span aria-hidden="true">
+                            ▥
+                        </span>
+                        Reportes
+                    </a>
+                    <a class="" href="cuenta.html">
+                        <span aria-hidden="true">
+                            ⚙
+                        </span>
+                        Cuenta
+                    </a>
+                </nav>
+            </div>
+            <div class="side-bottom">
+                <div class="card">
+                    ¿Necesitas ayuda?
+                    <p>
+                        investigacion@uleam.edu.ec
+                    </p>
+                </div>
+                <p>
+                    <a href="#" id="logout">
+                        ⇥ Cerrar sesión
+                    </a>
+                </p>
+            </div>
+        </aside>
+        <div>
+            <header class="topbar">
+                <button aria-label="Abrir menú" class="btn mobile-toggle" id="menu">
+                    ☰
+                </button>
+                <span>
+                    Sistema de Gestión de Publicaciones Científicas – ULEAM　 ›　 Explorar la comunidad científica
+                </span>
+                <div class="profile">
+                    <span class="avatar session-avatar">
+                        U
+                    </span>
+                    <div>
+                        <b class="session-name">
+                            Usuario
+                        </b>
+                        <small class="session-role" style="display:block;color:#89949a">
+                            Investigador/a
+                        </small>
+                    </div>
+                </div>
+            </header>
+            <main>
+                <div class="heading">
+                    <div>
+                        <h1>
+                            Explorar la comunidad científica
+                        </h1>
+                        <p>
+                            Descubre publicaciones de otros docentes e investigadores.
+                        </p>
+                    </div>
+                </div>
+                <section class="card">
+                    <div class="toolbar">
+                        <input aria-label="Buscar en la comunidad" id="q"
+                            placeholder="Buscar artículos e investigadores…" />
+                        <select aria-label="Área" id="area">
+                            <option value="">
+                                Todas las áreas
+                            </option>
+                            <option>
+                                Tecnología
+                            </option>
+                            <option>
+                                Salud
+                            </option>
+                            <option>
+                                Educación
+                            </option>
+                            <option>
+                                Ambiente
+                            </option>
+                        </select>
+                    </div>
+                    <div class="tabs">
+                        <button class="active" data-tab="todos">
+                            Todos
+                        </button>
+                        <button data-tab="articulos">
+                            Artículos
+                        </button>
+                        <button data-tab="investigadores">
+                            Investigadores
+                        </button>
+                    </div>
+                </section>
+                <div class="two">
+                    <section id="articles">
+                        <h2>
+                            Artículos
+                        </h2>
+                        <div id="articleResults">
+                        </div>
+                    </section>
+                    <aside id="people">
+                        <h2>
+                            Investigadores
+                        </h2>
+                        <div id="peopleResults">
+                        </div>
+                    </aside>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="../scripts/data.js">
+    </script>
+    <script src="../scripts/common.js">
+    </script>
+    <script src="../scripts/explorar.js">
+    </script>
+</body>
+
+</html>

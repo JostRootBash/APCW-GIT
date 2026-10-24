@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Prototipo académico de gestión de publicaciones científicas ULEAM" name="description" />
+    <title>
+        Iniciar sesión | ULEAM
+    </title>
+    <link href="styles/main.css" rel="stylesheet" />
+</head>
+
+<body data-page="login">
+    <div class="auth">
+        <section class="auth-left">
+            <div class="brand">
+                ULEAM
+                <small>
+                    Universidad Laica Eloy Alfaro de Manabí
+                </small>
+            </div>
+            <h1>
+                El conocimiento crece
+                <br />
+                cuando se comparte.
+            </h1>
+            <p>
+                Un espacio para visibilizar la producción científica de nuestra comunidad universitaria.
+            </p>
+            <p class="hint" style="margin-top:40px">
+                Manta, Manabí · Ecuador
+            </p>
+        </section>
+        <section class="auth-right">
+            <div class="auth-box">
+                <p style="color:var(--green)">
+                    ♧ PORTAL ACADÉMICO ULEAM
+                </p>
+                <h1>
+                    Gestión de Publicaciones Científicas
+                </h1>
+                <p class="hint">
+                    Bienvenido. Ingresa con tu cuenta institucional.
+                </p>
+                <form id="loginForm">
+                    <div class="field">
+                        <label for="email">
+                            Correo institucional
+                        </label>
+                        <input id="email" placeholder="usuario@uleam.edu.ec" required="" type="email" />
+                    </div>
+                    <div class="field">
+                        <label for="password">
+                            Contraseña
+                        </label>
+                        <input id="password" minlength="8" required="" type="password" />
+                    </div>
+                    <p>
+                        <button class="btn" id="togglePassword" type="button">
+                            Mostrar / ocultar contraseña
+                        </button>
+                    </p>
+                    <label class="check">
+                        <input id="remember" type="checkbox" />
+                        Recordar sesión (cookie de demostración)
+                    </label>
+                    <p>
+                        <button class="btn primary" type="submit">
+                            Iniciar sesión
+                        </button>
+                    </p>
+                </form>
+                <div class="auth-links">
+                    <a href="pages/registro.html">
+                        Crear cuenta
+                    </a>
+                    <button class="btn" id="demo">
+                        Entrar en modo demostración
+                    </button>
+                    <p class="hint">
+                        Acceso académico de demostración. No conectado a sistemas oficiales de la ULEAM.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="scripts/data.js">
+    </script>
+    <script src="scripts/common.js">
+    </script>
+    <script src="scripts/auth.js">
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (document.body.dataset.page === "login") {
+                auth();
+            } else if (document.body.dataset.page === "registro") {
+                register();
+            }
+        });
+    </script>
+</body>
+
+</html>

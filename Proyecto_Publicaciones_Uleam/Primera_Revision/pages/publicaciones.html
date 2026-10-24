@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Prototipo académico ULEAM" name="description" />
+    <title>
+        Publicaciones | ULEAM
+    </title>
+    <link href="../styles/main.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div>
+                <div class="brand">
+                    ULEAM
+                    <small>
+                        Universidad Laica Eloy Alfaro
+                        <br />
+                        de Manabí
+                    </small>
+                </div>
+                <p class="hint" style="margin-top:25px">
+                    Gestión de Publicaciones
+                    <br />
+                    Científicas
+                </p>
+            </div>
+            <div>
+                <p class="side-label">
+                    ESPACIO ACADÉMICO
+                </p>
+                <nav aria-label="Navegación principal" class="nav">
+                    <a class="" href="inicio.html">
+                        <span aria-hidden="true">
+                            ⌂
+                        </span>
+                        Inicio
+                    </a>
+                    <a class="active" href="publicaciones.html">
+                        <span aria-hidden="true">
+                            ▤
+                        </span>
+                        Publicaciones
+                    </a>
+                    <a class="" href="nueva-publicacion.html">
+                        <span aria-hidden="true">
+                            ⊕
+                        </span>
+                        Nueva publicación
+                    </a>
+                    <a class="" href="explorar.html">
+                        <span aria-hidden="true">
+                            ⌕
+                        </span>
+                        Explorar
+                    </a>
+                    <a class="" href="investigadores.html">
+                        <span aria-hidden="true">
+                            ♙
+                        </span>
+                        Investigadores
+                    </a>
+                    <a class="" href="reportes.html">
+                        <span aria-hidden="true">
+                            ▥
+                        </span>
+                        Reportes
+                    </a>
+                    <a class="" href="cuenta.html">
+                        <span aria-hidden="true">
+                            ⚙
+                        </span>
+                        Cuenta
+                    </a>
+                </nav>
+            </div>
+            <div class="side-bottom">
+                <div class="card">
+                    ¿Necesitas ayuda?
+                    <p>
+                        investigacion@uleam.edu.ec
+                    </p>
+                </div>
+                <p>
+                    <a href="#" id="logout">
+                        ⇥ Cerrar sesión
+                    </a>
+                </p>
+            </div>
+        </aside>
+        <div>
+            <header class="topbar">
+                <button aria-label="Abrir menú" class="btn mobile-toggle" id="menu">
+                    ☰
+                </button>
+                <span>
+                    Sistema de Gestión de Publicaciones Científicas – ULEAM　 ›　 Publicaciones
+                </span>
+                <div class="profile">
+                    <span class="avatar session-avatar">
+                        U
+                    </span>
+                    <div>
+                        <b class="session-name">
+                            Usuario
+                        </b>
+                        <small class="session-role" style="display:block;color:#89949a">
+                            Investigador/a
+                        </small>
+                    </div>
+                </div>
+            </header>
+            <main>
+                <div class="heading">
+                    <div>
+                        <h1>
+                            Publicaciones
+                        </h1>
+                        <p>
+                            Consulta, organiza y da seguimiento a la producción científica institucional.
+                        </p>
+                    </div>
+                    <a class="btn primary" href="nueva-publicacion.html">
+                        ＋ Nueva publicación
+                    </a>
+                </div>
+                <section class="card">
+                    <div class="toolbar">
+                        <input aria-label="Buscar publicaciones" id="search"
+                            placeholder="Buscar por título, autor o DOI…" />
+                        <select aria-label="Año" id="year">
+                            <option value="">
+                                Todos los años
+                            </option>
+                            <option>
+                                2026
+                            </option>
+                            <option>
+                                2025
+                            </option>
+                            <option>
+                                2024
+                            </option>
+                            <option>
+                                2023
+                            </option>
+                            <option>
+                                2022
+                            </option>
+                            <option>
+                                2021
+                            </option>
+                        </select>
+                        <select aria-label="Área" id="area">
+                            <option value="">
+                                Todas las áreas
+                            </option>
+                            <option>
+                                Tecnología
+                            </option>
+                            <option>
+                                Salud
+                            </option>
+                            <option>
+                                Educación
+                            </option>
+                            <option>
+                                Ambiente
+                            </option>
+                        </select>
+                        <select aria-label="Estado" id="status">
+                            <option value="">
+                                Todos los estados
+                            </option>
+                            <option>
+                                Aprobada
+                            </option>
+                            <option>
+                                En revisión
+                            </option>
+                            <option>
+                                Observada
+                            </option>
+                        </select>
+                    </div>
+                    <div class="tabs" id="tabs">
+                    </div>
+                    <div class="tablewrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>
+                                        Título
+                                    </th>
+                                    <th>
+                                        Autor
+                                    </th>
+                                    <th>
+                                        Área
+                                    </th>
+                                    <th>
+                                        Fecha
+                                    </th>
+                                    <th>
+                                        Estado
+                                    </th>
+                                    <th>
+                                        Acciones
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="rows">
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="hint" id="count">
+                    </p>
+                </section>
+            </main>
+        </div>
+    </div>
+    <script src="../scripts/data.js">
+    </script>
+    <script src="../scripts/common.js">
+    </script>
+    <script src="../scripts/publicaciones.js">
+    </script>
+</body>
+
+</html>

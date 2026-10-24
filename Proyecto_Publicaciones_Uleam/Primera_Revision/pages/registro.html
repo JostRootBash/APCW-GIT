@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Prototipo académico de gestión de publicaciones científicas ULEAM" name="description" />
+    <title>
+        Registro | ULEAM
+    </title>
+    <link href="../styles/main.css" rel="stylesheet" />
+</head>
+
+<body data-page="registro">
+    <div class="auth">
+        <section class="auth-left">
+            <div class="brand">
+                ULEAM
+                <small>
+                    Universidad Laica Eloy Alfaro de Manabí
+                </small>
+            </div>
+            <h1>
+                El conocimiento crece
+                <br />
+                cuando se comparte.
+            </h1>
+            <p>
+                Investigación · Innovación · Conocimiento
+            </p>
+        </section>
+        <section class="auth-right">
+            <div class="auth-box" style="max-width:580px">
+                <p style="color:var(--green)">
+                    ♧ PORTAL ACADÉMICO ULEAM
+                </p>
+                <h1>
+                    Crea tu cuenta institucional
+                </h1>
+                <p class="hint">
+                    Completa tus datos personales y académicos.
+                </p>
+                <form id="registerForm">
+                    <div class="formgrid">
+                        <div class="field">
+                            <label>
+                                Nombres *
+                            </label>
+                            <input name="nombres" required="" />
+                        </div>
+                        <div class="field">
+                            <label>
+                                Apellidos *
+                            </label>
+                            <input name="apellidos" required="" />
+                        </div>
+                        <div class="field">
+                            <label>
+                                Cédula o identificación *
+                            </label>
+                            <input maxlength="10" name="cedula" pattern="[0-9]{10}" required="" title="10 dígitos" />
+                        </div>
+                        <div class="field">
+                            <label>
+                                Vinculación *
+                            </label>
+                            <select name="vinculacion">
+                                <option>
+                                    Estudiante
+                                </option>
+                                <option>
+                                    Docente
+                                </option>
+                                <option>
+                                    Investigador/a
+                                </option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>
+                                Facultad *
+                            </label>
+                            <select name="facultad">
+                                <option>
+                                    FCVT
+                                </option>
+                                <option>
+                                    FCS
+                                </option>
+                                <option>
+                                    FTH
+                                </option>
+                                <option>
+                                    Otra
+                                </option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label>
+                                Área de investigación *
+                            </label>
+                            <select name="area">
+                                <option>
+                                    Tecnología
+                                </option>
+                                <option>
+                                    Salud
+                                </option>
+                                <option>
+                                    Educación
+                                </option>
+                                <option>
+                                    Ambiente
+                                </option>
+                            </select>
+                        </div>
+                        <div class="field full">
+                            <label>
+                                Correo institucional *
+                            </label>
+                            <input name="correo" placeholder="usuario@live.uleam.edu.ec" required="" type="email" />
+                            <p class="hint">
+                                Solo se acepta correo institucional de ULEAM.
+                            </p>
+                        </div>
+                        <div class="field">
+                            <label>
+                                Contraseña *
+                            </label>
+                            <input minlength="8" name="password" required="" type="password" />
+                        </div>
+                        <div class="field">
+                            <label>
+                                Confirmar contraseña *
+                            </label>
+                            <input name="confirmar" required="" type="password" />
+                        </div>
+                    </div>
+                    <p class="hint">
+                        Mínimo 8 caracteres, una mayúscula, una minúscula y un número.
+                    </p>
+                    <label class="check">
+                        <input name="terminos" required="" type="checkbox" value="si" />
+                        Acepto los términos de uso de este prototipo académico.
+                    </label>
+                    <p>
+                        <button class="btn primary">
+                            Crear cuenta
+                        </button>
+                    </p>
+                </form>
+                <div class="auth-links">
+                    <a href="../index.html">
+                        ¿Ya tienes una cuenta? Iniciar sesión
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="../scripts/data.js">
+    </script>
+    <script src="../scripts/common.js">
+    </script>
+    <script src="../scripts/auth.js">
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (document.body.dataset.page === "login") {
+                auth();
+            } else if (document.body.dataset.page === "registro") {
+                register();
+            }
+        });
+    </script>
+</body>
+
+</html>

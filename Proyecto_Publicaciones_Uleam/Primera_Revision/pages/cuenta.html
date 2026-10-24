@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+      <meta charset="utf-8" />
+      <meta content="width=device-width, initial-scale=1" name="viewport" />
+      <meta content="Prototipo académico ULEAM" name="description" />
+      <title>
+            Configuración de cuenta | ULEAM
+      </title>
+      <link href="../styles/main.css" rel="stylesheet" />
+</head>
+
+<body>
+      <div class="layout">
+            <aside class="sidebar" id="sidebar">
+                  <div>
+                        <div class="brand">
+                              ULEAM
+                              <small>
+                                    Universidad Laica Eloy Alfaro
+                                    <br />
+                                    de Manabí
+                              </small>
+                        </div>
+                        <p class="hint" style="margin-top:25px">
+                              Gestión de Publicaciones
+                              <br />
+                              Científicas
+                        </p>
+                  </div>
+                  <div>
+                        <p class="side-label">
+                              ESPACIO ACADÉMICO
+                        </p>
+                        <nav aria-label="Navegación principal" class="nav">
+                              <a class="" href="inicio.html">
+                                    <span aria-hidden="true">
+                                          ⌂
+                                    </span>
+                                    Inicio
+                              </a>
+                              <a class="" href="publicaciones.html">
+                                    <span aria-hidden="true">
+                                          ▤
+                                    </span>
+                                    Publicaciones
+                              </a>
+                              <a class="" href="nueva-publicacion.html">
+                                    <span aria-hidden="true">
+                                          ⊕
+                                    </span>
+                                    Nueva publicación
+                              </a>
+                              <a class="" href="explorar.html">
+                                    <span aria-hidden="true">
+                                          ⌕
+                                    </span>
+                                    Explorar
+                              </a>
+                              <a class="" href="investigadores.html">
+                                    <span aria-hidden="true">
+                                          ♙
+                                    </span>
+                                    Investigadores
+                              </a>
+                              <a class="" href="reportes.html">
+                                    <span aria-hidden="true">
+                                          ▥
+                                    </span>
+                                    Reportes
+                              </a>
+                              <a class="active" href="cuenta.html">
+                                    <span aria-hidden="true">
+                                          ⚙
+                                    </span>
+                                    Cuenta
+                              </a>
+                        </nav>
+                  </div>
+                  <div class="side-bottom">
+                        <div class="card">
+                              ¿Necesitas ayuda?
+                              <p>
+                                    investigacion@uleam.edu.ec
+                              </p>
+                        </div>
+                        <p>
+                              <a href="#" id="logout">
+                                    ⇥ Cerrar sesión
+                              </a>
+                        </p>
+                  </div>
+            </aside>
+            <div>
+                  <header class="topbar">
+                        <button aria-label="Abrir menú" class="btn mobile-toggle" id="menu">
+                              ☰
+                        </button>
+                        <span>
+                              Sistema de Gestión de Publicaciones Científicas – ULEAM　 ›　 Configuración de cuenta
+                        </span>
+                        <div class="profile">
+                              <span class="avatar session-avatar">
+                                    U
+                              </span>
+                              <div>
+                                    <b class="session-name">
+                                          Usuario
+                                    </b>
+                                    <small class="session-role" style="display:block;color:#89949a">
+                                          Investigador/a
+                                    </small>
+                              </div>
+                        </div>
+                  </header>
+                  <main>
+                        <div class="heading">
+                              <div>
+                                    <h1>
+                                          Configuración de cuenta
+                                    </h1>
+                                    <p>
+                                          Mantén tu información actualizada y gestiona tus preferencias.
+                                    </p>
+                              </div>
+                        </div>
+                        <form id="accountForm">
+                              <div class="split">
+                                    <div>
+                                          <section class="card">
+                                                <h2>
+                                                      Perfil personal
+                                                </h2>
+                                                <div class="formgrid">
+                                                      <div class="field">
+                                                            <label for="nombres">
+                                                                  Nombres
+                                                            </label>
+                                                            <input id="nombres" name="nombres" required=""
+                                                                  type="text" />
+                                                      </div>
+                                                      <div class="field">
+                                                            <label for="apellidos">
+                                                                  Apellidos
+                                                            </label>
+                                                            <input id="apellidos" name="apellidos" required=""
+                                                                  type="text" />
+                                                      </div>
+                                                </div>
+                                          </section>
+                                          <section class="card" style="margin-top:18px">
+                                                <h2>
+                                                      Información académica
+                                                </h2>
+                                                <div class="formgrid">
+                                                      <div class="field">
+                                                            <label for="facultad">
+                                                                  Facultad
+                                                            </label>
+                                                            <select id="facultad" name="facultad">
+                                                                  <option value="FCVT">
+                                                                        FCVT
+                                                                  </option>
+                                                                  <option value="FCS">
+                                                                        FCS
+                                                                  </option>
+                                                                  <option value="FTH">
+                                                                        FTH
+                                                                  </option>
+                                                                  <option value="Otra">
+                                                                        Otra
+                                                                  </option>
+                                                            </select>
+                                                      </div>
+                                                      <div class="field">
+                                                            <label for="area">
+                                                                  Área de investigación
+                                                            </label>
+                                                            <select id="area" name="area">
+                                                                  <option value="Tecnología">
+                                                                        Tecnología
+                                                                  </option>
+                                                                  <option value="Salud">
+                                                                        Salud
+                                                                  </option>
+                                                                  <option value="Educación">
+                                                                        Educación
+                                                                  </option>
+                                                                  <option value="Ambiente">
+                                                                        Ambiente
+                                                                  </option>
+                                                            </select>
+                                                      </div>
+                                                      <div class="field">
+                                                            <label for="tituloAcademico">
+                                                                  Título académico
+                                                            </label>
+                                                            <input id="tituloAcademico" name="tituloAcademico"
+                                                                  type="text" />
+                                                      </div>
+                                                      <div class="field">
+                                                            <label for="orcid">
+                                                                  ORCID
+                                                            </label>
+                                                            <input id="orcid" name="orcid"
+                                                                  pattern="[0-9X]{4}-[0-9X]{4}-[0-9X]{4}-[0-9X]{4}"
+                                                                  placeholder="0000-0000-0000-0000" type="text" />
+                                                      </div>
+                                                      <div class="field full">
+                                                            <label for="bio">
+                                                                  Sobre mí
+                                                            </label>
+                                                            <textarea id="bio" name="bio" rows="5">
+                </textarea>
+                                                      </div>
+                                                </div>
+                                          </section>
+                                    </div>
+                                    <aside>
+                                          <section class="card">
+                                                <h2>
+                                                      Correo y seguridad
+                                                </h2>
+                                                <label for="accountEmail">
+                                                      Correo institucional
+                                                </label>
+                                                <input disabled="" id="accountEmail" />
+                                                <p class="hint">
+                                                      Este prototipo no verifica correos ni permite cambiar contraseñas.
+                                                </p>
+                                          </section>
+                                          <section class="card" style="margin-top:18px">
+                                                <h2>
+                                                      Preferencias
+                                                </h2>
+                                                <label class="check" style="margin:18px 0">
+                                                      <input name="notificaciones" type="checkbox" />
+                                                      Notificaciones por correo
+                                                </label>
+                                                <label class="check" style="margin:18px 0">
+                                                      <input name="visible" type="checkbox" />
+                                                      Perfil visible en Explorar
+                                                </label>
+                                                <label class="check" style="margin:18px 0">
+                                                      <input name="resumen" type="checkbox" />
+                                                      Resumen de novedades
+                                                </label>
+                                          </section>
+                                    </aside>
+                              </div>
+                              <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px">
+                                    <a class="btn" href="inicio.html">
+                                          Cancelar
+                                    </a>
+                                    <button class="btn primary">
+                                          Guardar cambios
+                                    </button>
+                              </div>
+                        </form>
+                  </main>
+            </div>
+      </div>
+      <script src="../scripts/data.js">
+      </script>
+      <script src="../scripts/common.js">
+      </script>
+      <script src="../scripts/cuenta.js">
+      </script>
+</body>
+
+</html>

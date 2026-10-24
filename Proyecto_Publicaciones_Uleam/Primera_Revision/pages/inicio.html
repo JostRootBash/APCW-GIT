@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Prototipo académico ULEAM" name="description" />
+    <title>
+        La investigación, en perspectiva | ULEAM
+    </title>
+    <link href="../styles/main.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div>
+                <div class="brand">
+                    ULEAM
+                    <small>
+                        Universidad Laica Eloy Alfaro
+                        <br />
+                        de Manabí
+                    </small>
+                </div>
+                <p class="hint" style="margin-top:25px">
+                    Gestión de Publicaciones
+                    <br />
+                    Científicas
+                </p>
+            </div>
+            <div>
+                <p class="side-label">
+                    ESPACIO ACADÉMICO
+                </p>
+                <nav aria-label="Navegación principal" class="nav">
+                    <a class="active" href="inicio.html">
+                        <span aria-hidden="true">
+                            ⌂
+                        </span>
+                        Inicio
+                    </a>
+                    <a class="" href="publicaciones.html">
+                        <span aria-hidden="true">
+                            ▤
+                        </span>
+                        Publicaciones
+                    </a>
+                    <a class="" href="nueva-publicacion.html">
+                        <span aria-hidden="true">
+                            ⊕
+                        </span>
+                        Nueva publicación
+                    </a>
+                    <a class="" href="explorar.html">
+                        <span aria-hidden="true">
+                            ⌕
+                        </span>
+                        Explorar
+                    </a>
+                    <a class="" href="investigadores.html">
+                        <span aria-hidden="true">
+                            ♙
+                        </span>
+                        Investigadores
+                    </a>
+                    <a class="" href="reportes.html">
+                        <span aria-hidden="true">
+                            ▥
+                        </span>
+                        Reportes
+                    </a>
+                    <a class="" href="cuenta.html">
+                        <span aria-hidden="true">
+                            ⚙
+                        </span>
+                        Cuenta
+                    </a>
+                </nav>
+            </div>
+            <div class="side-bottom">
+                <div class="card">
+                    ¿Necesitas ayuda?
+                    <p>
+                        investigacion@uleam.edu.ec
+                    </p>
+                </div>
+                <p>
+                    <a href="#" id="logout">
+                        ⇥ Cerrar sesión
+                    </a>
+                </p>
+            </div>
+        </aside>
+        <div>
+            <header class="topbar">
+                <button aria-label="Abrir menú" class="btn mobile-toggle" id="menu">
+                    ☰
+                </button>
+                <span>
+                    Sistema de Gestión de Publicaciones Científicas – ULEAM　 ›　 La investigación, en perspectiva
+                </span>
+                <div class="profile">
+                    <span class="avatar session-avatar">
+                        U
+                    </span>
+                    <div>
+                        <b class="session-name">
+                            Usuario
+                        </b>
+                        <small class="session-role" style="display:block;color:#89949a">
+                            Investigador/a
+                        </small>
+                    </div>
+                </div>
+            </header>
+            <main>
+                <div class="heading">
+                    <div>
+                        <h1>
+                            La investigación, en perspectiva
+                        </h1>
+                        <p>
+                            Bienvenido/a. Este es el resumen de la producción científica de la ULEAM.
+                        </p>
+                    </div>
+                    <a class="btn primary" href="nueva-publicacion.html">
+                        ＋ Nueva publicación
+                    </a>
+                </div>
+                <div class="grid" id="stats">
+                    <div class="card stat">
+                        <span>
+                            Total de publicaciones
+                        </span>
+                        <strong id="totalPubs">
+                            0
+                        </strong>
+                    </div>
+                    <div class="card stat">
+                        <span>
+                            Investigadores
+                        </span>
+                        <strong id="totalResearchers">
+                            0
+                        </strong>
+                    </div>
+                    <div class="card stat">
+                        <span>
+                            En revisión
+                        </span>
+                        <strong id="pending">
+                            0
+                        </strong>
+                    </div>
+                    <div class="card stat">
+                        <span>
+                            Aprobadas
+                        </span>
+                        <strong id="approved">
+                            0
+                        </strong>
+                    </div>
+                </div>
+                <div class="two">
+                    <section class="card">
+                        <h2>
+                            Publicaciones recientes
+                            <a href="publicaciones.html" style="float:right;font-size:12px">
+                                Ver todas →
+                            </a>
+                        </h2>
+                        <div id="recent">
+                        </div>
+                    </section>
+                    <section class="card">
+                        <h2>
+                            Publicaciones por año (datos ilustrativos)
+                        </h2>
+                        <div aria-label="Publicaciones por año" class="bar-chart" id="yearChart" role="img">
+                        </div>
+                    </section>
+                </div>
+                <div class="two">
+                    <section class="card">
+                        <h2>
+                            Tu próxima revisión
+                        </h2>
+                        <p class="hint">
+                            Consulta las publicaciones pendientes de validación.
+                        </p>
+                        <a href="publicaciones.html?estado=En%20revisi%C3%B3n">
+                            Revisar →
+                        </a>
+                    </section>
+                    <section class="card">
+                        <h2>
+                            Registro institucional
+                        </h2>
+                        <p class="hint">
+                            Los registros creados en este prototipo se guardan en tu navegador.
+                        </p>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="../scripts/data.js">
+    </script>
+    <script src="../scripts/common.js">
+    </script>
+    <script src="../scripts/inicio.js">
+    </script>
+</body>
+
+</html>

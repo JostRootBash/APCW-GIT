@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Prototipo académico ULEAM" name="description" />
+    <title>
+        Detalle de publicación | ULEAM
+    </title>
+    <link href="../styles/main.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div>
+                <div class="brand">
+                    ULEAM
+                    <small>
+                        Universidad Laica Eloy Alfaro
+                        <br />
+                        de Manabí
+                    </small>
+                </div>
+                <p class="hint" style="margin-top:25px">
+                    Gestión de Publicaciones
+                    <br />
+                    Científicas
+                </p>
+            </div>
+            <div>
+                <p class="side-label">
+                    ESPACIO ACADÉMICO
+                </p>
+                <nav aria-label="Navegación principal" class="nav">
+                    <a class="" href="inicio.html">
+                        <span aria-hidden="true">
+                            ⌂
+                        </span>
+                        Inicio
+                    </a>
+                    <a class="active" href="publicaciones.html">
+                        <span aria-hidden="true">
+                            ▤
+                        </span>
+                        Publicaciones
+                    </a>
+                    <a class="" href="nueva-publicacion.html">
+                        <span aria-hidden="true">
+                            ⊕
+                        </span>
+                        Nueva publicación
+                    </a>
+                    <a class="" href="explorar.html">
+                        <span aria-hidden="true">
+                            ⌕
+                        </span>
+                        Explorar
+                    </a>
+                    <a class="" href="investigadores.html">
+                        <span aria-hidden="true">
+                            ♙
+                        </span>
+                        Investigadores
+                    </a>
+                    <a class="" href="reportes.html">
+                        <span aria-hidden="true">
+                            ▥
+                        </span>
+                        Reportes
+                    </a>
+                    <a class="" href="cuenta.html">
+                        <span aria-hidden="true">
+                            ⚙
+                        </span>
+                        Cuenta
+                    </a>
+                </nav>
+            </div>
+            <div class="side-bottom">
+                <div class="card">
+                    ¿Necesitas ayuda?
+                    <p>
+                        investigacion@uleam.edu.ec
+                    </p>
+                </div>
+                <p>
+                    <a href="#" id="logout">
+                        ⇥ Cerrar sesión
+                    </a>
+                </p>
+            </div>
+        </aside>
+        <div>
+            <header class="topbar">
+                <button aria-label="Abrir menú" class="btn mobile-toggle" id="menu">
+                    ☰
+                </button>
+                <span>
+                    Sistema de Gestión de Publicaciones Científicas – ULEAM　 ›　 Detalle de publicación
+                </span>
+                <div class="profile">
+                    <span class="avatar session-avatar">
+                        U
+                    </span>
+                    <div>
+                        <b class="session-name">
+                            Usuario
+                        </b>
+                        <small class="session-role" style="display:block;color:#89949a">
+                            Investigador/a
+                        </small>
+                    </div>
+                </div>
+            </header>
+            <main>
+                <div class="heading">
+                    <div>
+                        <h1>
+                            Detalle de publicación
+                        </h1>
+                        <p>
+                            Consulta la información de la publicación.
+                        </p>
+                    </div>
+                    <a class="btn" href="publicaciones.html" id="editDetail">
+                        ✎ Editar
+                    </a>
+                </div>
+                <div class="split">
+                    <section class="card">
+                        <p id="detailId" style="color:var(--green)">
+                            ARTÍCULO CIENTÍFICO
+                        </p>
+                        <h1 id="detailTitle">
+                        </h1>
+                        <p class="hint">
+                            Universidad Laica Eloy Alfaro de Manabí
+                        </p>
+                        <hr />
+                        <h2>
+                            Autores
+                        </h2>
+                        <p id="detailAuthors">
+                        </p>
+                        <h2>
+                            Resumen
+                        </h2>
+                        <p id="detailSummary" style="line-height:1.8">
+                        </p>
+                        <h2>
+                            Palabras clave
+                        </h2>
+                        <p id="detailKeywords">
+                        </p>
+                    </section>
+                    <aside>
+                        <section class="card">
+                            <h2>
+                                Estado
+                                <span id="detailStatus">
+                                </span>
+                            </h2>
+                            <p class="hint">
+                                Área de investigación
+                            </p>
+                            <p id="detailArea">
+                            </p>
+                            <p class="hint">
+                                Revista / editorial
+                            </p>
+                            <p id="detailJournal">
+                            </p>
+                            <p class="hint">
+                                Fecha
+                            </p>
+                            <p id="detailDate">
+                            </p>
+                            <p class="hint">
+                                DOI
+                            </p>
+                            <p id="detailDoi">
+                            </p>
+                        </section>
+                        <section class="card" style="margin-top:16px">
+                            <h2>
+                                Documento
+                            </h2>
+                            <p id="detailFile">
+                            </p>
+                            <p class="hint">
+                                Esta demostración almacena únicamente el nombre del archivo, no su contenido.
+                            </p>
+                        </section>
+                    </aside>
+                </div>
+                <p>
+                    <a href="publicaciones.html">
+                        ← Volver a publicaciones
+                    </a>
+                </p>
+            </main>
+        </div>
+    </div>
+    <script src="../scripts/data.js">
+    </script>
+    <script src="../scripts/common.js">
+    </script>
+    <script src="../scripts/detalle.js">
+    </script>
+</body>
+
+</html>

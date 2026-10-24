@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta content="Prototipo académico ULEAM" name="description" />
+    <title>
+        Reportes de producción científica | ULEAM
+    </title>
+    <link href="../styles/main.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar" id="sidebar">
+            <div>
+                <div class="brand">
+                    ULEAM
+                    <small>
+                        Universidad Laica Eloy Alfaro
+                        <br />
+                        de Manabí
+                    </small>
+                </div>
+                <p class="hint" style="margin-top:25px">
+                    Gestión de Publicaciones
+                    <br />
+                    Científicas
+                </p>
+            </div>
+            <div>
+                <p class="side-label">
+                    ESPACIO ACADÉMICO
+                </p>
+                <nav aria-label="Navegación principal" class="nav">
+                    <a class="" href="inicio.html">
+                        <span aria-hidden="true">
+                            ⌂
+                        </span>
+                        Inicio
+                    </a>
+                    <a class="" href="publicaciones.html">
+                        <span aria-hidden="true">
+                            ▤
+                        </span>
+                        Publicaciones
+                    </a>
+                    <a class="" href="nueva-publicacion.html">
+                        <span aria-hidden="true">
+                            ⊕
+                        </span>
+                        Nueva publicación
+                    </a>
+                    <a class="" href="explorar.html">
+                        <span aria-hidden="true">
+                            ⌕
+                        </span>
+                        Explorar
+                    </a>
+                    <a class="" href="investigadores.html">
+                        <span aria-hidden="true">
+                            ♙
+                        </span>
+                        Investigadores
+                    </a>
+                    <a class="active" href="reportes.html">
+                        <span aria-hidden="true">
+                            ▥
+                        </span>
+                        Reportes
+                    </a>
+                    <a class="" href="cuenta.html">
+                        <span aria-hidden="true">
+                            ⚙
+                        </span>
+                        Cuenta
+                    </a>
+                </nav>
+            </div>
+            <div class="side-bottom">
+                <div class="card">
+                    ¿Necesitas ayuda?
+                    <p>
+                        investigacion@uleam.edu.ec
+                    </p>
+                </div>
+                <p>
+                    <a href="#" id="logout">
+                        ⇥ Cerrar sesión
+                    </a>
+                </p>
+            </div>
+        </aside>
+        <div>
+            <header class="topbar">
+                <button aria-label="Abrir menú" class="btn mobile-toggle" id="menu">
+                    ☰
+                </button>
+                <span>
+                    Sistema de Gestión de Publicaciones Científicas – ULEAM　 ›　 Reportes de producción científica
+                </span>
+                <div class="profile">
+                    <span class="avatar session-avatar">
+                        U
+                    </span>
+                    <div>
+                        <b class="session-name">
+                            Usuario
+                        </b>
+                        <small class="session-role" style="display:block;color:#89949a">
+                            Investigador/a
+                        </small>
+                    </div>
+                </div>
+            </header>
+            <main>
+                <div class="heading">
+                    <div>
+                        <h1>
+                            Reportes de producción científica
+                        </h1>
+                        <p>
+                            Una visión consolidada de los registros disponibles.
+                        </p>
+                    </div>
+                    <button class="btn primary" id="export">
+                        ↓ Exportar CSV
+                    </button>
+                </div>
+                <section class="card">
+                    <div class="toolbar">
+                        <select aria-label="Desde" id="from">
+                            <option>
+                                2021
+                            </option>
+                            <option>
+                                2022
+                            </option>
+                            <option>
+                                2023
+                            </option>
+                            <option>
+                                2024
+                            </option>
+                            <option>
+                                2025
+                            </option>
+                            <option>
+                                2026
+                            </option>
+                        </select>
+                        <select aria-label="Hasta" id="to">
+                            <option>
+                                2021
+                            </option>
+                            <option>
+                                2022
+                            </option>
+                            <option>
+                                2023
+                            </option>
+                            <option>
+                                2024
+                            </option>
+                            <option>
+                                2025
+                            </option>
+                            <option selected="">
+                                2026
+                            </option>
+                        </select>
+                        <select aria-label="Área" id="area">
+                            <option value="">
+                                Todas las áreas
+                            </option>
+                            <option>
+                                Tecnología
+                            </option>
+                            <option>
+                                Salud
+                            </option>
+                            <option>
+                                Educación
+                            </option>
+                            <option>
+                                Ambiente
+                            </option>
+                        </select>
+                        <button class="btn" id="apply">
+                            Aplicar filtros
+                        </button>
+                    </div>
+                </section>
+                <div class="grid" style="margin-top:18px">
+                    <div class="card stat">
+                        <span>
+                            Publicaciones del periodo
+                        </span>
+                        <strong id="reportTotal">
+                            0
+                        </strong>
+                    </div>
+                    <div class="card stat">
+                        <span>
+                            Investigadores registrados
+                        </span>
+                        <strong id="reportResearchers">
+                            0
+                        </strong>
+                    </div>
+                    <div class="card stat">
+                        <span>
+                            Tasa de aprobación
+                        </span>
+                        <strong id="reportRate">
+                            0 %
+                        </strong>
+                    </div>
+                    <div class="card stat">
+                        <span>
+                            En revisión
+                        </span>
+                        <strong id="reportPending">
+                            0
+                        </strong>
+                    </div>
+                </div>
+                <div class="two">
+                    <section class="card">
+                        <h2>
+                            Distribución por área
+                        </h2>
+                        <div id="areaDistribution">
+                        </div>
+                    </section>
+                    <section class="card">
+                        <h2>
+                            Evolución de publicaciones
+                        </h2>
+                        <div class="bar-chart" id="reportBars">
+                        </div>
+                    </section>
+                </div>
+                <section class="card" style="margin-top:18px">
+                    <h2>
+                        Resumen por área
+                    </h2>
+                    <div class="tablewrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>
+                                        Área
+                                    </th>
+                                    <th>
+                                        Total
+                                    </th>
+                                    <th>
+                                        Aprobadas
+                                    </th>
+                                    <th>
+                                        En revisión
+                                    </th>
+                                    <th>
+                                        Observadas
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportRows">
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    <script src="../scripts/data.js">
+    </script>
+    <script src="../scripts/common.js">
+    </script>
+    <script src="../scripts/reportes.js">
+    </script>
+</body>
+
+</html>
