@@ -1,0 +1,186 @@
+/* =========================================
+   1. VARIABLES DE COLORES
+   ========================================= */
+
+:root {
+    --color-primario: #2c3e50;
+    --color-secundario: #3498db;
+    --color-exito: #2ecc71;
+    --color-peligro: #e74c3c;
+    --fondo-claro: #f8f9fa;
+}
+
+
+/* =========================================
+   2. ESTILOS GENERALES
+   ========================================= */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--fondo-claro);
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+/* Contenedor central */
+.contenedor {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Encabezado */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: var(--color-primario);
+}
+
+
+/* =========================================
+   3. DISTRIBUCIÓN PRINCIPAL
+   ========================================= */
+
+main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+/* En pantallas grandes se muestran dos columnas */
+@media (min-width: 768px) {
+    main {
+        grid-template-columns: 1fr 2fr;
+    }
+}
+
+
+/* =========================================
+   4. FORMULARIO Y TABLA
+   ========================================= */
+
+.seccion-formulario,
+.seccion-tabla {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.grupo-formulario {
+    margin-bottom: 15px;
+}
+
+/* Etiquetas de los campos */
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* Campos de texto */
+input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+
+/* =========================================
+   5. BOTONES
+   ========================================= */
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+    background-color: var(--color-secundario);
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* Botón principal para guardar */
+#boton-guardar {
+    background-color: var(--color-exito);
+    width: 100%;
+}
+
+/* Botón para editar */
+.btn-editar {
+    background-color: var(--color-secundario);
+    margin-right: 5px;
+}
+
+/* Botón para eliminar */
+.btn-eliminar {
+    background-color: var(--color-peligro);
+}
+
+/* Botón para cancelar edición */
+#boton-cancelar {
+    background-color: #7f8c8d;
+    width: 100%;
+    margin-top: 5px;
+}
+
+/* Ocultar elementos */
+.oculto {
+    display: none;
+}
+
+
+/* =========================================
+   6. TABLA DE LIBROS
+   ========================================= */
+
+.tabla-responsiva {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th,
+td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Encabezado de la tabla */
+th {
+    background-color: var(--color-primario);
+    color: white;
+}
+
+/* Efecto al pasar el cursor */
+tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Adaptación de botones en pantallas pequeñas */
+@media (max-width: 480px) {
+    th,
+    td {
+        padding: 8px;
+    }
+
+    button {
+        padding: 8px;
+        font-size: 12px;
+    }
+}
