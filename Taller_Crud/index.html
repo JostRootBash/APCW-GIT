@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- Configuración básica del documento -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Taller CRUD - Gestión de Libros</title>
+
+    <!-- Enlace al archivo de estilos CSS -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <!-- Contenedor principal de la aplicación -->
+    <div class="contenedor">
+
+        <!-- Encabezado de la página -->
+        <header>
+            <h1>Gestión de Libros</h1>
+            <p>Taller práctico de Aplicaciones Cliente Web</p>
+        </header>
+
+        <main>
+
+            <!-- Sección del formulario para crear y editar -->
+            <section class="seccion-formulario">
+
+                <h2>Añadir / Editar Libro</h2>
+
+                <form id="formulario-crud">
+
+                    <!-- Campo oculto que almacena el ID del libro -->
+                    <input type="hidden" id="id-elemento">
+
+                    <!-- Campo para ingresar el título -->
+                    <div class="grupo-formulario">
+                        <label for="titulo">Título del Libro:</label>
+
+                        <input type="text" id="titulo" required maxlength="100" placeholder="Ej. Cien años de soledad">
+                    </div>
+
+                    <!-- Campo para ingresar el autor -->
+                    <div class="grupo-formulario">
+                        <label for="autor">Autor:</label>
+
+                        <input type="text" id="autor" required maxlength="100" placeholder="Ej. Gabriel García Márquez">
+                    </div>
+
+                    <!-- Botón para guardar o actualizar -->
+                    <button type="submit" id="boton-guardar">
+                        Guardar Libro
+                    </button>
+
+                    <!-- Botón para cancelar una edición -->
+                    <button type="button" id="boton-cancelar" class="oculto">
+                        Cancelar Edición
+                    </button>
+
+                </form>
+            </section>
+
+            <!-- Sección que muestra los libros registrados -->
+            <section class="seccion-tabla">
+
+                <h2>Listado de Libros</h2>
+
+                <div class="tabla-responsiva">
+
+                    <table>
+
+                        <!-- Encabezados de la tabla -->
+                        <thead>
+                            <tr>
+                                <th>Título</th>
+                                <th>Autor</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <!-- Aquí JavaScript insertará los registros -->
+                        <tbody id="cuerpo-tabla">
+                        </tbody>
+
+                    </table>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Enlace al archivo JavaScript -->
+    <script src="aplicacion.js"></script>
+
+</body>
+
+</html>
