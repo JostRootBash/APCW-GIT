@@ -1,0 +1,79 @@
+.contenedor {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.encabezado {
+  background: #254e77;
+  color: white;
+  padding: 28px 24px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+.encabezado h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.encabezado p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.tarjeta {
+  background: white;
+  padding: 20px 24px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+
+.tarjeta h2 {
+  margin-top: 0;
+}
+
+.formulario {
+  display: flex;
+  gap: 8px;
+}
+
+.formulario input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+}
+
+button {
+  background: #2b7bc4;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #resolve;
+  background: #1f66a8;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #e1e5ea;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.item h3 {
+  margin: 0 0 8px;
+}
+
+.item p {
+  margin: 0;
+  color: #555;
+}

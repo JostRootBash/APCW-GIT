@@ -1,0 +1,40 @@
+<main class="contenedor">
+  <header class="encabezado">
+    <h1>Sistema de Gestión de Tutorías</h1>
+    <p>Administración de tutorías académicas</p>
+  </header>
+
+  <section class="tarjeta">
+    <h2>Mis tutorías</h2>
+    <p>Total de tutorías: <strong>{{ tutorias.length }}</strong></p>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Registrar tutoría</h2>
+    <div class="formulario">
+      <input
+        type="text"
+        placeholder="Nombre de la materia"
+        [(ngModel)]="nuevaMateria"
+        (keyup.enter)="agregarTutoria()"
+      />
+      <button (click)="agregarTutoria()">Agregar tutoría</button>
+    </div>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Listado de tutorías</h2>
+
+    @for (t of tutorias; track t.id) {
+      <div class="item">
+        <div>
+          <h3>{{ t.materia }}</h3>
+          <p>Estado: {{ t.estado }}</p>
+        </div>
+        <button (click)="cambiarEstado(t)">Cambiar estado</button>
+      </div>
+    } @empty {
+      <p>No hay tutorías registradas.</p>
+    }
+  </section>
+</main>
