@@ -4,7 +4,7 @@
 </script>
 
 <main>
-  <h1>¡Mi primera página con Svelte!</h1>
+  <h1>¡Mi primera pagina con Svelte!</h1>
 
   <p>Bienvenido a nuestro proyecto.</p>
 
