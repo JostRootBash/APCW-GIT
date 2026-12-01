@@ -10,31 +10,45 @@ defineProps({
 
 const route = useRoute()
 const router = useRouter()
-const { state, logout } = useUleamStore()
+const { state, isAdmin, logout } = useUleamStore()
 const sidebarOpen = ref(false)
 
-const navItems = [
-  { to: '/inicio', label: 'Inicio', icon: '⌂' },
-  { to: '/publicaciones', label: 'Publicaciones', icon: '▤' },
-  { to: '/nueva-publicacion', label: 'Nueva publicación', icon: '⊕' },
-  { to: '/explorar', label: 'Explorar', icon: '⌕' },
-  { to: '/investigadores', label: 'Investigadores', icon: '♙' },
-  { to: '/reportes', label: 'Reportes', icon: '▥' },
-  { to: '/cuenta', label: 'Cuenta', icon: '⚙' },
-]
+const navItems = computed(() => {
+  const items = [
+    { to: '/inicio', label: 'Inicio', icon: '⌂' },
+    { to: '/mis-publicaciones', label: 'Mis publicaciones', icon: '▣' },
+    { to: '/publicaciones', label: isAdmin.value ? 'Catálogo / Revisión' : 'Publicaciones', icon: '▤' },
+    { to: '/nueva-publicacion', label: 'Nueva publicación', icon: '⊕' },
+    { to: '/explorar', label: 'Explorar', icon: '⌕' },
+    { to: '/investigadores', label: 'Investigadores', icon: '♙' },
+  ]
+
+  if (isAdmin.value) {
+    items.push({ to: '/reportes', label: 'Reportes', icon: '▥' })
+  }
+
+  items.push({ to: '/cuenta', label: 'Cuenta', icon: '⚙' })
+  return items
+})
 
 const sessionName = computed(
   () => `${state.sesion?.nombres || 'Usuario'} ${state.sesion?.apellidos || ''}`.trim(),
 )
-const sessionRole = computed(() => state.sesion?.vinculacion || 'Investigador/a')
+const sessionRole = computed(() => state.sesion?.rol || state.sesion?.vinculacion || 'Estudiante')
 const sessionAvatar = computed(() => initials(state.sesion?.nombres, state.sesion?.apellidos))
 
 function isActive(path) {
   if (path === '/nueva-publicacion') {
     return route.path.startsWith('/nueva-publicacion') || route.path.startsWith('/editar')
   }
+  if (path === '/mis-publicaciones') {
+    return route.path.startsWith('/mis-publicaciones')
+  }
   if (path === '/publicaciones') {
-    return route.path.startsWith('/publicaciones') || route.path.startsWith('/detalle')
+    return route.path.startsWith('/publicaciones')
+  }
+  if (path === '/detalle') {
+    return route.path.startsWith('/detalle')
   }
   return route.path === path || route.path.startsWith(path + '/')
 }

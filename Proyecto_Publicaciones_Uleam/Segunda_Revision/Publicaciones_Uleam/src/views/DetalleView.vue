@@ -2,21 +2,26 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import AppLayout from '@/layouts/AppLayout.vue'
+import ReviewPanel from '@/components/ReviewPanel.vue'
 import StatusBadge from '@/components/StatusBadge.vue'
 import { useUleamStore } from '@/stores/uleam'
+import { canEditPublicacion, canReviewPublicacion, isOwner } from '@/utils/roles'
 import { formatDate } from '@/utils/format'
 
 const route = useRoute()
-const { getPublicacion } = useUleamStore()
+const { state, getPublicacion } = useUleamStore()
 
 const publicacion = computed(() => getPublicacion(route.params.id))
+const puedeEditar = computed(() => canEditPublicacion(publicacion.value, state.sesion))
+const puedeRevisar = computed(() => canReviewPublicacion(state.sesion))
+const esPropia = computed(() => isOwner(publicacion.value, state.sesion))
 </script>
 
 <template>
   <AppLayout title="Detalle de publicación">
     <template v-if="!publicacion">
       <h1>Publicación no encontrada</h1>
-      <RouterLink to="/publicaciones">Volver</RouterLink>
+      <RouterLink to="/mis-publicaciones">Volver</RouterLink>
     </template>
 
     <template v-else>
@@ -25,9 +30,25 @@ const publicacion = computed(() => getPublicacion(route.params.id))
           <h1>Detalle de publicación</h1>
           <p>Consulta la información de la publicación.</p>
         </div>
-        <RouterLink class="btn" :to="`/editar/${encodeURIComponent(publicacion.id)}`">
-          ✎ Editar
+        <RouterLink
+          v-if="puedeEditar"
+          class="btn"
+          :to="`/editar/${encodeURIComponent(publicacion.id)}`"
+        >
+          ✎ {{ publicacion.estado === 'Observada' ? 'Corregir' : 'Editar' }}
         </RouterLink>
+      </div>
+
+      <div
+        v-if="publicacion.estado === 'Observada' && publicacion.observacion"
+        class="notice"
+        style="margin-bottom: 18px"
+      >
+        <b>Observación del administrador</b>
+        <p style="margin: 8px 0 0">{{ publicacion.observacion }}</p>
+        <p class="hint" style="margin: 8px 0 0; color: inherit">
+          Corrige el artículo y vuelve a enviarlo. El estado pasará a «En revisión».
+        </p>
       </div>
 
       <div class="split">
@@ -58,7 +79,14 @@ const publicacion = computed(() => getPublicacion(route.params.id))
             <p>{{ formatDate(publicacion.fecha) }}</p>
             <p class="hint">DOI</p>
             <p>{{ publicacion.doi || 'No registrado' }}</p>
+            <p class="hint">Registrada por</p>
+            <p>{{ publicacion.propietario || 'No registrado' }}</p>
+            <template v-if="publicacion.fechaRevision">
+              <p class="hint">Última revisión</p>
+              <p>{{ formatDate(publicacion.fechaRevision) }}</p>
+            </template>
           </section>
+
           <section class="card" style="margin-top: 16px">
             <h2>Documento</h2>
             <p>{{ publicacion.archivo || 'Sin PDF adjunto' }}</p>
@@ -66,11 +94,15 @@ const publicacion = computed(() => getPublicacion(route.params.id))
               Esta demostración almacena únicamente el nombre del archivo, no su contenido.
             </p>
           </section>
+
+          <ReviewPanel v-if="puedeRevisar" :publicacion="publicacion" />
         </aside>
       </div>
 
       <p>
-        <RouterLink to="/publicaciones">← Volver a publicaciones</RouterLink>
+        <RouterLink :to="esPropia ? '/mis-publicaciones' : '/publicaciones'">
+          ← Volver
+        </RouterLink>
       </p>
     </template>
   </AppLayout>

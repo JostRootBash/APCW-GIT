@@ -5,10 +5,11 @@ import AppLayout from '@/layouts/AppLayout.vue'
 import StatusBadge from '@/components/StatusBadge.vue'
 import { AREAS, ESTADOS_PUB } from '@/data/seed'
 import { useUleamStore } from '@/stores/uleam'
+import { canDeletePublicacion, canEditPublicacion, canReviewPublicacion } from '@/utils/roles'
 import { formatDate } from '@/utils/format'
 
 const route = useRoute()
-const { state, deletePublicacion } = useUleamStore()
+const { state, isAdmin, deletePublicacion } = useUleamStore()
 
 const search = ref('')
 const year = ref('')
@@ -60,7 +61,13 @@ function onDelete(id) {
     <div class="heading">
       <div>
         <h1>Publicaciones</h1>
-        <p>Consulta, organiza y da seguimiento a la producción científica institucional.</p>
+        <p>
+          {{
+            isAdmin
+              ? 'Catálogo institucional. Desde el detalle puedes aprobar u observar cada artículo.'
+              : 'Catálogo institucional de la producción científica ULEAM.'
+          }}
+        </p>
       </div>
       <RouterLink class="btn primary" to="/nueva-publicacion">＋ Nueva publicación</RouterLink>
     </div>
@@ -127,9 +134,27 @@ function onDelete(id) {
               <td><StatusBadge :estado="p.estado" /></td>
               <td>
                 <div class="actions">
-                  <RouterLink :to="`/detalle/${encodeURIComponent(p.id)}`" title="Ver">◉</RouterLink>
-                  <RouterLink :to="`/editar/${encodeURIComponent(p.id)}`" title="Editar">✎</RouterLink>
-                  <button type="button" title="Eliminar" @click="onDelete(p.id)">✕</button>
+                  <RouterLink
+                    :to="`/detalle/${encodeURIComponent(p.id)}`"
+                    :title="canReviewPublicacion(state.sesion) ? 'Ver / revisar' : 'Ver'"
+                  >
+                    {{ canReviewPublicacion(state.sesion) ? '✓' : '◉' }}
+                  </RouterLink>
+                  <RouterLink
+                    v-if="canEditPublicacion(p, state.sesion)"
+                    :to="`/editar/${encodeURIComponent(p.id)}`"
+                    title="Editar"
+                  >
+                    ✎
+                  </RouterLink>
+                  <button
+                    v-if="canDeletePublicacion(p, state.sesion)"
+                    type="button"
+                    title="Eliminar"
+                    @click="onDelete(p.id)"
+                  >
+                    ✕
+                  </button>
                 </div>
               </td>
             </tr>

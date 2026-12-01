@@ -23,6 +23,12 @@ const router = createRouter({
       meta: { requiresAuth: true, title: 'Inicio' },
     },
     {
+      path: '/mis-publicaciones',
+      name: 'mis-publicaciones',
+      component: () => import('../views/MisPublicacionesView.vue'),
+      meta: { requiresAuth: true, title: 'Mis publicaciones' },
+    },
+    {
       path: '/publicaciones',
       name: 'publicaciones',
       component: () => import('../views/PublicacionesView.vue'),
@@ -62,7 +68,7 @@ const router = createRouter({
       path: '/reportes',
       name: 'reportes',
       component: () => import('../views/ReportesView.vue'),
-      meta: { requiresAuth: true, title: 'Reportes' },
+      meta: { requiresAuth: true, requiresAdmin: true, title: 'Reportes' },
     },
     {
       path: '/cuenta',
@@ -78,10 +84,14 @@ const router = createRouter({
 })
 
 router.beforeEach((to) => {
-  const { isAuthenticated } = useUleamStore()
+  const { isAuthenticated, isAdmin } = useUleamStore()
 
   if (to.meta.requiresAuth && !isAuthenticated.value) {
     return { name: 'login' }
+  }
+
+  if (to.meta.requiresAdmin && !isAdmin.value) {
+    return { name: 'inicio' }
   }
 
   if (to.meta.guest && isAuthenticated.value && to.name !== 'registro') {

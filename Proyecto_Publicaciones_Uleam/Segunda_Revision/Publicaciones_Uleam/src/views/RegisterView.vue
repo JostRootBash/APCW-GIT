@@ -41,7 +41,7 @@ function onSubmit() {
     return
   }
 
-  if (register({ ...form, correo })) {
+  if (register({ ...form, correo, rol: form.vinculacion })) {
     setTimeout(() => router.push({ name: 'login' }), 900)
   }
 }
@@ -93,8 +93,8 @@ function onSubmit() {
               <select v-model="form.vinculacion">
                 <option>Estudiante</option>
                 <option>Docente</option>
-                <option>Investigador/a</option>
               </select>
+              <p class="hint">El Administrador no se registra aquí; usa el acceso demo.</p>
             </div>
             <div class="field">
               <label>Facultad *</label>

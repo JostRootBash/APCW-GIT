@@ -17,8 +17,8 @@ function onSubmit() {
   }
 }
 
-function onDemo() {
-  loginDemo()
+function onDemo(tipo) {
+  loginDemo(tipo)
   router.push({ name: 'inicio' })
 }
 </script>
@@ -81,10 +81,16 @@ function onDemo() {
         </form>
 
         <div class="auth-links">
-          <RouterLink to="/registro">Crear cuenta</RouterLink>
-          <button class="btn" type="button" @click="onDemo">Entrar en modo demostración</button>
+          <RouterLink to="/registro">Crear cuenta (Estudiante / Docente)</RouterLink>
+          <button class="btn" type="button" @click="onDemo('admin')">
+            Entrar como Administrador (demo)
+          </button>
+          <button class="btn" type="button" @click="onDemo('docente')">
+            Entrar como Docente (demo)
+          </button>
           <p class="hint">
-            Acceso académico de demostración. No conectado a sistemas oficiales de la ULEAM.
+            El administrador revisa estados. Docentes y estudiantes publican y corrigen
+            observaciones.
           </p>
         </div>
       </div>

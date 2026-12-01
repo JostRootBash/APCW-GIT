@@ -11,6 +11,10 @@ export const SEED_PUBLICATIONS = [
     palabras: 'investigación; universidad',
     revista: 'Revista Científica de Innovación',
     archivo: '',
+    propietario: 'maria.cedeno@uleam.edu.ec',
+    observacion: '',
+    revisadoPor: 'maria.cedeno@uleam.edu.ec',
+    fechaRevision: '2025-11-20',
   },
   {
     id: 'PUB-2025-039',
@@ -24,6 +28,10 @@ export const SEED_PUBLICATIONS = [
     palabras: 'investigación; universidad',
     revista: 'Revista Científica de Innovación',
     archivo: '',
+    propietario: 'luis.zambrano@uleam.edu.ec',
+    observacion: '',
+    revisadoPor: '',
+    fechaRevision: '',
   },
   {
     id: 'PUB-2025-038',
@@ -37,6 +45,10 @@ export const SEED_PUBLICATIONS = [
     palabras: 'investigación; universidad',
     revista: 'Revista Científica de Innovación',
     archivo: '',
+    propietario: 'ana.moreira@uleam.edu.ec',
+    observacion: '',
+    revisadoPor: 'maria.cedeno@uleam.edu.ec',
+    fechaRevision: '2025-11-08',
   },
   {
     id: 'PUB-2025-037',
@@ -50,6 +62,11 @@ export const SEED_PUBLICATIONS = [
     palabras: 'investigación; universidad',
     revista: 'Revista Científica de Innovación',
     archivo: '',
+    propietario: 'carlos.vera@uleam.edu.ec',
+    observacion:
+      'El resumen es demasiado general. Amplíe la metodología, agregue resultados preliminares y cite al menos tres referencias actualizadas.',
+    revisadoPor: 'maria.cedeno@uleam.edu.ec',
+    fechaRevision: '2025-11-02',
   },
   {
     id: 'PUB-2025-036',
@@ -63,6 +80,10 @@ export const SEED_PUBLICATIONS = [
     palabras: 'investigación; universidad',
     revista: 'Revista Científica de Innovación',
     archivo: '',
+    propietario: 'pedro.mera@uleam.edu.ec',
+    observacion: '',
+    revisadoPor: 'maria.cedeno@uleam.edu.ec',
+    fechaRevision: '2025-10-25',
   },
   {
     id: 'PUB-2025-035',
@@ -76,6 +97,29 @@ export const SEED_PUBLICATIONS = [
     palabras: 'investigación; universidad',
     revista: 'Revista Científica de Innovación',
     archivo: '',
+    propietario: 'elena.delgado@uleam.edu.ec',
+    observacion: '',
+    revisadoPor: 'maria.cedeno@uleam.edu.ec',
+    fechaRevision: '2025-10-18',
+  },
+  {
+    id: 'PUB-2025-034',
+    titulo: 'Uso de laboratorios virtuales en formación técnica',
+    autores: 'Luis Zambrano',
+    area: 'Tecnología',
+    fecha: '2025-10-08',
+    estado: 'Observada',
+    doi: '',
+    resumen:
+      'Propuesta de implementación de laboratorios virtuales para fortalecer la práctica académica en carreras técnicas de la ULEAM.',
+    palabras: 'laboratorios; educación; tecnología',
+    revista: 'Revista Científica de Innovación',
+    archivo: '',
+    propietario: 'luis.zambrano@uleam.edu.ec',
+    observacion:
+      'Falta adjuntar el PDF completo y aclarar la muestra de estudiantes utilizada en la experiencia piloto.',
+    revisadoPor: 'maria.cedeno@uleam.edu.ec',
+    fechaRevision: '2025-10-12',
   },
 ]
 
@@ -86,7 +130,7 @@ export const SEED_RESEARCHERS = [
     area: 'Tecnología',
     publicaciones: 12,
     estado: 'Activo',
-    correo: 'maría.cedeño@uleam.edu.ec',
+    correo: 'maria.cedeno@uleam.edu.ec',
   },
   {
     nombre: 'Luis Zambrano',
@@ -133,3 +177,24 @@ export const SEED_RESEARCHERS = [
 export const AREAS = ['Tecnología', 'Salud', 'Educación', 'Ambiente']
 export const FACULTADES = ['FCVT', 'FCS', 'FTH', 'Otra']
 export const ESTADOS_PUB = ['Aprobada', 'En revisión', 'Observada']
+export const ROLES = ['Estudiante', 'Docente', 'Administrador']
+
+export const DEMO_ADMIN = {
+  nombres: 'María',
+  apellidos: 'Cedeño',
+  correo: 'maria.cedeno@uleam.edu.ec',
+  facultad: 'FCVT',
+  area: 'Tecnología',
+  vinculacion: 'Administrador',
+  rol: 'Administrador',
+}
+
+export const DEMO_DOCENTE = {
+  nombres: 'Luis',
+  apellidos: 'Zambrano',
+  correo: 'luis.zambrano@uleam.edu.ec',
+  facultad: 'FCS',
+  area: 'Salud',
+  vinculacion: 'Docente',
+  rol: 'Docente',
+}
