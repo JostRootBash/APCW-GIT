@@ -274,6 +274,29 @@ label {
     margin-bottom: 18px
 }
 
+.field-error {
+    color: #b34a4a;
+    font-size: 12px;
+    margin: 6px 0 0;
+    line-height: 1.4
+}
+
+.input-invalid {
+    border-color: #c95858 !important;
+    background: #fff9f9
+}
+
+.input-invalid:focus {
+    outline: 2px solid #eab3b3
+}
+
+.btn-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center
+}
+
 .formgrid {
     display: grid;
     grid-template-columns: 1fr 1fr;

@@ -5,21 +5,36 @@ import BarChart from '@/components/BarChart.vue'
 import { AREAS } from '@/data/seed'
 import { useUleamStore } from '@/stores/uleam'
 
-const { state, showToast } = useUleamStore()
+const { state, updateReportFilters, showToast } = useUleamStore()
 
-const from = ref('2021')
-const to = ref('2026')
-const area = ref('')
-const applied = ref({ from: 2021, to: 2026, area: '' })
+const availableYears = computed(() => {
+  const current = new Date().getFullYear()
+  const years = []
+  for (let y = 2021; y <= Math.max(2026, current); y += 1) years.push(y)
+  return years
+})
+
+const from = ref(state.reportFilters?.from || '2021')
+const to = ref(state.reportFilters?.to || String(Math.max(2026, new Date().getFullYear())))
+const area = ref(state.reportFilters?.area || '')
+const filterError = ref('')
+const applied = ref({
+  from: Number(from.value),
+  to: Number(to.value),
+  area: area.value,
+})
 
 function applyFilters() {
+  filterError.value = ''
   const desde = Number(from.value)
   const hasta = Number(to.value)
-  if (desde > hasta) {
-    showToast('El año inicial no puede superar al final')
+  if (Number.isNaN(desde) || Number.isNaN(hasta) || desde > hasta) {
+    filterError.value = 'El año inicial no puede ser mayor que el año final.'
+    showToast(filterError.value)
     return
   }
   applied.value = { from: desde, to: hasta, area: area.value }
+  updateReportFilters({ from: String(desde), to: String(hasta), area: area.value })
 }
 
 const filtradas = computed(() =>
@@ -75,6 +90,15 @@ const tableRows = computed(() =>
   }),
 )
 
+function downloadFile(content, filename, mimeType) {
+  const url = URL.createObjectURL(new Blob([content], { type: mimeType }))
+  const enlace = document.createElement('a')
+  enlace.href = url
+  enlace.download = filename
+  enlace.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
 function exportCsv() {
   const columnas = ['id', 'titulo', 'autores', 'area', 'fecha', 'estado', 'doi']
   const csv = [
@@ -84,12 +108,27 @@ function exportCsv() {
     ),
   ].join('\r\n')
 
-  const url = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' }))
-  const enlace = document.createElement('a')
-  enlace.href = url
-  enlace.download = 'reporte_uleam.csv'
-  enlace.click()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
+  downloadFile('\ufeff' + csv, 'reporte_uleam.csv', 'text/csv;charset=utf-8')
+  showToast('Reporte CSV exportado')
+}
+
+function exportJson() {
+  const payload = {
+    institucion: 'Universidad Laica Eloy Alfaro de Manabí (ULEAM)',
+    filtros: applied.value,
+    generadoEn: new Date().toISOString(),
+    resumen: {
+      totalPublicaciones: reportTotal.value,
+      investigadores: reportResearchers.value,
+      tasaAprobacion: reportRate.value,
+      enRevision: reportPending.value,
+      porArea: tableRows.value,
+    },
+    publicaciones: filtradas.value,
+  }
+
+  downloadFile(JSON.stringify(payload, null, 2), 'reporte_uleam.json', 'application/json;charset=utf-8')
+  showToast('Reporte JSON exportado')
 }
 </script>
 
@@ -100,18 +139,21 @@ function exportCsv() {
         <h1>Reportes de producción científica</h1>
         <p>Una visión consolidada de los registros disponibles.</p>
       </div>
-      <button class="btn primary" type="button" @click="exportCsv">↓ Exportar CSV</button>
+      <div class="btn-group">
+        <button class="btn" type="button" @click="exportJson">{ } Exportar JSON</button>
+        <button class="btn primary" type="button" @click="exportCsv">↓ Exportar CSV</button>
+      </div>
     </div>
 
     <section class="card">
       <div class="toolbar">
-        <select v-model="from" aria-label="Desde">
-          <option v-for="y in [2021, 2022, 2023, 2024, 2025, 2026]" :key="'f' + y" :value="String(y)">
+        <select v-model="from" aria-label="Desde" @change="filterError = ''">
+          <option v-for="y in availableYears" :key="'f' + y" :value="String(y)">
             {{ y }}
           </option>
         </select>
-        <select v-model="to" aria-label="Hasta">
-          <option v-for="y in [2021, 2022, 2023, 2024, 2025, 2026]" :key="'t' + y" :value="String(y)">
+        <select v-model="to" aria-label="Hasta" @change="filterError = ''">
+          <option v-for="y in availableYears" :key="'t' + y" :value="String(y)">
             {{ y }}
           </option>
         </select>
@@ -121,6 +163,7 @@ function exportCsv() {
         </select>
         <button class="btn" type="button" @click="applyFilters">Aplicar filtros</button>
       </div>
+      <p v-if="filterError" class="field-error">{{ filterError }}</p>
     </section>
 
     <div class="grid" style="margin-top: 18px">

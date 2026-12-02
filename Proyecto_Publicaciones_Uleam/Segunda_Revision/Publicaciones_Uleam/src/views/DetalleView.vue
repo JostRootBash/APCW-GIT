@@ -9,12 +9,39 @@ import { canEditPublicacion, canReviewPublicacion, isOwner } from '@/utils/roles
 import { formatDate } from '@/utils/format'
 
 const route = useRoute()
-const { state, getPublicacion } = useUleamStore()
+const { state, getPublicacion, showToast } = useUleamStore()
 
 const publicacion = computed(() => getPublicacion(route.params.id))
 const puedeEditar = computed(() => canEditPublicacion(publicacion.value, state.sesion))
 const puedeRevisar = computed(() => canReviewPublicacion(state.sesion))
 const esPropia = computed(() => isOwner(publicacion.value, state.sesion))
+
+function exportFichaJson() {
+  if (!publicacion.value) return
+  const json = JSON.stringify(publicacion.value, null, 2)
+  const url = URL.createObjectURL(new Blob([json], { type: 'application/json;charset=utf-8' }))
+  const enlace = document.createElement('a')
+  enlace.href = url
+  enlace.download = `${publicacion.value.id}.json`
+  enlace.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+  showToast('Ficha JSON descargada')
+}
+
+async function copyApaCitation() {
+  if (!publicacion.value) return
+  const p = publicacion.value
+  const year = p.fecha ? p.fecha.slice(0, 4) : 's. f.'
+  const revista = p.revista || 'Repositorio Científico ULEAM'
+  const doiPart = p.doi ? ` https://doi.org/${p.doi}` : ''
+  const cita = `${p.autores} (${year}). ${p.titulo}. ${revista}.${doiPart}`
+  try {
+    await navigator.clipboard.writeText(cita)
+    showToast('Cita APA copiada al portapapeles')
+  } catch {
+    showToast(cita)
+  }
+}
 </script>
 
 <template>
@@ -30,13 +57,17 @@ const esPropia = computed(() => isOwner(publicacion.value, state.sesion))
           <h1>Detalle de publicación</h1>
           <p>Consulta la información de la publicación.</p>
         </div>
-        <RouterLink
-          v-if="puedeEditar"
-          class="btn"
-          :to="`/editar/${encodeURIComponent(publicacion.id)}`"
-        >
-          ✎ {{ publicacion.estado === 'Observada' ? 'Corregir' : 'Editar' }}
-        </RouterLink>
+        <div class="btn-group">
+          <button class="btn" type="button" @click="copyApaCitation">Copiar cita APA</button>
+          <button class="btn" type="button" @click="exportFichaJson">{ } Exportar JSON</button>
+          <RouterLink
+            v-if="puedeEditar"
+            class="btn"
+            :to="`/editar/${encodeURIComponent(publicacion.id)}`"
+          >
+            ✎ {{ publicacion.estado === 'Observada' ? 'Corregir' : 'Editar' }}
+          </RouterLink>
+        </div>
       </div>
 
       <div

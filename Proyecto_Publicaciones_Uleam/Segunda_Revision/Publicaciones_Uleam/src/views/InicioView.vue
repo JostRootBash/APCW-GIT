@@ -24,8 +24,18 @@ const misPendientes = computed(() =>
 const recent = computed(() =>
   isAdmin.value ? state.publicaciones.slice(0, 5) : misPublicaciones.value.slice(0, 5),
 )
-const chartValues = [14, 18, 24, 32, 40]
-const chartLabels = [2021, 2022, 2023, 2024, 2025]
+
+const chartLabels = computed(() => {
+  const current = new Date().getFullYear()
+  const base = [2022, 2023, 2024, 2025, Math.max(2026, current)]
+  return [...new Set(base)]
+})
+
+const chartValues = computed(() =>
+  chartLabels.value.map(
+    (year) => state.publicaciones.filter((p) => p.fecha?.startsWith(String(year))).length,
+  ),
+)
 </script>
 
 <template>
@@ -93,7 +103,7 @@ const chartLabels = [2021, 2022, 2023, 2024, 2025]
       </section>
 
       <section class="card">
-        <h2>Publicaciones por año (datos ilustrativos)</h2>
+        <h2>Publicaciones por año (repositorio local)</h2>
         <BarChart :values="chartValues" :labels="chartLabels" />
       </section>
     </div>
@@ -119,7 +129,8 @@ const chartLabels = [2021, 2022, 2023, 2024, 2025]
       <section class="card">
         <h2>Registro institucional</h2>
         <p class="hint">
-          Este prototipo de cliente web guarda los datos en tu navegador (localStorage).
+          Los registros, revisiones y perfiles se persisten en formato JSON dentro de
+          <code>localStorage</code>.
         </p>
       </section>
     </div>

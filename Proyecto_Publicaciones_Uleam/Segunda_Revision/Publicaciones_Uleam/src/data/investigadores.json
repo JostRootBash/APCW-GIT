@@ -1,0 +1,62 @@
+[
+  {
+    "nombre": "María Cedeño",
+    "facultad": "FCVT",
+    "area": "Tecnología",
+    "publicaciones": 12,
+    "estado": "Activo",
+    "correo": "maria.cedeno@uleam.edu.ec",
+    "orcid": "0000-0002-1825-0097",
+    "tituloAcademico": "PhD. en Ciencias de la Computación"
+  },
+  {
+    "nombre": "Luis Zambrano",
+    "facultad": "FCS",
+    "area": "Salud",
+    "publicaciones": 10,
+    "estado": "Activo",
+    "correo": "luis.zambrano@uleam.edu.ec",
+    "orcid": "0000-0001-5109-3700",
+    "tituloAcademico": "Mgtr. en Salud Pública"
+  },
+  {
+    "nombre": "Ana Moreira",
+    "facultad": "FTH",
+    "area": "Educación",
+    "publicaciones": 9,
+    "estado": "Activo",
+    "correo": "ana.moreira@uleam.edu.ec",
+    "orcid": "0000-0003-2410-8812",
+    "tituloAcademico": "PhD. en Ciencias de la Educación"
+  },
+  {
+    "nombre": "Carlos Vera",
+    "facultad": "FCVT",
+    "area": "Ambiente",
+    "publicaciones": 8,
+    "estado": "Activo",
+    "correo": "carlos.vera@uleam.edu.ec",
+    "orcid": "0000-0002-7741-529X",
+    "tituloAcademico": "Mgtr. en Gestión Ambiental"
+  },
+  {
+    "nombre": "Pedro Mera",
+    "facultad": "FCVT",
+    "area": "Tecnología",
+    "publicaciones": 7,
+    "estado": "Activo",
+    "correo": "pedro.mera@uleam.edu.ec",
+    "orcid": "",
+    "tituloAcademico": "Ing. en Tecnologías de la Información"
+  },
+  {
+    "nombre": "Elena Delgado",
+    "facultad": "FCS",
+    "area": "Salud",
+    "publicaciones": 6,
+    "estado": "Inactivo",
+    "correo": "elena.delgado@uleam.edu.ec",
+    "orcid": "",
+    "tituloAcademico": "Mgtr. en Nutrición Clínica"
+  }
+]

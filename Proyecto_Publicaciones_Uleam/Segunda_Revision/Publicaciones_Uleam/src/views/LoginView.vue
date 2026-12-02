@@ -1,18 +1,46 @@
 <script setup>
-import { ref } from 'vue'
+import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useUleamStore } from '@/stores/uleam'
+import { cleanText, isRequired, isValidUleamEmail } from '@/utils/validators'
 
 const router = useRouter()
-const { login, loginDemo } = useUleamStore()
+const { login, loginDemo, showToast } = useUleamStore()
 
 const email = ref('')
 const password = ref('')
 const remember = ref(false)
 const showPassword = ref(false)
+const errors = reactive({
+  email: '',
+  password: '',
+})
+
+function validate() {
+  errors.email = ''
+  errors.password = ''
+
+  if (!isRequired(email.value)) {
+    errors.email = 'Ingresa tu correo institucional.'
+  } else if (!isValidUleamEmail(email.value)) {
+    errors.email = 'Debe ser un correo institucional @uleam.edu.ec o @live.uleam.edu.ec.'
+  }
+
+  if (!String(password.value)) {
+    errors.password = 'Ingresa tu contraseña.'
+  } else if (String(password.value).length < 8) {
+    errors.password = 'La contraseña debe tener al menos 8 caracteres.'
+  }
+
+  return !errors.email && !errors.password
+}
 
 function onSubmit() {
-  if (login(email.value, password.value, remember.value)) {
+  if (!validate()) {
+    showToast('Revisa los campos marcados antes de continuar.')
+    return
+  }
+  if (login(cleanText(email.value), password.value, remember.value)) {
     router.push({ name: 'inicio' })
   }
 }
@@ -45,30 +73,34 @@ function onDemo(tipo) {
         <h1>Gestión de Publicaciones Científicas</h1>
         <p class="hint">Bienvenido. Ingresa con tu cuenta institucional.</p>
 
-        <form @submit.prevent="onSubmit">
+        <form novalidate @submit.prevent="onSubmit">
           <div class="field">
-            <label for="email">Correo institucional</label>
+            <label for="email">Correo institucional *</label>
             <input
               id="email"
               v-model="email"
               type="email"
               placeholder="usuario@uleam.edu.ec"
-              required
+              :class="{ 'input-invalid': errors.email }"
+              @input="errors.email = ''"
             />
+            <p v-if="errors.email" class="field-error">{{ errors.email }}</p>
           </div>
           <div class="field">
-            <label for="password">Contraseña</label>
+            <label for="password">Contraseña *</label>
             <input
               id="password"
               v-model="password"
               :type="showPassword ? 'text' : 'password'"
-              minlength="8"
-              required
+              placeholder="Mínimo 8 caracteres"
+              :class="{ 'input-invalid': errors.password }"
+              @input="errors.password = ''"
             />
+            <p v-if="errors.password" class="field-error">{{ errors.password }}</p>
           </div>
           <p>
             <button class="btn" type="button" @click="showPassword = !showPassword">
-              Mostrar / ocultar contraseña
+              {{ showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña' }}
             </button>
           </p>
           <label class="check">

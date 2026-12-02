@@ -1,0 +1,30 @@
+{
+  "areas": ["Tecnología", "Salud", "Educación", "Ambiente"],
+  "facultades": ["FCVT", "FCS", "FTH", "Otra"],
+  "estadosPublicacion": ["Aprobada", "En revisión", "Observada"],
+  "roles": ["Estudiante", "Docente", "Administrador"],
+  "demoAdmin": {
+    "nombres": "María",
+    "apellidos": "Cedeño",
+    "correo": "maria.cedeno@uleam.edu.ec",
+    "facultad": "FCVT",
+    "area": "Tecnología",
+    "vinculacion": "Administrador",
+    "rol": "Administrador",
+    "tituloAcademico": "PhD. en Ciencias de la Computación",
+    "orcid": "0000-0002-1825-0097",
+    "bio": "Coordinadora de evaluación editorial y repositorio científico de la FCVT - ULEAM."
+  },
+  "demoDocente": {
+    "nombres": "Luis",
+    "apellidos": "Zambrano",
+    "correo": "luis.zambrano@uleam.edu.ec",
+    "facultad": "FCS",
+    "area": "Salud",
+    "vinculacion": "Docente",
+    "rol": "Docente",
+    "tituloAcademico": "Mgtr. en Salud Pública",
+    "orcid": "0000-0001-5109-3700",
+    "bio": "Docente investigador en salud comunitaria de comunidades costeras de Manabí."
+  }
+}

@@ -1,3 +1,5 @@
+export { isValidDoi, isValidPassword, isValidUleamEmail } from './validators.js'
+
 export function formatDate(fecha) {
   if (!fecha) return 'Sin fecha'
   const partes = String(fecha).split('-')
@@ -16,17 +18,4 @@ export function initials(nombres = '', apellidos = '') {
 
 export function todayISO() {
   return new Date().toLocaleDateString('en-CA')
-}
-
-export function isValidDoi(doi) {
-  if (!doi) return true
-  return /^10\.\d{4,9}\/.+/.test(doi)
-}
-
-export function isValidUleamEmail(correo) {
-  return /^[^\s@]+@(live\.)?uleam\.edu\.ec$/i.test(correo)
-}
-
-export function isValidPassword(password) {
-  return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/.test(password)
 }
