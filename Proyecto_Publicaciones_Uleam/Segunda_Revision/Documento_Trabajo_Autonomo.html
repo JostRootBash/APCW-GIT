@@ -1,0 +1,4658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documento del Trabajo Autónomo — Publicaciones Científicas ULEAM</title>
+  <style>
+    :root {
+      --green: #167453;
+      --pale: #e9f4ef;
+      --ink: #1f2d35;
+      --muted: #5b6970;
+      --border: #dce3e6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      line-height: 1.65;
+      margin: 0;
+      background: #f3f6f8;
+      font-size: 13.5px;
+    }
+    .page {
+      max-width: 960px;
+      margin: 24px auto;
+      background: #fff;
+      padding: 48px 56px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    }
+    .toolbar-print {
+      max-width: 960px;
+      margin: 16px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      background: var(--pale);
+      border: 1px solid #b8dccb;
+      border-radius: 8px;
+      color: var(--green);
+    }
+    .toolbar-print button {
+      background: var(--green);
+      color: #fff;
+      border: 0;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cover {
+      text-align: center;
+      padding: 60px 24px;
+      border: 2px solid var(--green);
+      border-radius: 10px;
+      margin-bottom: 40px;
+      page-break-after: always;
+    }
+    .cover .uni {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: 0.5px;
+    }
+    .cover .sub {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 14px;
+    }
+    .cover h1 {
+      font-size: 26px;
+      margin: 48px 0 18px;
+      color: var(--ink);
+    }
+    .cover .meta {
+      margin: 36px auto 0;
+      text-align: left;
+      max-width: 520px;
+      background: #f8fafb;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+    }
+    .cover .meta p { margin: 8px 0; }
+    h2 {
+      color: var(--green);
+      border-bottom: 2px solid var(--pale);
+      padding-bottom: 6px;
+      margin-top: 34px;
+      page-break-after: avoid;
+    }
+    h3 {
+      color: #1c4d3a;
+      margin-top: 22px;
+      page-break-after: avoid;
+    }
+    h4 {
+      margin: 18px 0 6px;
+      color: var(--ink);
+      page-break-after: avoid;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 22px;
+      font-size: 12.5px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--pale);
+      color: #13583f;
+      font-weight: 700;
+    }
+    code {
+      background: #f1f5f7;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+    }
+    pre {
+      background: #f6f8fa;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-size: 11px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      font-size: inherit;
+    }
+    .notice {
+      background: var(--pale);
+      border-left: 4px solid var(--green);
+      padding: 12px 16px;
+      border-radius: 4px;
+      margin: 14px 0;
+    }
+    .code-block { margin-bottom: 18px; }
+    @media print {
+      body { background: #fff; }
+      .toolbar-print { display: none; }
+      .page { box-shadow: none; margin: 0; padding: 18px 24px; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar-print">
+    <span><strong>Vista lista para exportar a PDF:</strong> presiona el botón o usa <code>Ctrl + P</code> → Guardar como PDF.</span>
+    <button type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+  </div>
+
+  <div class="page">
+    <section class="cover">
+      <div class="uni">UNIVERSIDAD LAICA ELOY ALFARO DE MANABÍ (ULEAM)</div>
+      <div class="sub">Manta · Manabí · Ecuador</div>
+      <h1>DOCUMENTO DEL TRABAJO AUTÓNOMO — SEGUNDO PARCIAL</h1>
+      <p style="font-size: 16px; color: var(--green); font-weight: 600;">
+        Software Web de Gestión de Publicaciones Científicas para la ULEAM
+      </p>
+      <div class="meta">
+        <p><strong>Asignatura:</strong> Aplicaciones para el Cliente Web</p>
+        <p><strong>Estudiante:</strong> Jostin Paul Romero Ponce</p>
+        <p><strong>Tema:</strong> Sistema web de publicaciones científicas ULEAM</p>
+        <p><strong>Ciudad:</strong> Manta, Manabí, Ecuador</p>
+        <p><strong>Año:</strong> 2026</p>
+      </div>
+    </section>
+
+    <h2>1. Portada</h2>
+    <p>
+      Documento técnico y funcional del Trabajo Autónomo correspondiente al Segundo Parcial de la asignatura
+      <strong>Aplicaciones para el Cliente Web</strong>, elaborado por <strong>Jostin Paul Romero Ponce</strong>,
+      Universidad Laica Eloy Alfaro de Manabí (ULEAM), Manta, Manabí, Ecuador.
+    </p>
+
+    <h2>2. Descripción del negocio o tema elegido</h2>
+    <p>
+      La <strong>Universidad Laica Eloy Alfaro de Manabí (ULEAM)</strong>, con sede matriz en Manta, Ecuador,
+      impulsa la generación y difusión de conocimiento científico a través de docentes, investigadores y estudiantes
+      de sus facultades (FCVT, FCS, FTH, entre otras) en áreas estratégicas como Tecnología, Salud, Educación y Ambiente.
+    </p>
+    <p>
+      El proceso editorial universitario abarca el envío de manuscritos, validación de metadatos bibliográficos
+      (título, autores, resumen, palabras clave, revista, fecha de publicación, DOI y referencia del PDF), revisión
+      por parte de un administrador editorial, emisión de observaciones para corrección, aprobación y elaboración de
+      reportes estadísticos institucionales. Sin una plataforma centralizada, el seguimiento de estados y la obtención
+      de métricas consolidadas se vuelven dispersos. Por ello, este proyecto implementa un
+      <strong>Software Web de Gestión de Publicaciones Científicas para la ULEAM</strong> centrado en el cliente web.
+    </p>
+
+    <h2>3. Propósito del sistema web</h2>
+    <p>
+      El propósito principal del sistema es ofrecer una aplicación web del lado del cliente que digitalice, valide y
+      centralice la gestión, revisión editorial, exploración comunitaria y reporte estadístico de la producción
+      científica universitaria de la ULEAM.
+    </p>
+    <ul>
+      <li>Estandarizar el registro de publicaciones científicas con validaciones estrictas en JavaScript.</li>
+      <li>Controlar el flujo de revisión editorial por roles (<strong>Estudiante</strong>, <strong>Docente</strong> y <strong>Administrador</strong>).</li>
+      <li>Persistir toda la información localmente en el navegador mediante <code>localStorage</code>, cookies y formato JSON.</li>
+      <li>Facilitar la consulta de artículos aprobados, citas en formato APA y exportación de reportes en CSV y JSON.</li>
+    </ul>
+
+    <h2>4. Requerimientos funcionales y no funcionales</h2>
+    <h3>4.1 Requerimientos funcionales</h3>
+    <table>
+      <thead>
+        <tr><th>Código</th><th>Requerimiento</th><th>Descripción</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>RF-01</strong></td><td>Inicio de sesión y acceso demo</td><td>Autenticación con correo institucional ULEAM (<code>@uleam.edu.ec</code> o <code>@live.uleam.edu.ec</code>), recordar sesión mediante cookie y acceso rápido demo (Administrador y Docente).</td></tr>
+        <tr><td><strong>RF-02</strong></td><td>Registro de cuentas</td><td>Registro de Estudiantes y Docentes validando nombres, apellidos, cédula ecuatoriana de 10 dígitos, facultad, área, correo institucional, contraseña segura y términos, con alta automática en el directorio.</td></tr>
+        <tr><td><strong>RF-03</strong></td><td>Panel de inicio</td><td>Visualización de KPIs institucionales o personales, publicaciones recientes y gráfico de barras dinámico por año según los registros locales.</td></tr>
+        <tr><td><strong>RF-04</strong></td><td>CRUD de publicaciones</td><td>Creación de publicaciones (estado inicial <em>En revisión</em>), edición de envíos pendientes u observados, visualización de detalle y eliminación controlada por rol.</td></tr>
+        <tr><td><strong>RF-05</strong></td><td>Revisión editorial</td><td>Cambio de estado por el Administrador (<em>Aprobada</em>, <em>En revisión</em>, <em>Observada</em> con justificación mínima de 10 caracteres) y retorno automático a <em>En revisión</em> cuando el autor corrige.</td></tr>
+        <tr><td><strong>RF-06</strong></td><td>Catálogo y filtros</td><td>Búsqueda por título, autor o DOI y filtros combinados por año, área y pestañas de estado con contadores.</td></tr>
+        <tr><td><strong>RF-07</strong></td><td>Explorar comunidad</td><td>Consulta unificada de artículos aprobados e investigadores filtrados por área y texto.</td></tr>
+        <tr><td><strong>RF-08</strong></td><td>Directorio de investigadores</td><td>Listado con filtros por facultad y estado; el Administrador puede registrar, editar y activar o inactivar investigadores.</td></tr>
+        <tr><td><strong>RF-09</strong></td><td>Reportes y exportación</td><td>Filtros persistentes por rango de años y área, métricas, barras por área, gráfico anual, tabla resumen y descarga en <strong>CSV</strong> y <strong>JSON</strong>.</td></tr>
+        <tr><td><strong>RF-10</strong></td><td>Cita APA y ficha JSON</td><td>Copia de referencia bibliográfica en formato APA y exportación individual en formato JSON desde el detalle.</td></tr>
+        <tr><td><strong>RF-11</strong></td><td>Cuenta y respaldo JSON</td><td>Edición de perfil académico (ORCID, título, biografía), preferencias locales sincronizadas con el directorio y exportación/importación completa en JSON.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>4.2 Requerimientos no funcionales</h3>
+    <table>
+      <thead>
+        <tr><th>Código</th><th>Categoría</th><th>Descripción</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>RNF-01</strong></td><td>Arquitectura</td><td>Aplicación SPA desarrollada en Vue.js 3, Vite y Vue Router con carga diferida de vistas.</td></tr>
+        <tr><td><strong>RNF-02</strong></td><td>Usabilidad</td><td>Diseño responsivo adaptable a escritorio y móvil, notificaciones <em>toast</em> y errores en línea por campo.</td></tr>
+        <tr><td><strong>RNF-03</strong></td><td>Seguridad cliente</td><td>Guards de navegación por sesión y rol (<code>requiresAuth</code>, <code>requiresAdmin</code>, <code>guest</code>).</td></tr>
+        <tr><td><strong>RNF-04</strong></td><td>Validación</td><td>Validación en JavaScript de todos los campos de entrada, cédula ecuatoriana módulo 10, DOI, ORCID, fechas y PDF ≤ 20 MB.</td></tr>
+        <tr><td><strong>RNF-05</strong></td><td>Almacenamiento</td><td>Persistencia local autónoma mediante <code>localStorage</code>, cookies y datasets en JSON.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>5. Herramientas y tecnologías de programación y almacenamiento de datos utilizado</h2>
+    <ul>
+      <li><strong>Framework:</strong> Vue.js 3 (<code>^3.5.42</code>) con Composition API (<code>&lt;script setup&gt;</code>).</li>
+      <li><strong>Librería de enrutamiento:</strong> Vue Router (<code>^5.3.1</code>) con <code>createWebHistory</code> y guards.</li>
+      <li><strong>Herramientas de compilación y calidad:</strong> Vite (<code>^8.2.2</code>), <code>@vitejs/plugin-vue</code>, <code>vite-plugin-vue-devtools</code> y Prettier (<code>3.9.6</code>).</li>
+      <li><strong>Lenguajes y estándares:</strong> JavaScript (ES Modules), HTML5, CSS3 y JSON.</li>
+      <li><strong>Datasets JSON:</strong> <code>src/data/catalogos.json</code>, <code>src/data/publicaciones.json</code> y <code>src/data/investigadores.json</code>.</li>
+      <li><strong>Almacenamiento del lado del cliente:</strong> <code>localStorage</code> bajo las claves <code>uleam_publicaciones</code>, <code>uleam_investigadores</code>, <code>uleam_usuarios</code>, <code>uleam_sesion</code>, <code>uleam_preferencias</code>, <code>uleam_report_filters</code> y <code>uleam_data_version</code>, además de la cookie <code>uleam_recordar</code>.</li>
+    </ul>
+
+    <h2>6. Código fuente completo</h2>
+    <div class="notice">
+      <strong>Repositorio GitHub (privado):</strong> <code>https://github.com/JostRootBash/APCW-GIT.git</code><br />
+      <strong>Carpeta del proyecto:</strong> <code>Proyecto_Publicaciones_Uleam/Segunda_Revision/Publicaciones_Uleam</code>
+    </div>
+    
+    <div class="code-block">
+      <h4>Archivo: <code>package.json</code></h4>
+      <pre><code>{
+  "name": "publicaciones-uleam",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "prettier --write --experimental-cli src/"
+  },
+  "dependencies": {
+    "vue": "^3.5.42",
+    "vue-router": "^5.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.8",
+    "prettier": "3.9.6",
+    "vite": "^8.2.2",
+    "vite-plugin-vue-devtools": "^8.2.1"
+  },
+  "engines": {
+    "node": "^22.18.0 || &gt;=24.11.0"
+  }
+}</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>index.html</code></h4>
+      <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;link rel="icon" href="/favicon.ico" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+    &lt;meta
+      name="description"
+      content="Sistema de Gestión de Publicaciones Científicas – ULEAM"
+    /&gt;
+    &lt;title&gt;Publicaciones Científicas | ULEAM&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div id="app"&gt;&lt;/div&gt;
+    &lt;script type="module" src="/src/main.js"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>vite.config.js</code></h4>
+      <pre><code>import { fileURLToPath, URL } from 'node:url'
+
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+import vueDevTools from 'vite-plugin-vue-devtools'
+
+// https://vite.dev/config/
+export default defineConfig({
+  base: process.env.VITE_BASE_PATH || '/',
+  plugins: [vue(), vueDevTools()],
+  resolve: {
+    alias: {
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
+})</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/main.js</code></h4>
+      <pre><code>import './assets/main.css'
+
+import { createApp } from 'vue'
+import App from './App.vue'
+import router from './router'
+
+createApp(App).use(router).mount('#app')</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/App.vue</code></h4>
+      <pre><code>&lt;script setup&gt;
+import { RouterView } from 'vue-router'
+import ToastHost from '@/components/ToastHost.vue'
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;RouterView /&gt;
+  &lt;ToastHost /&gt;
+&lt;/template&gt;</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/router/index.js</code></h4>
+      <pre><code>import { createRouter, createWebHistory } from 'vue-router'
+import { useUleamStore } from '@/stores/uleam'
+
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
+  routes: [
+    {
+      path: '/',
+      name: 'login',
+      component: () =&gt; import('../views/LoginView.vue'),
+      meta: { guest: true, title: 'Iniciar sesión' },
+    },
+    {
+      path: '/registro',
+      name: 'registro',
+      component: () =&gt; import('../views/RegisterView.vue'),
+      meta: { guest: true, title: 'Registro' },
+    },
+    {
+      path: '/inicio',
+      name: 'inicio',
+      component: () =&gt; import('../views/InicioView.vue'),
+      meta: { requiresAuth: true, title: 'Inicio' },
+    },
+    {
+      path: '/mis-publicaciones',
+      name: 'mis-publicaciones',
+      component: () =&gt; import('../views/MisPublicacionesView.vue'),
+      meta: { requiresAuth: true, title: 'Mis publicaciones' },
+    },
+    {
+      path: '/publicaciones',
+      name: 'publicaciones',
+      component: () =&gt; import('../views/PublicacionesView.vue'),
+      meta: { requiresAuth: true, title: 'Publicaciones' },
+    },
+    {
+      path: '/nueva-publicacion',
+      name: 'nueva-publicacion',
+      component: () =&gt; import('../views/NuevaPublicacionView.vue'),
+      meta: { requiresAuth: true, title: 'Nueva publicación' },
+    },
+    {
+      path: '/editar/:id',
+      name: 'editar-publicacion',
+      component: () =&gt; import('../views/NuevaPublicacionView.vue'),
+      meta: { requiresAuth: true, title: 'Editar publicación' },
+    },
+    {
+      path: '/detalle/:id',
+      name: 'detalle',
+      component: () =&gt; import('../views/DetalleView.vue'),
+      meta: { requiresAuth: true, title: 'Detalle' },
+    },
+    {
+      path: '/explorar',
+      name: 'explorar',
+      component: () =&gt; import('../views/ExplorarView.vue'),
+      meta: { requiresAuth: true, title: 'Explorar' },
+    },
+    {
+      path: '/investigadores',
+      name: 'investigadores',
+      component: () =&gt; import('../views/InvestigadoresView.vue'),
+      meta: { requiresAuth: true, title: 'Investigadores' },
+    },
+    {
+      path: '/reportes',
+      name: 'reportes',
+      component: () =&gt; import('../views/ReportesView.vue'),
+      meta: { requiresAuth: true, requiresAdmin: true, title: 'Reportes' },
+    },
+    {
+      path: '/cuenta',
+      name: 'cuenta',
+      component: () =&gt; import('../views/CuentaView.vue'),
+      meta: { requiresAuth: true, title: 'Cuenta' },
+    },
+    {
+      path: '/:pathMatch(.*)*',
+      redirect: '/',
+    },
+  ],
+})
+
+router.beforeEach((to) =&gt; {
+  const { isAuthenticated, isAdmin } = useUleamStore()
+
+  if (to.meta.requiresAuth &amp;&amp; !isAuthenticated.value) {
+    return { name: 'login' }
+  }
+
+  if (to.meta.requiresAdmin &amp;&amp; !isAdmin.value) {
+    return { name: 'inicio' }
+  }
+
+  if (to.meta.guest &amp;&amp; isAuthenticated.value &amp;&amp; to.name !== 'registro') {
+    return { name: 'inicio' }
+  }
+
+  document.title = `${to.meta.title || 'ULEAM'} | Publicaciones ULEAM`
+  return true
+})
+
+export default router</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/data/catalogos.json</code></h4>
+      <pre><code>{
+  "areas": ["Tecnología", "Salud", "Educación", "Ambiente"],
+  "facultades": ["FCVT", "FCS", "FTH", "Otra"],
+  "estadosPublicacion": ["Aprobada", "En revisión", "Observada"],
+  "roles": ["Estudiante", "Docente", "Administrador"],
+  "demoAdmin": {
+    "nombres": "María",
+    "apellidos": "Cedeño",
+    "correo": "maria.cedeno@uleam.edu.ec",
+    "facultad": "FCVT",
+    "area": "Tecnología",
+    "vinculacion": "Administrador",
+    "rol": "Administrador",
+    "tituloAcademico": "PhD. en Ciencias de la Computación",
+    "orcid": "0000-0002-1825-0097",
+    "bio": "Coordinadora de evaluación editorial y repositorio científico de la FCVT - ULEAM."
+  },
+  "demoDocente": {
+    "nombres": "Luis",
+    "apellidos": "Zambrano",
+    "correo": "luis.zambrano@uleam.edu.ec",
+    "facultad": "FCS",
+    "area": "Salud",
+    "vinculacion": "Docente",
+    "rol": "Docente",
+    "tituloAcademico": "Mgtr. en Salud Pública",
+    "orcid": "0000-0001-5109-3700",
+    "bio": "Docente investigador en salud comunitaria de comunidades costeras de Manabí."
+  }
+}</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/data/publicaciones.json</code></h4>
+      <pre><code>[
+  {
+    "id": "PUB-2025-040",
+    "titulo": "Inteligencia artificial para el aprendizaje universitario",
+    "autores": "María Cedeño",
+    "area": "Tecnología",
+    "fecha": "2025-11-18",
+    "estado": "Aprobada",
+    "doi": "10.5281/zenodo.2025040",
+    "resumen": "Investigación académica desarrollada en la comunidad universitaria ULEAM sobre modelos adaptativos aplicados a entornos virtuales de aprendizaje.",
+    "palabras": "inteligencia artificial; universidad; aprendizaje",
+    "revista": "Revista Científica de Innovación",
+    "archivo": "ia_aprendizaje_uleam.pdf",
+    "propietario": "maria.cedeno@uleam.edu.ec",
+    "observacion": "",
+    "revisadoPor": "maria.cedeno@uleam.edu.ec",
+    "fechaRevision": "2025-11-20"
+  },
+  {
+    "id": "PUB-2025-039",
+    "titulo": "Salud preventiva en comunidades costeras de Manabí",
+    "autores": "Luis Zambrano",
+    "area": "Salud",
+    "fecha": "2025-11-12",
+    "estado": "En revisión",
+    "doi": "",
+    "resumen": "Estudio epidemiológico descriptivo sobre estrategias de atención primaria y prevención sanitaria en parroquias costeras del cantón Manta.",
+    "palabras": "salud preventiva; Manabí; comunidades costeras",
+    "revista": "Revista Científica de Innovación",
+    "archivo": "",
+    "propietario": "luis.zambrano@uleam.edu.ec",
+    "observacion": "",
+    "revisadoPor": "",
+    "fechaRevision": ""
+  },
+  {
+    "id": "PUB-2025-038",
+    "titulo": "Estrategias de inclusión en la educación superior",
+    "autores": "Ana Moreira",
+    "area": "Educación",
+    "fecha": "2025-11-05",
+    "estado": "Aprobada",
+    "doi": "10.5281/zenodo.2025038",
+    "resumen": "Análisis de metodologías activas y accesibilidad curricular implementadas en carreras de grado de la Universidad Laica Eloy Alfaro de Manabí.",
+    "palabras": "inclusión; educación superior; pedagogía",
+    "revista": "Revista Científica de Innovación",
+    "archivo": "estrategias_inclusion_uleam.pdf",
+    "propietario": "ana.moreira@uleam.edu.ec",
+    "observacion": "",
+    "revisadoPor": "maria.cedeno@uleam.edu.ec",
+    "fechaRevision": "2025-11-08"
+  },
+  {
+    "id": "PUB-2025-037",
+    "titulo": "Calidad del agua en ecosistemas marino-costeros",
+    "autores": "Carlos Vera",
+    "area": "Ambiente",
+    "fecha": "2025-10-28",
+    "estado": "Observada",
+    "doi": "",
+    "resumen": "Evaluación fisicoquímica y microbiológica de muestras de agua superficial en zonas estuarinas y playas de Manta durante el periodo 2025.",
+    "palabras": "calidad del agua; ecosistemas costeros; ambiente",
+    "revista": "Revista Científica de Innovación",
+    "archivo": "",
+    "propietario": "carlos.vera@uleam.edu.ec",
+    "observacion": "El resumen es demasiado general. Amplíe la metodología, agregue resultados preliminares y cite al menos tres referencias actualizadas.",
+    "revisadoPor": "maria.cedeno@uleam.edu.ec",
+    "fechaRevision": "2025-11-02"
+  },
+  {
+    "id": "PUB-2025-036",
+    "titulo": "Transformación digital de las pequeñas empresas",
+    "autores": "Pedro Mera",
+    "area": "Tecnología",
+    "fecha": "2025-10-20",
+    "estado": "Aprobada",
+    "doi": "10.5281/zenodo.2025036",
+    "resumen": "Diagnóstico del nivel de adopción tecnológica, comercio electrónico y automatización operativa en pymes comerciales de la provincia de Manabí.",
+    "palabras": "transformación digital; pymes; tecnología",
+    "revista": "Revista Científica de Innovación",
+    "archivo": "transformacion_digital_pymes.pdf",
+    "propietario": "pedro.mera@uleam.edu.ec",
+    "observacion": "",
+    "revisadoPor": "maria.cedeno@uleam.edu.ec",
+    "fechaRevision": "2025-10-25"
+  },
+  {
+    "id": "PUB-2025-035",
+    "titulo": "Nutrición y bienestar en estudiantes universitarios",
+    "autores": "Elena Delgado",
+    "area": "Salud",
+    "fecha": "2025-10-14",
+    "estado": "Aprobada",
+    "doi": "",
+    "resumen": "Estudio transversal sobre hábitos alimentarios, actividad física y rendimiento académico en estudiantes de ciencias de la salud de la ULEAM.",
+    "palabras": "nutrición; bienestar; universitarios",
+    "revista": "Revista Científica de Innovación",
+    "archivo": "",
+    "propietario": "elena.delgado@uleam.edu.ec",
+    "observacion": "",
+    "revisadoPor": "maria.cedeno@uleam.edu.ec",
+    "fechaRevision": "2025-10-18"
+  },
+  {
+    "id": "PUB-2025-034",
+    "titulo": "Uso de laboratorios virtuales en formación técnica",
+    "autores": "Luis Zambrano",
+    "area": "Tecnología",
+    "fecha": "2025-10-08",
+    "estado": "Observada",
+    "doi": "",
+    "resumen": "Propuesta de implementación de laboratorios virtuales para fortalecer la práctica académica en carreras técnicas de la ULEAM.",
+    "palabras": "laboratorios; educación; tecnología",
+    "revista": "Revista Científica de Innovación",
+    "archivo": "",
+    "propietario": "luis.zambrano@uleam.edu.ec",
+    "observacion": "Falta adjuntar el PDF completo y aclarar la muestra de estudiantes utilizada en la experiencia piloto.",
+    "revisadoPor": "maria.cedeno@uleam.edu.ec",
+    "fechaRevision": "2025-10-12"
+  },
+  {
+    "id": "PUB-2024-021",
+    "titulo": "Analítica de datos para la retención estudiantil en carreras TIC",
+    "autores": "María Cedeño; Pedro Mera",
+    "area": "Tecnología",
+    "fecha": "2024-09-15",
+    "estado": "Aprobada",
+    "doi": "10.5281/zenodo.2024021",
+    "resumen": "Aplicación de algoritmos de clasificación supervisada para identificar factores tempranos de deserción universitaria en la Facultad de Ciencias de la Vida y Tecnologías.",
+    "palabras": "analítica de datos; retención estudiantil; TIC",
+    "revista": "Revista Tecnológica ESPOL",
+    "archivo": "analitica_retencion_uleam.pdf",
+    "propietario": "maria.cedeno@uleam.edu.ec",
+    "observacion": "",
+    "revisadoPor": "maria.cedeno@uleam.edu.ec",
+    "fechaRevision": "2024-09-22"
+  },
+  {
+    "id": "PUB-2023-014",
+    "titulo": "Gestión sostenible de residuos sólidos en puertos pesqueros de Manabí",
+    "autores": "Carlos Vera",
+    "area": "Ambiente",
+    "fecha": "2023-07-10",
+    "estado": "Aprobada",
+    "doi": "10.5281/zenodo.2023014",
+    "resumen": "Modelo de economía circular orientado a la clasificación, valorización y reducción de desechos orgánicos e industriales en terminales pesqueras artesanales.",
+    "palabras": "sostenibilidad; residuos sólidos; economía circular",
+    "revista": "Revista Ambiente y Desarrollo",
+    "archivo": "gestion_residuos_manabi.pdf",
+    "propietario": "carlos.vera@uleam.edu.ec",
+    "observacion": "",
+    "revisadoPor": "maria.cedeno@uleam.edu.ec",
+    "fechaRevision": "2023-07-18"
+  },
+  {
+    "id": "PUB-2022-009",
+    "titulo": "Competencias digitales docentes en la postpandemia en Manta",
+    "autores": "Ana Moreira",
+    "area": "Educación",
+    "fecha": "2022-11-03",
+    "estado": "Aprobada",
+    "doi": "10.5281/zenodo.2022009",
+    "resumen": "Evaluación diagnóstica de competencias tecnopedagógicas en docentes universitarios tras la transición hacia modalidades híbridas de enseñanza.",
+    "palabras": "competencias digitales; docencia; educación híbrida",
+    "revista": "Revista Educación Superior Manabí",
+    "archivo": "competencias_digitales_manta.pdf",
+    "propietario": "ana.moreira@uleam.edu.ec",
+    "observacion": "",
+    "revisadoPor": "maria.cedeno@uleam.edu.ec",
+    "fechaRevision": "2022-11-11"
+  }
+]</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/data/investigadores.json</code></h4>
+      <pre><code>[
+  {
+    "nombre": "María Cedeño",
+    "facultad": "FCVT",
+    "area": "Tecnología",
+    "publicaciones": 12,
+    "estado": "Activo",
+    "correo": "maria.cedeno@uleam.edu.ec",
+    "orcid": "0000-0002-1825-0097",
+    "tituloAcademico": "PhD. en Ciencias de la Computación"
+  },
+  {
+    "nombre": "Luis Zambrano",
+    "facultad": "FCS",
+    "area": "Salud",
+    "publicaciones": 10,
+    "estado": "Activo",
+    "correo": "luis.zambrano@uleam.edu.ec",
+    "orcid": "0000-0001-5109-3700",
+    "tituloAcademico": "Mgtr. en Salud Pública"
+  },
+  {
+    "nombre": "Ana Moreira",
+    "facultad": "FTH",
+    "area": "Educación",
+    "publicaciones": 9,
+    "estado": "Activo",
+    "correo": "ana.moreira@uleam.edu.ec",
+    "orcid": "0000-0003-2410-8812",
+    "tituloAcademico": "PhD. en Ciencias de la Educación"
+  },
+  {
+    "nombre": "Carlos Vera",
+    "facultad": "FCVT",
+    "area": "Ambiente",
+    "publicaciones": 8,
+    "estado": "Activo",
+    "correo": "carlos.vera@uleam.edu.ec",
+    "orcid": "0000-0002-7741-529X",
+    "tituloAcademico": "Mgtr. en Gestión Ambiental"
+  },
+  {
+    "nombre": "Pedro Mera",
+    "facultad": "FCVT",
+    "area": "Tecnología",
+    "publicaciones": 7,
+    "estado": "Activo",
+    "correo": "pedro.mera@uleam.edu.ec",
+    "orcid": "",
+    "tituloAcademico": "Ing. en Tecnologías de la Información"
+  },
+  {
+    "nombre": "Elena Delgado",
+    "facultad": "FCS",
+    "area": "Salud",
+    "publicaciones": 6,
+    "estado": "Inactivo",
+    "correo": "elena.delgado@uleam.edu.ec",
+    "orcid": "",
+    "tituloAcademico": "Mgtr. en Nutrición Clínica"
+  }
+]</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/data/seed.js</code></h4>
+      <pre><code>import catalogos from './catalogos.json'
+import publicaciones from './publicaciones.json'
+import investigadores from './investigadores.json'
+
+export const SEED_PUBLICATIONS = publicaciones
+export const SEED_RESEARCHERS = investigadores
+
+export const AREAS = catalogos.areas
+export const FACULTADES = catalogos.facultades
+export const ESTADOS_PUB = catalogos.estadosPublicacion
+export const ROLES = catalogos.roles
+
+export const DEMO_ADMIN = catalogos.demoAdmin
+export const DEMO_DOCENTE = catalogos.demoDocente</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/stores/uleam.js</code></h4>
+      <pre><code>import { computed, reactive } from 'vue'
+import {
+  AREAS,
+  DEMO_ADMIN,
+  DEMO_DOCENTE,
+  ESTADOS_PUB,
+  FACULTADES,
+  SEED_PUBLICATIONS,
+  SEED_RESEARCHERS,
+} from '@/data/seed'
+import { normalizeRol } from '@/utils/roles'
+import { todayISO } from '@/utils/format'
+
+const PREFIX = 'uleam_'
+const DATA_VERSION = 3
+
+function load(key, fallback) {
+  try {
+    const raw = localStorage.getItem(PREFIX + key)
+    return raw ? JSON.parse(raw) : fallback
+  } catch {
+    return fallback
+  }
+}
+
+function save(key, value) {
+  localStorage.setItem(PREFIX + key, JSON.stringify(value))
+}
+
+function normalizePublicacion(p) {
+  return {
+    observacion: '',
+    propietario: '',
+    revisadoPor: '',
+    fechaRevision: '',
+    revista: '',
+    doi: '',
+    archivo: '',
+    ...p,
+  }
+}
+
+function normalizeInvestigador(r) {
+  return {
+    orcid: '',
+    tituloAcademico: '',
+    publicaciones: 0,
+    estado: 'Activo',
+    ...r,
+  }
+}
+
+function ensureData() {
+  const version = load('data_version', 1)
+  const storedPubs = load('publicaciones', null)
+
+  if (!Array.isArray(storedPubs)) {
+    save('publicaciones', SEED_PUBLICATIONS.map(normalizePublicacion))
+  } else if (version &lt; DATA_VERSION) {
+    const existingIds = new Set(storedPubs.map((p) =&gt; p.id))
+    const merged = [
+      ...storedPubs.map(normalizePublicacion),
+      ...SEED_PUBLICATIONS.filter((p) =&gt; !existingIds.has(p.id)).map(normalizePublicacion),
+    ]
+    save('publicaciones', merged)
+  }
+
+  const storedRes = load('investigadores', null)
+  if (!Array.isArray(storedRes)) {
+    save('investigadores', SEED_RESEARCHERS.map(normalizeInvestigador))
+  } else if (version &lt; DATA_VERSION) {
+    const byEmail = new Map(SEED_RESEARCHERS.map((r) =&gt; [r.correo, r]))
+    const mergedRes = storedRes.map((r) =&gt;
+      normalizeInvestigador({ ...(byEmail.get(r.correo) || {}), ...r }),
+    )
+    save('investigadores', mergedRes)
+  }
+
+  if (version &lt; DATA_VERSION) {
+    save('data_version', DATA_VERSION)
+  }
+}
+
+ensureData()
+
+const state = reactive({
+  publicaciones: load('publicaciones', SEED_PUBLICATIONS).map(normalizePublicacion),
+  investigadores: load('investigadores', SEED_RESEARCHERS).map(normalizeInvestigador),
+  usuarios: load('usuarios', []),
+  sesion: load('sesion', null),
+  preferencias: load('preferencias', {
+    notificaciones: true,
+    visible: true,
+    resumen: false,
+  }),
+  reportFilters: load('report_filters', { from: '2021', to: String(new Date().getFullYear()), area: '' }),
+  toastMessage: '',
+  toastTimer: null,
+})
+
+if (state.sesion) {
+  state.sesion = {
+    ...state.sesion,
+    rol: normalizeRol(state.sesion),
+  }
+}
+
+function persistPublicaciones() {
+  save('publicaciones', state.publicaciones)
+}
+
+function persistInvestigadores() {
+  save('investigadores', state.investigadores)
+}
+
+function persistUsuarios() {
+  save('usuarios', state.usuarios)
+}
+
+function persistSesion() {
+  save('sesion', state.sesion)
+}
+
+function persistPreferencias() {
+  save('preferencias', state.preferencias)
+}
+
+function persistReportFilters() {
+  save('report_filters', state.reportFilters)
+}
+
+export function useUleamStore() {
+  const isAuthenticated = computed(() =&gt; Boolean(state.sesion))
+  const isAdmin = computed(() =&gt; normalizeRol(state.sesion) === 'Administrador')
+  const rolActual = computed(() =&gt; normalizeRol(state.sesion))
+
+  const misPublicaciones = computed(() =&gt; {
+    const correo = state.sesion?.correo
+    if (!correo) return []
+    return state.publicaciones.filter((p) =&gt; p.propietario === correo)
+  })
+
+  function showToast(mensaje) {
+    state.toastMessage = mensaje
+    if (state.toastTimer) clearTimeout(state.toastTimer)
+    state.toastTimer = setTimeout(() =&gt; {
+      state.toastMessage = ''
+      state.toastTimer = null
+    }, 3200)
+  }
+
+  function setSesion(usuario) {
+    state.sesion = {
+      ...usuario,
+      rol: normalizeRol(usuario),
+      vinculacion: usuario.vinculacion || normalizeRol(usuario),
+    }
+    persistSesion()
+  }
+
+  function login(correo, password, recordar = false) {
+    const email = correo.trim().toLowerCase()
+    const usuario = state.usuarios.find((u) =&gt; u.correo === email &amp;&amp; u.password === password)
+    if (!usuario) {
+      showToast('Correo o contraseña incorrectos. Regístrate o utiliza el modo demostración.')
+      return false
+    }
+    const { password: _, ...datos } = usuario
+    setSesion(datos)
+    if (recordar) {
+      document.cookie = 'uleam_recordar=1;max-age=604800;path=/;SameSite=Lax'
+    } else {
+      document.cookie = 'uleam_recordar=;max-age=0;path=/'
+    }
+    return true
+  }
+
+  function loginDemo(tipo = 'admin') {
+    setSesion(tipo === 'docente' ? DEMO_DOCENTE : DEMO_ADMIN)
+  }
+
+  function upsertResearcherFromUser(usuario, visible = true) {
+    if (!usuario?.correo) return
+    const correo = usuario.correo.trim().toLowerCase()
+    const nombre = `${usuario.nombres || ''} ${usuario.apellidos || ''}`.trim() || correo
+    const index = state.investigadores.findIndex((r) =&gt; r.correo === correo)
+
+    if (index &gt;= 0) {
+      state.investigadores[index] = normalizeInvestigador({
+        ...state.investigadores[index],
+        nombre,
+        facultad: usuario.facultad || state.investigadores[index].facultad,
+        area: usuario.area || state.investigadores[index].area,
+        orcid: usuario.orcid ?? state.investigadores[index].orcid,
+        tituloAcademico: usuario.tituloAcademico ?? state.investigadores[index].tituloAcademico,
+        estado: visible ? 'Activo' : 'Inactivo',
+      })
+    } else if (visible) {
+      state.investigadores.unshift(
+        normalizeInvestigador({
+          nombre,
+          facultad: usuario.facultad || 'FCVT',
+          area: usuario.area || 'Tecnología',
+          publicaciones: state.publicaciones.filter((p) =&gt; p.propietario === correo).length,
+          estado: 'Activo',
+          correo,
+          orcid: usuario.orcid || '',
+          tituloAcademico: usuario.tituloAcademico || '',
+        }),
+      )
+    }
+    persistInvestigadores()
+  }
+
+  function register(datos) {
+    const correo = datos.correo.trim().toLowerCase()
+    if (state.usuarios.some((u) =&gt; u.correo === correo)) {
+      showToast('Ese correo ya está registrado.')
+      return false
+    }
+
+    const rol = normalizeRol({ vinculacion: datos.vinculacion, rol: datos.rol })
+    if (rol === 'Administrador') {
+      showToast('El rol Administrador no se registra aquí. Usa el modo demostración.')
+      return false
+    }
+
+    const nuevo = {
+      ...datos,
+      nombres: datos.nombres.trim(),
+      apellidos: datos.apellidos.trim(),
+      cedula: datos.cedula.trim(),
+      correo,
+      rol,
+      vinculacion: datos.vinculacion || rol,
+    }
+    delete nuevo.confirmar
+    delete nuevo.terminos
+
+    state.usuarios.push(nuevo)
+    persistUsuarios()
+    upsertResearcherFromUser(nuevo, true)
+    showToast('Cuenta creada. Ahora inicia sesión.')
+    return true
+  }
+
+  function logout() {
+    state.sesion = null
+    persistSesion()
+    document.cookie = 'uleam_recordar=;max-age=0;path=/'
+  }
+
+  function updateSesion(datos) {
+    const actualizada = {
+      ...state.sesion,
+      ...datos,
+      rol: normalizeRol({ ...state.sesion, ...datos }),
+    }
+    state.sesion = actualizada
+    persistSesion()
+
+    // Sincronizar también en el registro local de usuarios para mantener cambios tras cerrar sesión
+    const userIndex = state.usuarios.findIndex((u) =&gt; u.correo === actualizada.correo)
+    if (userIndex &gt;= 0) {
+      state.usuarios[userIndex] = {
+        ...state.usuarios[userIndex],
+        ...datos,
+      }
+      persistUsuarios()
+    }
+  }
+
+  function updatePreferencias(prefs) {
+    state.preferencias = { ...prefs }
+    persistPreferencias()
+    if (state.sesion) {
+      upsertResearcherFromUser(state.sesion, Boolean(prefs.visible))
+    }
+  }
+
+  function updateReportFilters(filters) {
+    state.reportFilters = { ...filters }
+    persistReportFilters()
+  }
+
+  function getPublicacion(id) {
+    return state.publicaciones.find((p) =&gt; p.id === id) || null
+  }
+
+  function savePublicacion(datos, idExistente = null) {
+    if (idExistente) {
+      const index = state.publicaciones.findIndex((p) =&gt; p.id === idExistente)
+      if (index &lt; 0) return
+
+      const actual = state.publicaciones[index]
+      const actualizado = {
+        ...actual,
+        ...datos,
+        id: actual.id,
+        propietario: actual.propietario || state.sesion?.correo || '',
+      }
+
+      // Docente/estudiante no cambian el flujo administrativo; al corregir vuelve a revisión.
+      if (!isAdmin.value) {
+        actualizado.estado =
+          actual.estado === 'Observada' || actual.estado === 'En revisión'
+            ? 'En revisión'
+            : actual.estado
+        actualizado.observacion = actual.observacion || ''
+        actualizado.revisadoPor = actual.revisadoPor || ''
+        actualizado.fechaRevision = actual.fechaRevision || ''
+      }
+
+      state.publicaciones[index] = normalizePublicacion(actualizado)
+    } else {
+      const propietario = state.sesion?.correo || ''
+      const nueva = normalizePublicacion({
+        ...datos,
+        estado: 'En revisión',
+        propietario,
+        observacion: '',
+        revisadoPor: '',
+        fechaRevision: '',
+      })
+      state.publicaciones.unshift(nueva)
+
+      const resIndex = state.investigadores.findIndex((r) =&gt; r.correo === propietario)
+      if (resIndex &gt;= 0) {
+        state.investigadores[resIndex] = {
+          ...state.investigadores[resIndex],
+          publicaciones: Number(state.investigadores[resIndex].publicaciones || 0) + 1,
+        }
+        persistInvestigadores()
+      }
+    }
+
+    persistPublicaciones()
+    showToast('Publicación guardada correctamente')
+  }
+
+  function revisarPublicacion(id, { estado, observacion = '' }) {
+    if (!isAdmin.value) {
+      showToast('Solo el administrador puede revisar publicaciones.')
+      return false
+    }
+
+    if (!ESTADOS_PUB.includes(estado)) {
+      showToast('Estado de revisión no válido.')
+      return false
+    }
+
+    if (estado === 'Observada' &amp;&amp; String(observacion).trim().length &lt; 10) {
+      showToast('Debes indicar una justificación de al menos 10 caracteres.')
+      return false
+    }
+
+    const index = state.publicaciones.findIndex((p) =&gt; p.id === id)
+    if (index &lt; 0) {
+      showToast('Publicación no encontrada.')
+      return false
+    }
+
+    state.publicaciones[index] = {
+      ...state.publicaciones[index],
+      estado,
+      observacion: estado === 'Observada' ? String(observacion).trim() : '',
+      revisadoPor: state.sesion?.correo || '',
+      fechaRevision: todayISO(),
+    }
+    persistPublicaciones()
+    showToast(`Estado actualizado a «${estado}»`)
+    return true
+  }
+
+  function deletePublicacion(id) {
+    state.publicaciones = state.publicaciones.filter((p) =&gt; p.id !== id)
+    persistPublicaciones()
+    showToast('Publicación eliminada')
+  }
+
+  function saveInvestigador(datos, correoOriginal = null) {
+    if (!isAdmin.value) {
+      showToast('Solo el administrador puede gestionar el directorio de investigadores.')
+      return false
+    }
+    const correo = datos.correo.trim().toLowerCase()
+    const targetCorreo = correoOriginal ? correoOriginal.trim().toLowerCase() : correo
+    const existingIdx = state.investigadores.findIndex((r) =&gt; r.correo === targetCorreo)
+
+    if (!correoOriginal &amp;&amp; existingIdx &gt;= 0) {
+      showToast('Ya existe un investigador registrado con ese correo institucional.')
+      return false
+    }
+
+    const payload = normalizeInvestigador({
+      nombre: datos.nombre.trim(),
+      correo,
+      facultad: FACULTADES.includes(datos.facultad) ? datos.facultad : 'FCVT',
+      area: AREAS.includes(datos.area) ? datos.area : 'Tecnología',
+      publicaciones: Number(datos.publicaciones || 0),
+      estado: datos.estado === 'Inactivo' ? 'Inactivo' : 'Activo',
+      orcid: (datos.orcid || '').trim(),
+      tituloAcademico: (datos.tituloAcademico || '').trim(),
+    })
+
+    if (existingIdx &gt;= 0) {
+      state.investigadores[existingIdx] = payload
+    } else {
+      state.investigadores.unshift(payload)
+    }
+
+    persistInvestigadores()
+    showToast(correoOriginal ? 'Investigador actualizado' : 'Investigador registrado correctamente')
+    return true
+  }
+
+  function toggleInvestigadorEstado(correo) {
+    if (!isAdmin.value) {
+      showToast('Solo el administrador puede cambiar el estado del investigador.')
+      return false
+    }
+    const index = state.investigadores.findIndex((r) =&gt; r.correo === correo)
+    if (index &lt; 0) return false
+    const nuevoEstado = state.investigadores[index].estado === 'Activo' ? 'Inactivo' : 'Activo'
+    state.investigadores[index] = {
+      ...state.investigadores[index],
+      estado: nuevoEstado,
+    }
+    persistInvestigadores()
+    showToast(`Investigador marcado como ${nuevoEstado}`)
+    return true
+  }
+
+  function exportRepositoryJson() {
+    return JSON.stringify(
+      {
+        sistema: 'Publicaciones Científicas ULEAM',
+        version: DATA_VERSION,
+        exportadoEn: new Date().toISOString(),
+        publicaciones: state.publicaciones,
+        investigadores: state.investigadores,
+      },
+      null,
+      2,
+    )
+  }
+
+  function importRepositoryJson(rawText) {
+    try {
+      const parsed = JSON.parse(rawText)
+      const pubs = Array.isArray(parsed) ? parsed : parsed?.publicaciones
+      if (!Array.isArray(pubs) || !pubs.length) {
+        showToast('El archivo JSON no contiene un arreglo válido de publicaciones.')
+        return false
+      }
+
+      const validPubs = pubs.filter(
+        (p) =&gt;
+          p &amp;&amp;
+          typeof p.id === 'string' &amp;&amp;
+          typeof p.titulo === 'string' &amp;&amp;
+          typeof p.autores === 'string' &amp;&amp;
+          typeof p.fecha === 'string',
+      )
+
+      if (!validPubs.length) {
+        showToast('Las publicaciones del archivo JSON no cumplen con la estructura esperada.')
+        return false
+      }
+
+      state.publicaciones = validPubs.map((p) =&gt;
+        normalizePublicacion({
+          ...p,
+          area: AREAS.includes(p.area) ? p.area : 'Tecnología',
+          estado: ESTADOS_PUB.includes(p.estado) ? p.estado : 'En revisión',
+        }),
+      )
+      persistPublicaciones()
+
+      if (Array.isArray(parsed?.investigadores) &amp;&amp; parsed.investigadores.length) {
+        const validRes = parsed.investigadores.filter(
+          (r) =&gt; r &amp;&amp; typeof r.nombre === 'string' &amp;&amp; typeof r.correo === 'string',
+        )
+        if (validRes.length) {
+          state.investigadores = validRes.map(normalizeInvestigador)
+          persistInvestigadores()
+        }
+      }
+
+      showToast(`Datos JSON importados (${state.publicaciones.length} publicaciones).`)
+      return true
+    } catch {
+      showToast('Archivo JSON inválido. Verifica su formato.')
+      return false
+    }
+  }
+
+  function resetDemoData() {
+    state.publicaciones = SEED_PUBLICATIONS.map(normalizePublicacion)
+    state.investigadores = SEED_RESEARCHERS.map(normalizeInvestigador)
+    persistPublicaciones()
+    persistInvestigadores()
+    save('data_version', DATA_VERSION)
+    showToast('Datos semilla JSON restaurados correctamente.')
+  }
+
+  return {
+    state,
+    isAuthenticated,
+    isAdmin,
+    rolActual,
+    misPublicaciones,
+    showToast,
+    login,
+    loginDemo,
+    register,
+    logout,
+    updateSesion,
+    updatePreferencias,
+    updateReportFilters,
+    getPublicacion,
+    savePublicacion,
+    revisarPublicacion,
+    deletePublicacion,
+    saveInvestigador,
+    toggleInvestigadorEstado,
+    exportRepositoryJson,
+    importRepositoryJson,
+    resetDemoData,
+  }
+}</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/utils/validators.js</code></h4>
+      <pre><code>function currentTodayISO() {
+  return new Date().toLocaleDateString('en-CA')
+}
+
+export function cleanText(value) {
+  return String(value ?? '').trim()
+}
+
+export function isRequired(value, minLength = 1) {
+  return cleanText(value).length &gt;= minLength
+}
+
+export function isValidPersonName(value) {
+  const text = cleanText(value)
+  if (text.length &lt; 2 || text.length &gt; 80) return false
+  return /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ' -]+$/.test(text)
+}
+
+export function isValidEcuadorianCedula(cedula) {
+  const digits = cleanText(cedula)
+  if (!/^\d{10}$/.test(digits)) return false
+
+  const provincia = Number(digits.slice(0, 2))
+  if (!((provincia &gt;= 1 &amp;&amp; provincia &lt;= 24) || provincia === 30)) return false
+
+  const tercerDigito = Number(digits[2])
+  if (tercerDigito &gt;= 6) return false
+
+  const coeficientes = [2, 1, 2, 1, 2, 1, 2, 1, 2]
+  let suma = 0
+  for (let i = 0; i &lt; 9; i += 1) {
+    let valor = Number(digits[i]) * coeficientes[i]
+    if (valor &gt;= 10) valor -= 9
+    suma += valor
+  }
+  const verificador = (10 - (suma % 10)) % 10
+  return verificador === Number(digits[9])
+}
+
+export function isValidUleamEmail(correo) {
+  return /^[^\s@]+@(live\.)?uleam\.edu\.ec$/i.test(cleanText(correo))
+}
+
+export function isValidPassword(password) {
+  return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/.test(String(password ?? ''))
+}
+
+export function isValidDoi(doi) {
+  const value = cleanText(doi)
+  if (!value) return true
+  return /^10\.\d{4,9}\/\S+$/.test(value)
+}
+
+export function isValidOrcid(orcid) {
+  const value = cleanText(orcid)
+  if (!value) return true
+  return /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(value)
+}
+
+export function isValidPublicationDate(fecha) {
+  const value = cleanText(fecha)
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
+  const parsed = new Date(`${value}T00:00:00`)
+  if (Number.isNaN(parsed.getTime())) return false
+  const [y, m, d] = value.split('-').map(Number)
+  if (parsed.getFullYear() !== y || parsed.getMonth() + 1 !== m || parsed.getDate() !== d) {
+    return false
+  }
+  return y &gt;= 1990 &amp;&amp; value &lt;= currentTodayISO()
+}
+
+export function isValidKeywords(palabras) {
+  const items = cleanText(palabras)
+    .split(/[;,]/)
+    .map((s) =&gt; s.trim())
+    .filter(Boolean)
+  return items.length &gt;= 2 &amp;&amp; items.every((item) =&gt; item.length &gt;= 2)
+}
+
+export function isValidPdfFile(file) {
+  if (!file) return true
+  const isPdf = file.name.toLowerCase().endsWith('.pdf') || file.type === 'application/pdf'
+  return isPdf &amp;&amp; file.size &gt; 0 &amp;&amp; file.size &lt;= 20 * 1048576
+}</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/utils/format.js</code></h4>
+      <pre><code>export { isValidDoi, isValidPassword, isValidUleamEmail } from './validators.js'
+
+export function formatDate(fecha) {
+  if (!fecha) return 'Sin fecha'
+  const partes = String(fecha).split('-')
+  return partes.length === 3 ? `${partes[2]}/${partes[1]}/${partes[0]}` : fecha
+}
+
+export function statusClass(estado) {
+  if (estado === 'En revisión') return 'revision'
+  if (estado === 'Observada' || estado === 'Inactivo') return 'observada'
+  return ''
+}
+
+export function initials(nombres = '', apellidos = '') {
+  return `${nombres?.[0] || ''}${apellidos?.[0] || ''}`.toUpperCase() || 'U'
+}
+
+export function todayISO() {
+  return new Date().toLocaleDateString('en-CA')
+}</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/utils/roles.js</code></h4>
+      <pre><code>export function normalizeRol(usuario) {
+  if (!usuario) return 'Estudiante'
+  if (usuario.rol) return usuario.rol
+
+  const vinculo = String(usuario.vinculacion || '').toLowerCase()
+  if (vinculo.includes('admin')) return 'Administrador'
+  if (vinculo.includes('docente') || vinculo.includes('investigador')) return 'Docente'
+  return 'Estudiante'
+}
+
+export function isAdminUser(usuario) {
+  return normalizeRol(usuario) === 'Administrador'
+}
+
+export function isOwner(publicacion, usuario) {
+  if (!publicacion || !usuario?.correo) return false
+  return publicacion.propietario === usuario.correo
+}
+
+export function canEditPublicacion(publicacion, usuario) {
+  if (!usuario || !publicacion) return false
+  if (isAdminUser(usuario)) return true
+  if (!isOwner(publicacion, usuario)) return false
+  return publicacion.estado === 'En revisión' || publicacion.estado === 'Observada'
+}
+
+export function canDeletePublicacion(publicacion, usuario) {
+  if (!usuario || !publicacion) return false
+  if (isAdminUser(usuario)) return true
+  return isOwner(publicacion, usuario) &amp;&amp; publicacion.estado !== 'Aprobada'
+}
+
+export function canReviewPublicacion(usuario) {
+  return isAdminUser(usuario)
+}</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/layouts/AppLayout.vue</code></h4>
+      <pre><code>&lt;script setup&gt;
+import { computed, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { useUleamStore } from '@/stores/uleam'
+import { initials } from '@/utils/format'
+
+defineProps({
+  title: { type: String, default: '' },
+})
+
+const route = useRoute()
+const router = useRouter()
+const { state, isAdmin, logout } = useUleamStore()
+const sidebarOpen = ref(false)
+
+const navItems = computed(() =&gt; {
+  const items = [
+    { to: '/inicio', label: 'Inicio', icon: '⌂' },
+    { to: '/mis-publicaciones', label: 'Mis publicaciones', icon: '▣' },
+    { to: '/publicaciones', label: isAdmin.value ? 'Catálogo / Revisión' : 'Publicaciones', icon: '▤' },
+    { to: '/nueva-publicacion', label: 'Nueva publicación', icon: '⊕' },
+    { to: '/explorar', label: 'Explorar', icon: '⌕' },
+    { to: '/investigadores', label: 'Investigadores', icon: '♙' },
+  ]
+
+  if (isAdmin.value) {
+    items.push({ to: '/reportes', label: 'Reportes', icon: '▥' })
+  }
+
+  items.push({ to: '/cuenta', label: 'Cuenta', icon: '⚙' })
+  return items
+})
+
+const sessionName = computed(
+  () =&gt; `${state.sesion?.nombres || 'Usuario'} ${state.sesion?.apellidos || ''}`.trim(),
+)
+const sessionRole = computed(() =&gt; state.sesion?.rol || state.sesion?.vinculacion || 'Estudiante')
+const sessionAvatar = computed(() =&gt; initials(state.sesion?.nombres, state.sesion?.apellidos))
+
+function isActive(path) {
+  if (path === '/nueva-publicacion') {
+    return route.path.startsWith('/nueva-publicacion') || route.path.startsWith('/editar')
+  }
+  if (path === '/mis-publicaciones') {
+    return route.path.startsWith('/mis-publicaciones')
+  }
+  if (path === '/publicaciones') {
+    return route.path.startsWith('/publicaciones')
+  }
+  if (path === '/detalle') {
+    return route.path.startsWith('/detalle')
+  }
+  return route.path === path || route.path.startsWith(path + '/')
+}
+
+function closeSidebar() {
+  sidebarOpen.value = false
+}
+
+function handleLogout() {
+  logout()
+  router.push({ name: 'login' })
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div class="layout"&gt;
+    &lt;aside id="sidebar" class="sidebar" :class="{ open: sidebarOpen }"&gt;
+      &lt;div&gt;
+        &lt;div class="brand"&gt;
+          ULEAM
+          &lt;small&gt;
+            Universidad Laica Eloy Alfaro
+            &lt;br /&gt;
+            de Manabí
+          &lt;/small&gt;
+        &lt;/div&gt;
+        &lt;p class="hint" style="margin-top: 25px"&gt;
+          Gestión de Publicaciones
+          &lt;br /&gt;
+          Científicas
+        &lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;div&gt;
+        &lt;p class="side-label"&gt;ESPACIO ACADÉMICO&lt;/p&gt;
+        &lt;nav class="nav" aria-label="Navegación principal"&gt;
+          &lt;RouterLink
+            v-for="item in navItems"
+            :key="item.to"
+            :to="item.to"
+            :class="{ active: isActive(item.to) }"
+            @click="closeSidebar"
+          &gt;
+            &lt;span aria-hidden="true"&gt;{{ item.icon }}&lt;/span&gt;
+            {{ item.label }}
+          &lt;/RouterLink&gt;
+        &lt;/nav&gt;
+      &lt;/div&gt;
+
+      &lt;div class="side-bottom"&gt;
+        &lt;div class="card"&gt;
+          ¿Necesitas ayuda?
+          &lt;p&gt;investigacion@uleam.edu.ec&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;p&gt;
+          &lt;a href="#" @click.prevent="handleLogout"&gt;⇥ Cerrar sesión&lt;/a&gt;
+        &lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/aside&gt;
+
+    &lt;div&gt;
+      &lt;header class="topbar"&gt;
+        &lt;button
+          class="btn mobile-toggle"
+          aria-label="Abrir menú"
+          type="button"
+          @click="sidebarOpen = !sidebarOpen"
+        &gt;
+          ☰
+        &lt;/button&gt;
+        &lt;span&gt;
+          Sistema de Gestión de Publicaciones Científicas – ULEAM　 ›　 {{ title }}
+        &lt;/span&gt;
+        &lt;div class="profile"&gt;
+          &lt;span class="avatar"&gt;{{ sessionAvatar }}&lt;/span&gt;
+          &lt;div&gt;
+            &lt;b&gt;{{ sessionName }}&lt;/b&gt;
+            &lt;small style="display: block; color: #89949a"&gt;{{ sessionRole }}&lt;/small&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/header&gt;
+      &lt;main&gt;
+        &lt;slot /&gt;
+      &lt;/main&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/components/BarChart.vue</code></h4>
+      <pre><code>&lt;script setup&gt;
+import { computed } from 'vue'
+
+const props = defineProps({
+  values: { type: Array, required: true },
+  labels: { type: Array, required: true },
+})
+
+const max = computed(() =&gt; Math.max(1, ...props.values))
+
+function barHeight(value) {
+  return Math.max(5, (value / max.value) * 175)
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div class="bar-chart" role="img" aria-label="Gráfico de barras"&gt;
+    &lt;div v-for="(value, i) in values" :key="labels[i]" class="bar-unit"&gt;
+      &lt;b&gt;{{ value }}&lt;/b&gt;
+      &lt;div class="bar" :style="{ height: barHeight(value) + 'px' }"&gt;&lt;/div&gt;
+      &lt;small&gt;{{ labels[i] }}&lt;/small&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/components/ReviewPanel.vue</code></h4>
+      <pre><code>&lt;script setup&gt;
+import { ref, watch } from 'vue'
+import { ESTADOS_PUB } from '@/data/seed'
+import { useUleamStore } from '@/stores/uleam'
+import { cleanText } from '@/utils/validators'
+
+const props = defineProps({
+  publicacion: { type: Object, required: true },
+})
+
+const { revisarPublicacion } = useUleamStore()
+
+const estado = ref(props.publicacion.estado)
+const observacion = ref(props.publicacion.observacion || '')
+const error = ref('')
+
+watch(
+  () =&gt; props.publicacion,
+  (valor) =&gt; {
+    estado.value = valor.estado
+    observacion.value = valor.observacion || ''
+    error.value = ''
+  },
+  { deep: true },
+)
+
+function onSubmit() {
+  error.value = ''
+  if (!ESTADOS_PUB.includes(estado.value)) {
+    error.value = 'Selecciona un estado válido.'
+    return
+  }
+  if (estado.value === 'Observada' &amp;&amp; cleanText(observacion.value).length &lt; 10) {
+    error.value = 'Ingresa una justificación de al menos 10 caracteres.'
+    return
+  }
+  revisarPublicacion(props.publicacion.id, {
+    estado: estado.value,
+    observacion: observacion.value,
+  })
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;section class="card" style="margin-top: 16px"&gt;
+    &lt;h2&gt;Revisión administrativa&lt;/h2&gt;
+    &lt;p class="hint"&gt;
+      Solo el administrador puede definir el estado real de la publicación.
+    &lt;/p&gt;
+
+    &lt;div class="field"&gt;
+      &lt;label for="review-estado"&gt;Estado&lt;/label&gt;
+      &lt;select id="review-estado" v-model="estado" @change="error = ''"&gt;
+        &lt;option v-for="e in ESTADOS_PUB" :key="e" :value="e"&gt;{{ e }}&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/div&gt;
+
+    &lt;div v-if="estado === 'Observada'" class="field"&gt;
+      &lt;label for="review-obs"&gt;Justificación de la observación *&lt;/label&gt;
+      &lt;textarea
+        id="review-obs"
+        v-model="observacion"
+        rows="4"
+        placeholder="Indica qué debe corregir o completar el autor…"
+        :class="{ 'input-invalid': error }"
+        @input="error = ''"
+      /&gt;
+      &lt;p v-if="error" class="field-error"&gt;{{ error }}&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;button class="btn primary" type="button" style="width: 100%" @click="onSubmit"&gt;
+      Guardar revisión
+    &lt;/button&gt;
+  &lt;/section&gt;
+&lt;/template&gt;</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/components/StatusBadge.vue</code></h4>
+      <pre><code>&lt;script setup&gt;
+import { computed } from 'vue'
+import { statusClass } from '@/utils/format'
+
+const props = defineProps({
+  estado: { type: String, required: true },
+})
+
+const clase = computed(() =&gt; statusClass(props.estado))
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;span class="pill" :class="clase"&gt;● {{ estado }}&lt;/span&gt;
+&lt;/template&gt;</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/components/ToastHost.vue</code></h4>
+      <pre><code>&lt;script setup&gt;
+import { useUleamStore } from '@/stores/uleam'
+
+const { state } = useUleamStore()
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div v-if="state.toastMessage" class="toast"&gt;{{ state.toastMessage }}&lt;/div&gt;
+&lt;/template&gt;</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/views/LoginView.vue</code></h4>
+      <pre><code>&lt;script setup&gt;
+import { reactive, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { useUleamStore } from '@/stores/uleam'
+import { cleanText, isRequired, isValidUleamEmail } from '@/utils/validators'
+
+const router = useRouter()
+const { login, loginDemo, showToast } = useUleamStore()
+
+const email = ref('')
+const password = ref('')
+const remember = ref(false)
+const showPassword = ref(false)
+const errors = reactive({
+  email: '',
+  password: '',
+})
+
+function validate() {
+  errors.email = ''
+  errors.password = ''
+
+  if (!isRequired(email.value)) {
+    errors.email = 'Ingresa tu correo institucional.'
+  } else if (!isValidUleamEmail(email.value)) {
+    errors.email = 'Debe ser un correo institucional @uleam.edu.ec o @live.uleam.edu.ec.'
+  }
+
+  if (!String(password.value)) {
+    errors.password = 'Ingresa tu contraseña.'
+  } else if (String(password.value).length &lt; 8) {
+    errors.password = 'La contraseña debe tener al menos 8 caracteres.'
+  }
+
+  return !errors.email &amp;&amp; !errors.password
+}
+
+function onSubmit() {
+  if (!validate()) {
+    showToast('Revisa los campos marcados antes de continuar.')
+    return
+  }
+  if (login(cleanText(email.value), password.value, remember.value)) {
+    router.push({ name: 'inicio' })
+  }
+}
+
+function onDemo(tipo) {
+  loginDemo(tipo)
+  router.push({ name: 'inicio' })
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div class="auth"&gt;
+    &lt;section class="auth-left"&gt;
+      &lt;div class="brand"&gt;
+        ULEAM
+        &lt;small&gt;Universidad Laica Eloy Alfaro de Manabí&lt;/small&gt;
+      &lt;/div&gt;
+      &lt;h1&gt;
+        El conocimiento crece
+        &lt;br /&gt;
+        cuando se comparte.
+      &lt;/h1&gt;
+      &lt;p&gt;Un espacio para visibilizar la producción científica de nuestra comunidad universitaria.&lt;/p&gt;
+      &lt;p class="hint" style="margin-top: 40px"&gt;Manta, Manabí · Ecuador&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;section class="auth-right"&gt;
+      &lt;div class="auth-box"&gt;
+        &lt;p style="color: var(--green)"&gt;♧ PORTAL ACADÉMICO ULEAM&lt;/p&gt;
+        &lt;h1&gt;Gestión de Publicaciones Científicas&lt;/h1&gt;
+        &lt;p class="hint"&gt;Bienvenido. Ingresa con tu cuenta institucional.&lt;/p&gt;
+
+        &lt;form novalidate @submit.prevent="onSubmit"&gt;
+          &lt;div class="field"&gt;
+            &lt;label for="email"&gt;Correo institucional *&lt;/label&gt;
+            &lt;input
+              id="email"
+              v-model="email"
+              type="email"
+              placeholder="usuario@uleam.edu.ec"
+              :class="{ 'input-invalid': errors.email }"
+              @input="errors.email = ''"
+            /&gt;
+            &lt;p v-if="errors.email" class="field-error"&gt;{{ errors.email }}&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div class="field"&gt;
+            &lt;label for="password"&gt;Contraseña *&lt;/label&gt;
+            &lt;input
+              id="password"
+              v-model="password"
+              :type="showPassword ? 'text' : 'password'"
+              placeholder="Mínimo 8 caracteres"
+              :class="{ 'input-invalid': errors.password }"
+              @input="errors.password = ''"
+            /&gt;
+            &lt;p v-if="errors.password" class="field-error"&gt;{{ errors.password }}&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;p&gt;
+            &lt;button class="btn" type="button" @click="showPassword = !showPassword"&gt;
+              {{ showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña' }}
+            &lt;/button&gt;
+          &lt;/p&gt;
+          &lt;label class="check"&gt;
+            &lt;input v-model="remember" type="checkbox" /&gt;
+            Recordar sesión (cookie de demostración)
+          &lt;/label&gt;
+          &lt;p&gt;
+            &lt;button class="btn primary" type="submit"&gt;Iniciar sesión&lt;/button&gt;
+          &lt;/p&gt;
+        &lt;/form&gt;
+
+        &lt;div class="auth-links"&gt;
+          &lt;RouterLink to="/registro"&gt;Crear cuenta (Estudiante / Docente)&lt;/RouterLink&gt;
+          &lt;button class="btn" type="button" @click="onDemo('admin')"&gt;
+            Entrar como Administrador (demo)
+          &lt;/button&gt;
+          &lt;button class="btn" type="button" @click="onDemo('docente')"&gt;
+            Entrar como Docente (demo)
+          &lt;/button&gt;
+          &lt;p class="hint"&gt;
+            El administrador revisa estados. Docentes y estudiantes publican y corrigen
+            observaciones.
+          &lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/views/RegisterView.vue</code></h4>
+      <pre><code>&lt;script setup&gt;
+import { reactive } from 'vue'
+import { useRouter } from 'vue-router'
+import { AREAS, FACULTADES } from '@/data/seed'
+import { useUleamStore } from '@/stores/uleam'
+import {
+  cleanText,
+  isValidEcuadorianCedula,
+  isValidPassword,
+  isValidPersonName,
+  isValidUleamEmail,
+} from '@/utils/validators'
+
+const router = useRouter()
+const { register, showToast } = useUleamStore()
+
+const form = reactive({
+  nombres: '',
+  apellidos: '',
+  cedula: '',
+  vinculacion: 'Estudiante',
+  facultad: 'FCVT',
+  area: 'Tecnología',
+  correo: '',
+  password: '',
+  confirmar: '',
+  terminos: false,
+})
+
+const errors = reactive({
+  nombres: '',
+  apellidos: '',
+  cedula: '',
+  vinculacion: '',
+  facultad: '',
+  area: '',
+  correo: '',
+  password: '',
+  confirmar: '',
+  terminos: '',
+})
+
+function validate() {
+  Object.keys(errors).forEach((k) =&gt; {
+    errors[k] = ''
+  })
+
+  if (!isValidPersonName(form.nombres)) {
+    errors.nombres = 'Ingresa nombres válidos (solo letras, mínimo 2 caracteres).'
+  }
+  if (!isValidPersonName(form.apellidos)) {
+    errors.apellidos = 'Ingresa apellidos válidos (solo letras, mínimo 2 caracteres).'
+  }
+  if (!isValidEcuadorianCedula(form.cedula)) {
+    errors.cedula = 'Ingresa una cédula ecuatoriana válida de 10 dígitos.'
+  }
+  if (!['Estudiante', 'Docente'].includes(form.vinculacion)) {
+    errors.vinculacion = 'Selecciona una vinculación válida.'
+  }
+  if (!FACULTADES.includes(form.facultad)) {
+    errors.facultad = 'Selecciona una facultad válida.'
+  }
+  if (!AREAS.includes(form.area)) {
+    errors.area = 'Selecciona un área de investigación válida.'
+  }
+  if (!isValidUleamEmail(form.correo)) {
+    errors.correo = 'Usa un correo institucional @uleam.edu.ec o @live.uleam.edu.ec.'
+  }
+  if (!isValidPassword(form.password)) {
+    errors.password = 'Mínimo 8 caracteres, incluyendo mayúscula, minúscula y número.'
+  }
+  if (form.confirmar !== form.password || !form.confirmar) {
+    errors.confirmar = 'Las contraseñas no coinciden.'
+  }
+  if (!form.terminos) {
+    errors.terminos = 'Debes aceptar los términos de uso del prototipo.'
+  }
+
+  return Object.values(errors).every((e) =&gt; !e)
+}
+
+function onSubmit() {
+  if (!validate()) {
+    showToast('Corrige los campos señalados en el formulario.')
+    return
+  }
+
+  const correo = cleanText(form.correo).toLowerCase()
+  if (register({ ...form, correo, rol: form.vinculacion })) {
+    setTimeout(() =&gt; router.push({ name: 'login' }), 900)
+  }
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div class="auth"&gt;
+    &lt;section class="auth-left"&gt;
+      &lt;div class="brand"&gt;
+        ULEAM
+        &lt;small&gt;Universidad Laica Eloy Alfaro de Manabí&lt;/small&gt;
+      &lt;/div&gt;
+      &lt;h1&gt;
+        El conocimiento crece
+        &lt;br /&gt;
+        cuando se comparte.
+      &lt;/h1&gt;
+      &lt;p&gt;Investigación · Innovación · Conocimiento&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;section class="auth-right"&gt;
+      &lt;div class="auth-box" style="max-width: 580px"&gt;
+        &lt;p style="color: var(--green)"&gt;♧ PORTAL ACADÉMICO ULEAM&lt;/p&gt;
+        &lt;h1&gt;Crea tu cuenta institucional&lt;/h1&gt;
+        &lt;p class="hint"&gt;Completa tus datos personales y académicos.&lt;/p&gt;
+
+        &lt;form novalidate @submit.prevent="onSubmit"&gt;
+          &lt;div class="formgrid"&gt;
+            &lt;div class="field"&gt;
+              &lt;label for="reg-nombres"&gt;Nombres *&lt;/label&gt;
+              &lt;input
+                id="reg-nombres"
+                v-model="form.nombres"
+                :class="{ 'input-invalid': errors.nombres }"
+                @input="errors.nombres = ''"
+              /&gt;
+              &lt;p v-if="errors.nombres" class="field-error"&gt;{{ errors.nombres }}&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="field"&gt;
+              &lt;label for="reg-apellidos"&gt;Apellidos *&lt;/label&gt;
+              &lt;input
+                id="reg-apellidos"
+                v-model="form.apellidos"
+                :class="{ 'input-invalid': errors.apellidos }"
+                @input="errors.apellidos = ''"
+              /&gt;
+              &lt;p v-if="errors.apellidos" class="field-error"&gt;{{ errors.apellidos }}&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="field"&gt;
+              &lt;label for="reg-cedula"&gt;Cédula o identificación *&lt;/label&gt;
+              &lt;input
+                id="reg-cedula"
+                v-model="form.cedula"
+                maxlength="10"
+                inputmode="numeric"
+                placeholder="13xxxxxxxx"
+                :class="{ 'input-invalid': errors.cedula }"
+                @input="errors.cedula = ''"
+              /&gt;
+              &lt;p v-if="errors.cedula" class="field-error"&gt;{{ errors.cedula }}&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="field"&gt;
+              &lt;label for="reg-vinculacion"&gt;Vinculación *&lt;/label&gt;
+              &lt;select
+                id="reg-vinculacion"
+                v-model="form.vinculacion"
+                :class="{ 'input-invalid': errors.vinculacion }"
+                @change="errors.vinculacion = ''"
+              &gt;
+                &lt;option value="Estudiante"&gt;Estudiante&lt;/option&gt;
+                &lt;option value="Docente"&gt;Docente&lt;/option&gt;
+              &lt;/select&gt;
+              &lt;p v-if="errors.vinculacion" class="field-error"&gt;{{ errors.vinculacion }}&lt;/p&gt;
+              &lt;p class="hint"&gt;El Administrador no se registra aquí; usa el acceso demo.&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="field"&gt;
+              &lt;label for="reg-facultad"&gt;Facultad *&lt;/label&gt;
+              &lt;select
+                id="reg-facultad"
+                v-model="form.facultad"
+                :class="{ 'input-invalid': errors.facultad }"
+              &gt;
+                &lt;option v-for="f in FACULTADES" :key="f" :value="f"&gt;{{ f }}&lt;/option&gt;
+              &lt;/select&gt;
+              &lt;p v-if="errors.facultad" class="field-error"&gt;{{ errors.facultad }}&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="field"&gt;
+              &lt;label for="reg-area"&gt;Área de investigación *&lt;/label&gt;
+              &lt;select
+                id="reg-area"
+                v-model="form.area"
+                :class="{ 'input-invalid': errors.area }"
+              &gt;
+                &lt;option v-for="a in AREAS" :key="a" :value="a"&gt;{{ a }}&lt;/option&gt;
+              &lt;/select&gt;
+              &lt;p v-if="errors.area" class="field-error"&gt;{{ errors.area }}&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="field full"&gt;
+              &lt;label for="reg-correo"&gt;Correo institucional *&lt;/label&gt;
+              &lt;input
+                id="reg-correo"
+                v-model="form.correo"
+                type="email"
+                placeholder="usuario@live.uleam.edu.ec"
+                :class="{ 'input-invalid': errors.correo }"
+                @input="errors.correo = ''"
+              /&gt;
+              &lt;p v-if="errors.correo" class="field-error"&gt;{{ errors.correo }}&lt;/p&gt;
+              &lt;p class="hint"&gt;Solo se acepta correo institucional de ULEAM.&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="field"&gt;
+              &lt;label for="reg-password"&gt;Contraseña *&lt;/label&gt;
+              &lt;input
+                id="reg-password"
+                v-model="form.password"
+                type="password"
+                :class="{ 'input-invalid': errors.password }"
+                @input="errors.password = ''"
+              /&gt;
+              &lt;p v-if="errors.password" class="field-error"&gt;{{ errors.password }}&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="field"&gt;
+              &lt;label for="reg-confirmar"&gt;Confirmar contraseña *&lt;/label&gt;
+              &lt;input
+                id="reg-confirmar"
+                v-model="form.confirmar"
+                type="password"
+                :class="{ 'input-invalid': errors.confirmar }"
+                @input="errors.confirmar = ''"
+              /&gt;
+              &lt;p v-if="errors.confirmar" class="field-error"&gt;{{ errors.confirmar }}&lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;p class="hint"&gt;Mínimo 8 caracteres, una mayúscula, una minúscula y un número.&lt;/p&gt;
+          &lt;label class="check"&gt;
+            &lt;input v-model="form.terminos" type="checkbox" @change="errors.terminos = ''" /&gt;
+            Acepto los términos de uso de este prototipo académico.
+          &lt;/label&gt;
+          &lt;p v-if="errors.terminos" class="field-error"&gt;{{ errors.terminos }}&lt;/p&gt;
+          &lt;p&gt;
+            &lt;button class="btn primary" type="submit"&gt;Crear cuenta&lt;/button&gt;
+          &lt;/p&gt;
+        &lt;/form&gt;
+
+        &lt;div class="auth-links"&gt;
+          &lt;RouterLink to="/"&gt;¿Ya tienes una cuenta? Iniciar sesión&lt;/RouterLink&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/views/InicioView.vue</code></h4>
+      <pre><code>&lt;script setup&gt;
+import { computed } from 'vue'
+import AppLayout from '@/layouts/AppLayout.vue'
+import BarChart from '@/components/BarChart.vue'
+import StatusBadge from '@/components/StatusBadge.vue'
+import { useUleamStore } from '@/stores/uleam'
+import { formatDate } from '@/utils/format'
+
+const { state, isAdmin, misPublicaciones } = useUleamStore()
+
+const totalPubs = computed(() =&gt; state.publicaciones.length)
+const totalResearchers = computed(() =&gt; state.investigadores.length)
+const pending = computed(
+  () =&gt; state.publicaciones.filter((p) =&gt; p.estado === 'En revisión').length,
+)
+const approved = computed(
+  () =&gt; state.publicaciones.filter((p) =&gt; p.estado === 'Aprobada').length,
+)
+const misPendientes = computed(() =&gt;
+  misPublicaciones.value.filter(
+    (p) =&gt; p.estado === 'En revisión' || p.estado === 'Observada',
+  ),
+)
+const recent = computed(() =&gt;
+  isAdmin.value ? state.publicaciones.slice(0, 5) : misPublicaciones.value.slice(0, 5),
+)
+
+const chartLabels = computed(() =&gt; {
+  const current = new Date().getFullYear()
+  const base = [2022, 2023, 2024, 2025, Math.max(2026, current)]
+  return [...new Set(base)]
+})
+
+const chartValues = computed(() =&gt;
+  chartLabels.value.map(
+    (year) =&gt; state.publicaciones.filter((p) =&gt; p.fecha?.startsWith(String(year))).length,
+  ),
+)
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;AppLayout title="La investigación, en perspectiva"&gt;
+    &lt;div class="heading"&gt;
+      &lt;div&gt;
+        &lt;h1&gt;La investigación, en perspectiva&lt;/h1&gt;
+        &lt;p&gt;
+          {{
+            isAdmin
+              ? 'Panel administrativo: revisa, aprueba u observa la producción científica.'
+              : 'Bienvenido/a. Publica tus aportes y da seguimiento a tus revisiones.'
+          }}
+        &lt;/p&gt;
+      &lt;/div&gt;
+      &lt;RouterLink class="btn primary" to="/nueva-publicacion"&gt;＋ Nueva publicación&lt;/RouterLink&gt;
+    &lt;/div&gt;
+
+    &lt;div class="grid"&gt;
+      &lt;div class="card stat"&gt;
+        &lt;span&gt;{{ isAdmin ? 'Total institucional' : 'Mis publicaciones' }}&lt;/span&gt;
+        &lt;strong&gt;{{ isAdmin ? totalPubs : misPublicaciones.length }}&lt;/strong&gt;
+      &lt;/div&gt;
+      &lt;div class="card stat"&gt;
+        &lt;span&gt;Investigadores&lt;/span&gt;
+        &lt;strong&gt;{{ totalResearchers }}&lt;/strong&gt;
+      &lt;/div&gt;
+      &lt;div class="card stat"&gt;
+        &lt;span&gt;{{ isAdmin ? 'En revisión' : 'Mis pendientes' }}&lt;/span&gt;
+        &lt;strong&gt;{{ isAdmin ? pending : misPendientes.length }}&lt;/strong&gt;
+      &lt;/div&gt;
+      &lt;div class="card stat"&gt;
+        &lt;span&gt;Aprobadas&lt;/span&gt;
+        &lt;strong&gt;
+          {{
+            isAdmin
+              ? approved
+              : misPublicaciones.filter((p) =&gt; p.estado === 'Aprobada').length
+          }}
+        &lt;/strong&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="two"&gt;
+      &lt;section class="card"&gt;
+        &lt;h2&gt;
+          {{ isAdmin ? 'Publicaciones recientes' : 'Mis envíos recientes' }}
+          &lt;RouterLink
+            :to="isAdmin ? '/publicaciones' : '/mis-publicaciones'"
+            style="float: right; font-size: 12px"
+          &gt;
+            Ver todas →
+          &lt;/RouterLink&gt;
+        &lt;/h2&gt;
+        &lt;div v-if="!recent.length" class="empty"&gt;Aún no hay publicaciones para mostrar.&lt;/div&gt;
+        &lt;div v-for="p in recent" :key="p.id" class="rowitem"&gt;
+          &lt;div&gt;
+            &lt;RouterLink :to="`/detalle/${encodeURIComponent(p.id)}`"&gt;
+              &lt;b&gt;{{ p.titulo }}&lt;/b&gt;
+            &lt;/RouterLink&gt;
+            &lt;p class="hint"&gt;{{ p.autores }} · {{ formatDate(p.fecha) }}&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;StatusBadge :estado="p.estado" /&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      &lt;section class="card"&gt;
+        &lt;h2&gt;Publicaciones por año (repositorio local)&lt;/h2&gt;
+        &lt;BarChart :values="chartValues" :labels="chartLabels" /&gt;
+      &lt;/section&gt;
+    &lt;/div&gt;
+
+    &lt;div class="two"&gt;
+      &lt;section class="card"&gt;
+        &lt;h2&gt;{{ isAdmin ? 'Cola de revisión' : 'Mis observaciones' }}&lt;/h2&gt;
+        &lt;p class="hint"&gt;
+          {{
+            isAdmin
+              ? 'Revisa las publicaciones pendientes de validación y define su estado.'
+              : 'Consulta lo que el administrador marcó para corregir o completar.'
+          }}
+        &lt;/p&gt;
+        &lt;RouterLink
+          v-if="isAdmin"
+          :to="{ path: '/publicaciones', query: { estado: 'En revisión' } }"
+        &gt;
+          Revisar →
+        &lt;/RouterLink&gt;
+        &lt;RouterLink v-else to="/mis-publicaciones"&gt;Ir a mis publicaciones →&lt;/RouterLink&gt;
+      &lt;/section&gt;
+      &lt;section class="card"&gt;
+        &lt;h2&gt;Registro institucional&lt;/h2&gt;
+        &lt;p class="hint"&gt;
+          Los registros, revisiones y perfiles se persisten en formato JSON dentro de
+          &lt;code&gt;localStorage&lt;/code&gt;.
+        &lt;/p&gt;
+      &lt;/section&gt;
+    &lt;/div&gt;
+  &lt;/AppLayout&gt;
+&lt;/template&gt;</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/views/MisPublicacionesView.vue</code></h4>
+      <pre><code>&lt;script setup&gt;
+import { computed, ref } from 'vue'
+import AppLayout from '@/layouts/AppLayout.vue'
+import StatusBadge from '@/components/StatusBadge.vue'
+import { useUleamStore } from '@/stores/uleam'
+import { canDeletePublicacion, canEditPublicacion } from '@/utils/roles'
+import { formatDate } from '@/utils/format'
+
+const { state, misPublicaciones, deletePublicacion } = useUleamStore()
+
+const filtro = ref('pendientes')
+
+const tabs = [
+  { value: 'pendientes', label: 'En revisión / Observadas' },
+  { value: 'todas', label: 'Todas las mías' },
+  { value: 'En revisión', label: 'En revisión' },
+  { value: 'Observada', label: 'Observadas' },
+  { value: 'Aprobada', label: 'Aprobadas' },
+]
+
+const lista = computed(() =&gt; {
+  if (filtro.value === 'todas') return misPublicaciones.value
+  if (filtro.value === 'pendientes') {
+    return misPublicaciones.value.filter(
+      (p) =&gt; p.estado === 'En revisión' || p.estado === 'Observada',
+    )
+  }
+  return misPublicaciones.value.filter((p) =&gt; p.estado === filtro.value)
+})
+
+function countTab(value) {
+  if (value === 'todas') return misPublicaciones.value.length
+  if (value === 'pendientes') {
+    return misPublicaciones.value.filter(
+      (p) =&gt; p.estado === 'En revisión' || p.estado === 'Observada',
+    ).length
+  }
+  return misPublicaciones.value.filter((p) =&gt; p.estado === value).length
+}
+
+function onDelete(id) {
+  if (confirm('¿Eliminar esta publicación?')) {
+    deletePublicacion(id)
+  }
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;AppLayout title="Mis publicaciones"&gt;
+    &lt;div class="heading"&gt;
+      &lt;div&gt;
+        &lt;h1&gt;Mis publicaciones&lt;/h1&gt;
+        &lt;p&gt;
+          Aquí ves solo lo que has enviado: en revisión, observadas para corregir y aprobadas.
+        &lt;/p&gt;
+      &lt;/div&gt;
+      &lt;RouterLink class="btn primary" to="/nueva-publicacion"&gt;＋ Nueva publicación&lt;/RouterLink&gt;
+    &lt;/div&gt;
+
+    &lt;section class="card"&gt;
+      &lt;div class="tabs"&gt;
+        &lt;button
+          v-for="tab in tabs"
+          :key="tab.value"
+          type="button"
+          :class="{ active: filtro === tab.value }"
+          @click="filtro = tab.value"
+        &gt;
+          {{ tab.label }} · {{ countTab(tab.value) }}
+        &lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class="tablewrap"&gt;
+        &lt;table&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;
+              &lt;th&gt;Título&lt;/th&gt;
+              &lt;th&gt;Área&lt;/th&gt;
+              &lt;th&gt;Fecha&lt;/th&gt;
+              &lt;th&gt;Estado&lt;/th&gt;
+              &lt;th&gt;Observación del admin&lt;/th&gt;
+              &lt;th&gt;Acciones&lt;/th&gt;
+            &lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr v-if="!lista.length"&gt;
+              &lt;td colspan="6" class="empty"&gt;
+                No tienes publicaciones en este filtro. Crea una nueva para enviarla a revisión.
+              &lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr v-for="p in lista" :key="p.id"&gt;
+              &lt;td&gt;
+                &lt;b&gt;{{ p.titulo }}&lt;/b&gt;
+                &lt;small&gt;{{ p.id }}&lt;/small&gt;
+              &lt;/td&gt;
+              &lt;td&gt;{{ p.area }}&lt;/td&gt;
+              &lt;td&gt;{{ formatDate(p.fecha) }}&lt;/td&gt;
+              &lt;td&gt;&lt;StatusBadge :estado="p.estado" /&gt;&lt;/td&gt;
+              &lt;td&gt;
+                &lt;span v-if="p.estado === 'Observada' &amp;&amp; p.observacion" class="hint"&gt;
+                  {{ p.observacion }}
+                &lt;/span&gt;
+                &lt;span v-else class="hint"&gt;—&lt;/span&gt;
+              &lt;/td&gt;
+              &lt;td&gt;
+                &lt;div class="actions"&gt;
+                  &lt;RouterLink :to="`/detalle/${encodeURIComponent(p.id)}`" title="Ver"&gt;◉&lt;/RouterLink&gt;
+                  &lt;RouterLink
+                    v-if="canEditPublicacion(p, state.sesion)"
+                    :to="`/editar/${encodeURIComponent(p.id)}`"
+                    title="Corregir / editar"
+                  &gt;
+                    ✎
+                  &lt;/RouterLink&gt;
+                  &lt;button
+                    v-if="canDeletePublicacion(p, state.sesion)"
+                    type="button"
+                    title="Eliminar"
+                    @click="onDelete(p.id)"
+                  &gt;
+                    ✕
+                  &lt;/button&gt;
+                &lt;/div&gt;
+              &lt;/td&gt;
+            &lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+
+      &lt;p class="hint"&gt;
+        Si una publicación está «Observada», corrígela según la justificación del administrador.
+        Al guardar volverá automáticamente a «En revisión».
+      &lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/AppLayout&gt;
+&lt;/template&gt;</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/views/PublicacionesView.vue</code></h4>
+      <pre><code>&lt;script setup&gt;
+import { computed, ref, watch } from 'vue'
+import { useRoute } from 'vue-router'
+import AppLayout from '@/layouts/AppLayout.vue'
+import StatusBadge from '@/components/StatusBadge.vue'
+import { AREAS, ESTADOS_PUB } from '@/data/seed'
+import { useUleamStore } from '@/stores/uleam'
+import { canDeletePublicacion, canEditPublicacion, canReviewPublicacion } from '@/utils/roles'
+import { formatDate } from '@/utils/format'
+
+const route = useRoute()
+const { state, isAdmin, deletePublicacion } = useUleamStore()
+
+const search = ref('')
+const year = ref('')
+const area = ref('')
+const status = ref('')
+
+watch(
+  () =&gt; route.query.estado,
+  (valor) =&gt; {
+    if (typeof valor === 'string') status.value = valor
+  },
+  { immediate: true },
+)
+
+const tabs = [
+  { value: '', label: 'Todas' },
+  { value: 'Aprobada', label: 'Aprobadas' },
+  { value: 'En revisión', label: 'En revisión' },
+  { value: 'Observada', label: 'Observadas' },
+]
+
+const filtradas = computed(() =&gt; {
+  const q = search.value.toLowerCase()
+  return state.publicaciones.filter((p) =&gt; {
+    const texto = `${p.titulo} ${p.autores} ${p.doi || ''}`.toLowerCase()
+    return (
+      texto.includes(q) &amp;&amp;
+      (!status.value || p.estado === status.value) &amp;&amp;
+      (!area.value || p.area === area.value) &amp;&amp;
+      (!year.value || p.fecha.startsWith(year.value))
+    )
+  })
+})
+
+function countByStatus(valor) {
+  if (!valor) return state.publicaciones.length
+  return state.publicaciones.filter((p) =&gt; p.estado === valor).length
+}
+
+function onDelete(id) {
+  if (confirm('¿Eliminar esta publicación?')) {
+    deletePublicacion(id)
+  }
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;AppLayout title="Publicaciones"&gt;
+    &lt;div class="heading"&gt;
+      &lt;div&gt;
+        &lt;h1&gt;Publicaciones&lt;/h1&gt;
+        &lt;p&gt;
+          {{
+            isAdmin
+              ? 'Catálogo institucional. Desde el detalle puedes aprobar u observar cada artículo.'
+              : 'Catálogo institucional de la producción científica ULEAM.'
+          }}
+        &lt;/p&gt;
+      &lt;/div&gt;
+      &lt;RouterLink class="btn primary" to="/nueva-publicacion"&gt;＋ Nueva publicación&lt;/RouterLink&gt;
+    &lt;/div&gt;
+
+    &lt;section class="card"&gt;
+      &lt;div class="toolbar"&gt;
+        &lt;input
+          v-model="search"
+          aria-label="Buscar publicaciones"
+          placeholder="Buscar por título, autor o DOI…"
+        /&gt;
+        &lt;select v-model="year" aria-label="Año"&gt;
+          &lt;option value=""&gt;Todos los años&lt;/option&gt;
+          &lt;option v-for="y in [2026, 2025, 2024, 2023, 2022, 2021]" :key="y" :value="String(y)"&gt;
+            {{ y }}
+          &lt;/option&gt;
+        &lt;/select&gt;
+        &lt;select v-model="area" aria-label="Área"&gt;
+          &lt;option value=""&gt;Todas las áreas&lt;/option&gt;
+          &lt;option v-for="a in AREAS" :key="a" :value="a"&gt;{{ a }}&lt;/option&gt;
+        &lt;/select&gt;
+        &lt;select v-model="status" aria-label="Estado"&gt;
+          &lt;option value=""&gt;Todos los estados&lt;/option&gt;
+          &lt;option v-for="e in ESTADOS_PUB" :key="e" :value="e"&gt;{{ e }}&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/div&gt;
+
+      &lt;div class="tabs"&gt;
+        &lt;button
+          v-for="tab in tabs"
+          :key="tab.value"
+          type="button"
+          :class="{ active: status === tab.value }"
+          @click="status = tab.value"
+        &gt;
+          {{ tab.label }} · {{ countByStatus(tab.value) }}
+        &lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class="tablewrap"&gt;
+        &lt;table&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;
+              &lt;th&gt;Título&lt;/th&gt;
+              &lt;th&gt;Autor&lt;/th&gt;
+              &lt;th&gt;Área&lt;/th&gt;
+              &lt;th&gt;Fecha&lt;/th&gt;
+              &lt;th&gt;Estado&lt;/th&gt;
+              &lt;th&gt;Acciones&lt;/th&gt;
+            &lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr v-if="!filtradas.length"&gt;
+              &lt;td colspan="6" class="empty"&gt;No hay publicaciones que coincidan.&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr v-for="p in filtradas" :key="p.id"&gt;
+              &lt;td&gt;
+                &lt;b&gt;{{ p.titulo }}&lt;/b&gt;
+                &lt;small&gt;{{ p.id }}&lt;/small&gt;
+              &lt;/td&gt;
+              &lt;td&gt;{{ p.autores }}&lt;/td&gt;
+              &lt;td&gt;{{ p.area }}&lt;/td&gt;
+              &lt;td&gt;{{ formatDate(p.fecha) }}&lt;/td&gt;
+              &lt;td&gt;&lt;StatusBadge :estado="p.estado" /&gt;&lt;/td&gt;
+              &lt;td&gt;
+                &lt;div class="actions"&gt;
+                  &lt;RouterLink
+                    :to="`/detalle/${encodeURIComponent(p.id)}`"
+                    :title="canReviewPublicacion(state.sesion) ? 'Ver / revisar' : 'Ver'"
+                  &gt;
+                    {{ canReviewPublicacion(state.sesion) ? '✓' : '◉' }}
+                  &lt;/RouterLink&gt;
+                  &lt;RouterLink
+                    v-if="canEditPublicacion(p, state.sesion)"
+                    :to="`/editar/${encodeURIComponent(p.id)}`"
+                    title="Editar"
+                  &gt;
+                    ✎
+                  &lt;/RouterLink&gt;
+                  &lt;button
+                    v-if="canDeletePublicacion(p, state.sesion)"
+                    type="button"
+                    title="Eliminar"
+                    @click="onDelete(p.id)"
+                  &gt;
+                    ✕
+                  &lt;/button&gt;
+                &lt;/div&gt;
+              &lt;/td&gt;
+            &lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+
+      &lt;p class="hint"&gt;
+        Mostrando {{ filtradas.length }} de {{ state.publicaciones.length }} registros
+      &lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/AppLayout&gt;
+&lt;/template&gt;</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/views/NuevaPublicacionView.vue</code></h4>
+      <pre><code>&lt;script setup&gt;
+import { computed, onMounted, reactive, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import AppLayout from '@/layouts/AppLayout.vue'
+import { AREAS } from '@/data/seed'
+import { useUleamStore } from '@/stores/uleam'
+import { canEditPublicacion } from '@/utils/roles'
+import { todayISO } from '@/utils/format'
+import {
+  cleanText,
+  isRequired,
+  isValidDoi,
+  isValidKeywords,
+  isValidPdfFile,
+  isValidPublicationDate,
+} from '@/utils/validators'
+
+const route = useRoute()
+const router = useRouter()
+const { state, getPublicacion, savePublicacion, showToast } = useUleamStore()
+
+const editId = computed(() =&gt; route.params.id || null)
+const isEdit = computed(() =&gt; Boolean(editId.value))
+const fileInfo = ref('No hay archivo seleccionado.')
+const pdfFile = ref(null)
+const observacionAdmin = ref('')
+
+const form = reactive({
+  titulo: '',
+  autores: '',
+  area: 'Tecnología',
+  resumen: '',
+  palabras: '',
+  revista: '',
+  fecha: todayISO(),
+  doi: '',
+  archivo: '',
+  estado: 'En revisión',
+})
+
+const errors = reactive({
+  titulo: '',
+  autores: '',
+  area: '',
+  resumen: '',
+  palabras: '',
+  revista: '',
+  fecha: '',
+  doi: '',
+  archivo: '',
+})
+
+onMounted(() =&gt; {
+  if (!editId.value) {
+    form.autores = `${state.sesion?.nombres || ''} ${state.sesion?.apellidos || ''}`.trim()
+    return
+  }
+
+  const existente = getPublicacion(editId.value)
+  if (!existente) {
+    showToast('Publicación no encontrada')
+    router.push({ name: 'mis-publicaciones' })
+    return
+  }
+
+  if (!canEditPublicacion(existente, state.sesion)) {
+    showToast('No tienes permiso para editar esta publicación.')
+    router.push({ name: 'detalle', params: { id: editId.value } })
+    return
+  }
+
+  Object.assign(form, {
+    titulo: existente.titulo,
+    autores: existente.autores,
+    area: existente.area,
+    resumen: existente.resumen,
+    palabras: existente.palabras,
+    revista: existente.revista || '',
+    fecha: existente.fecha,
+    doi: existente.doi || '',
+    archivo: existente.archivo || '',
+    estado: existente.estado,
+  })
+  observacionAdmin.value = existente.observacion || ''
+  fileInfo.value = existente.archivo
+    ? `Archivo actual: ${existente.archivo}`
+    : 'No hay archivo seleccionado.'
+})
+
+function onFileChange(event) {
+  const archivo = event.target.files?.[0] || null
+  pdfFile.value = archivo
+  errors.archivo = ''
+
+  if (!archivo) {
+    fileInfo.value = form.archivo ? `Archivo actual: ${form.archivo}` : 'No hay archivo seleccionado.'
+    return
+  }
+
+  if (!isValidPdfFile(archivo)) {
+    errors.archivo = 'El respaldo debe ser un archivo PDF válido de máximo 20 MB.'
+  }
+  fileInfo.value = `${archivo.name} · ${(archivo.size / 1048576).toFixed(2)} MB`
+}
+
+function validate() {
+  Object.keys(errors).forEach((k) =&gt; {
+    errors[k] = ''
+  })
+
+  const titulo = cleanText(form.titulo)
+  if (!isRequired(titulo, 10) || titulo.length &gt; 180) {
+    errors.titulo = 'El título debe tener entre 10 y 180 caracteres.'
+  }
+
+  if (!isRequired(form.autores, 3)) {
+    errors.autores = 'Indica al menos un autor válido (mínimo 3 caracteres).'
+  }
+
+  if (!AREAS.includes(form.area)) {
+    errors.area = 'Selecciona un área de investigación válida.'
+  }
+
+  const resumen = cleanText(form.resumen)
+  if (!isRequired(resumen, 30)) {
+    errors.resumen = 'El resumen debe tener al menos 30 caracteres reales (sin contar espacios).'
+  }
+
+  if (!isValidKeywords(form.palabras)) {
+    errors.palabras = 'Ingresa al menos 2 palabras clave separadas por ";" o ",".'
+  }
+
+  const revista = cleanText(form.revista)
+  if (revista &amp;&amp; revista.length &lt; 3) {
+    errors.revista = 'Si indicas revista/editorial, escribe al menos 3 caracteres.'
+  }
+
+  if (!isValidPublicationDate(form.fecha)) {
+    errors.fecha = 'Ingresa una fecha válida entre 1990 y la fecha actual.'
+  }
+
+  if (!isValidDoi(form.doi)) {
+    errors.doi = 'El DOI debe tener formato válido (ej. 10.5281/zenodo.2025040).'
+  }
+
+  if (!isValidPdfFile(pdfFile.value)) {
+    errors.archivo = 'Adjunta un archivo PDF válido de máximo 20 MB.'
+  }
+
+  return Object.values(errors).every((e) =&gt; !e)
+}
+
+function onSubmit() {
+  if (!validate()) {
+    showToast('Revisa los errores del formulario antes de guardar.')
+    return
+  }
+
+  const datos = {
+    titulo: cleanText(form.titulo),
+    autores: cleanText(form.autores),
+    area: form.area,
+    resumen: cleanText(form.resumen),
+    palabras: cleanText(form.palabras),
+    revista: cleanText(form.revista),
+    fecha: form.fecha,
+    doi: cleanText(form.doi),
+    id: editId.value || `PUB-${new Date().getFullYear()}-${String(Date.now()).slice(-6)}`,
+    archivo: pdfFile.value?.name || form.archivo || '',
+  }
+
+  savePublicacion(datos, editId.value)
+  setTimeout(() =&gt; router.push({ name: 'mis-publicaciones' }), 600)
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;AppLayout :title="isEdit ? 'Editar publicación' : 'Nueva publicación'"&gt;
+    &lt;div class="heading"&gt;
+      &lt;div&gt;
+        &lt;h1&gt;{{ isEdit ? 'Editar publicación' : 'Nueva publicación' }}&lt;/h1&gt;
+        &lt;p&gt;
+          {{
+            isEdit
+              ? 'Corrige o completa tu contribución científica.'
+              : 'Registra una contribución científica para su revisión.'
+          }}
+        &lt;/p&gt;
+      &lt;/div&gt;
+      &lt;span class="hint"&gt;* Campos obligatorios&lt;/span&gt;
+    &lt;/div&gt;
+
+    &lt;div v-if="observacionAdmin" class="notice" style="margin-bottom: 18px"&gt;
+      &lt;b&gt;Debes atender esta observación del administrador&lt;/b&gt;
+      &lt;p style="margin: 8px 0 0"&gt;{{ observacionAdmin }}&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;form novalidate @submit.prevent="onSubmit"&gt;
+      &lt;div class="split"&gt;
+        &lt;section class="card"&gt;
+          &lt;h2&gt;Información de la publicación&lt;/h2&gt;
+          &lt;div class="formgrid"&gt;
+            &lt;div class="field full"&gt;
+              &lt;label for="titulo"&gt;Título *&lt;/label&gt;
+              &lt;input
+                id="titulo"
+                v-model="form.titulo"
+                maxlength="180"
+                :class="{ 'input-invalid': errors.titulo }"
+                @input="errors.titulo = ''"
+              /&gt;
+              &lt;p v-if="errors.titulo" class="field-error"&gt;{{ errors.titulo }}&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="field"&gt;
+              &lt;label for="autores"&gt;Autores *&lt;/label&gt;
+              &lt;input
+                id="autores"
+                v-model="form.autores"
+                placeholder="Nombre; Nombre"
+                :class="{ 'input-invalid': errors.autores }"
+                @input="errors.autores = ''"
+              /&gt;
+              &lt;p v-if="errors.autores" class="field-error"&gt;{{ errors.autores }}&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="field"&gt;
+              &lt;label for="area"&gt;Área de investigación *&lt;/label&gt;
+              &lt;select
+                id="area"
+                v-model="form.area"
+                :class="{ 'input-invalid': errors.area }"
+                @change="errors.area = ''"
+              &gt;
+                &lt;option v-for="a in AREAS" :key="a" :value="a"&gt;{{ a }}&lt;/option&gt;
+              &lt;/select&gt;
+              &lt;p v-if="errors.area" class="field-error"&gt;{{ errors.area }}&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="field full"&gt;
+              &lt;label for="resumen"&gt;Resumen * ({{ cleanText(form.resumen).length }} caracteres)&lt;/label&gt;
+              &lt;textarea
+                id="resumen"
+                v-model="form.resumen"
+                rows="5"
+                :class="{ 'input-invalid': errors.resumen }"
+                @input="errors.resumen = ''"
+              /&gt;
+              &lt;p v-if="errors.resumen" class="field-error"&gt;{{ errors.resumen }}&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="field full"&gt;
+              &lt;label for="palabras"&gt;Palabras clave *&lt;/label&gt;
+              &lt;input
+                id="palabras"
+                v-model="form.palabras"
+                placeholder="Palabra 1; palabra 2"
+                :class="{ 'input-invalid': errors.palabras }"
+                @input="errors.palabras = ''"
+              /&gt;
+              &lt;p v-if="errors.palabras" class="field-error"&gt;{{ errors.palabras }}&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="field"&gt;
+              &lt;label for="revista"&gt;Revista / editorial&lt;/label&gt;
+              &lt;input
+                id="revista"
+                v-model="form.revista"
+                :class="{ 'input-invalid': errors.revista }"
+                @input="errors.revista = ''"
+              /&gt;
+              &lt;p v-if="errors.revista" class="field-error"&gt;{{ errors.revista }}&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="field"&gt;
+              &lt;label for="fecha"&gt;Fecha de publicación *&lt;/label&gt;
+              &lt;input
+                id="fecha"
+                v-model="form.fecha"
+                type="date"
+                :max="todayISO()"
+                :class="{ 'input-invalid': errors.fecha }"
+                @input="errors.fecha = ''"
+              /&gt;
+              &lt;p v-if="errors.fecha" class="field-error"&gt;{{ errors.fecha }}&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;div class="field full"&gt;
+              &lt;label for="doi"&gt;DOI (opcional)&lt;/label&gt;
+              &lt;input
+                id="doi"
+                v-model="form.doi"
+                placeholder="10.xxxx/xxxxx"
+                :class="{ 'input-invalid': errors.doi }"
+                @input="errors.doi = ''"
+              /&gt;
+              &lt;p v-if="errors.doi" class="field-error"&gt;{{ errors.doi }}&lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/section&gt;
+
+        &lt;aside&gt;
+          &lt;section class="card"&gt;
+            &lt;h2&gt;Documento de respaldo&lt;/h2&gt;
+            &lt;label for="pdf"&gt;Seleccionar archivo PDF (máximo 20 MB)&lt;/label&gt;
+            &lt;input id="pdf" accept="application/pdf,.pdf" type="file" @change="onFileChange" /&gt;
+            &lt;p class="hint"&gt;{{ fileInfo }}&lt;/p&gt;
+            &lt;p v-if="errors.archivo" class="field-error"&gt;{{ errors.archivo }}&lt;/p&gt;
+            &lt;p class="hint"&gt;El archivo se valida localmente. No se sube a ningún servidor.&lt;/p&gt;
+          &lt;/section&gt;
+          &lt;section class="card" style="margin-top: 16px"&gt;
+            &lt;h2&gt;¿Qué sucede al guardar?&lt;/h2&gt;
+            &lt;p class="hint"&gt;
+              Docentes y estudiantes envían la publicación a «En revisión». Solo el administrador
+              puede aprobarla u observarla con una justificación.
+            &lt;/p&gt;
+          &lt;/section&gt;
+        &lt;/aside&gt;
+      &lt;/div&gt;
+
+      &lt;div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px"&gt;
+        &lt;RouterLink class="btn" to="/mis-publicaciones"&gt;Cancelar&lt;/RouterLink&gt;
+        &lt;button class="btn primary" type="submit"&gt;✓ Guardar publicación&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  &lt;/AppLayout&gt;
+&lt;/template&gt;</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/views/DetalleView.vue</code></h4>
+      <pre><code>&lt;script setup&gt;
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+import AppLayout from '@/layouts/AppLayout.vue'
+import ReviewPanel from '@/components/ReviewPanel.vue'
+import StatusBadge from '@/components/StatusBadge.vue'
+import { useUleamStore } from '@/stores/uleam'
+import { canEditPublicacion, canReviewPublicacion, isOwner } from '@/utils/roles'
+import { formatDate } from '@/utils/format'
+
+const route = useRoute()
+const { state, getPublicacion, showToast } = useUleamStore()
+
+const publicacion = computed(() =&gt; getPublicacion(route.params.id))
+const puedeEditar = computed(() =&gt; canEditPublicacion(publicacion.value, state.sesion))
+const puedeRevisar = computed(() =&gt; canReviewPublicacion(state.sesion))
+const esPropia = computed(() =&gt; isOwner(publicacion.value, state.sesion))
+
+function exportFichaJson() {
+  if (!publicacion.value) return
+  const json = JSON.stringify(publicacion.value, null, 2)
+  const url = URL.createObjectURL(new Blob([json], { type: 'application/json;charset=utf-8' }))
+  const enlace = document.createElement('a')
+  enlace.href = url
+  enlace.download = `${publicacion.value.id}.json`
+  enlace.click()
+  setTimeout(() =&gt; URL.revokeObjectURL(url), 1000)
+  showToast('Ficha JSON descargada')
+}
+
+async function copyApaCitation() {
+  if (!publicacion.value) return
+  const p = publicacion.value
+  const year = p.fecha ? p.fecha.slice(0, 4) : 's. f.'
+  const revista = p.revista || 'Repositorio Científico ULEAM'
+  const doiPart = p.doi ? ` https://doi.org/${p.doi}` : ''
+  const cita = `${p.autores} (${year}). ${p.titulo}. ${revista}.${doiPart}`
+  try {
+    await navigator.clipboard.writeText(cita)
+    showToast('Cita APA copiada al portapapeles')
+  } catch {
+    showToast(cita)
+  }
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;AppLayout title="Detalle de publicación"&gt;
+    &lt;template v-if="!publicacion"&gt;
+      &lt;h1&gt;Publicación no encontrada&lt;/h1&gt;
+      &lt;RouterLink to="/mis-publicaciones"&gt;Volver&lt;/RouterLink&gt;
+    &lt;/template&gt;
+
+    &lt;template v-else&gt;
+      &lt;div class="heading"&gt;
+        &lt;div&gt;
+          &lt;h1&gt;Detalle de publicación&lt;/h1&gt;
+          &lt;p&gt;Consulta la información de la publicación.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class="btn-group"&gt;
+          &lt;button class="btn" type="button" @click="copyApaCitation"&gt;Copiar cita APA&lt;/button&gt;
+          &lt;button class="btn" type="button" @click="exportFichaJson"&gt;{ } Exportar JSON&lt;/button&gt;
+          &lt;RouterLink
+            v-if="puedeEditar"
+            class="btn"
+            :to="`/editar/${encodeURIComponent(publicacion.id)}`"
+          &gt;
+            ✎ {{ publicacion.estado === 'Observada' ? 'Corregir' : 'Editar' }}
+          &lt;/RouterLink&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div
+        v-if="publicacion.estado === 'Observada' &amp;&amp; publicacion.observacion"
+        class="notice"
+        style="margin-bottom: 18px"
+      &gt;
+        &lt;b&gt;Observación del administrador&lt;/b&gt;
+        &lt;p style="margin: 8px 0 0"&gt;{{ publicacion.observacion }}&lt;/p&gt;
+        &lt;p class="hint" style="margin: 8px 0 0; color: inherit"&gt;
+          Corrige el artículo y vuelve a enviarlo. El estado pasará a «En revisión».
+        &lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;div class="split"&gt;
+        &lt;section class="card"&gt;
+          &lt;p style="color: var(--green)"&gt;ARTÍCULO CIENTÍFICO · {{ publicacion.id }}&lt;/p&gt;
+          &lt;h1&gt;{{ publicacion.titulo }}&lt;/h1&gt;
+          &lt;p class="hint"&gt;Universidad Laica Eloy Alfaro de Manabí&lt;/p&gt;
+          &lt;hr /&gt;
+          &lt;h2&gt;Autores&lt;/h2&gt;
+          &lt;p&gt;{{ publicacion.autores }}&lt;/p&gt;
+          &lt;h2&gt;Resumen&lt;/h2&gt;
+          &lt;p style="line-height: 1.8"&gt;{{ publicacion.resumen }}&lt;/p&gt;
+          &lt;h2&gt;Palabras clave&lt;/h2&gt;
+          &lt;p&gt;{{ publicacion.palabras }}&lt;/p&gt;
+        &lt;/section&gt;
+
+        &lt;aside&gt;
+          &lt;section class="card"&gt;
+            &lt;h2&gt;
+              Estado
+              &lt;StatusBadge :estado="publicacion.estado" /&gt;
+            &lt;/h2&gt;
+            &lt;p class="hint"&gt;Área de investigación&lt;/p&gt;
+            &lt;p&gt;{{ publicacion.area }}&lt;/p&gt;
+            &lt;p class="hint"&gt;Revista / editorial&lt;/p&gt;
+            &lt;p&gt;{{ publicacion.revista || 'No especificada' }}&lt;/p&gt;
+            &lt;p class="hint"&gt;Fecha&lt;/p&gt;
+            &lt;p&gt;{{ formatDate(publicacion.fecha) }}&lt;/p&gt;
+            &lt;p class="hint"&gt;DOI&lt;/p&gt;
+            &lt;p&gt;{{ publicacion.doi || 'No registrado' }}&lt;/p&gt;
+            &lt;p class="hint"&gt;Registrada por&lt;/p&gt;
+            &lt;p&gt;{{ publicacion.propietario || 'No registrado' }}&lt;/p&gt;
+            &lt;template v-if="publicacion.fechaRevision"&gt;
+              &lt;p class="hint"&gt;Última revisión&lt;/p&gt;
+              &lt;p&gt;{{ formatDate(publicacion.fechaRevision) }}&lt;/p&gt;
+            &lt;/template&gt;
+          &lt;/section&gt;
+
+          &lt;section class="card" style="margin-top: 16px"&gt;
+            &lt;h2&gt;Documento&lt;/h2&gt;
+            &lt;p&gt;{{ publicacion.archivo || 'Sin PDF adjunto' }}&lt;/p&gt;
+            &lt;p class="hint"&gt;
+              Esta demostración almacena únicamente el nombre del archivo, no su contenido.
+            &lt;/p&gt;
+          &lt;/section&gt;
+
+          &lt;ReviewPanel v-if="puedeRevisar" :publicacion="publicacion" /&gt;
+        &lt;/aside&gt;
+      &lt;/div&gt;
+
+      &lt;p&gt;
+        &lt;RouterLink :to="esPropia ? '/mis-publicaciones' : '/publicaciones'"&gt;
+          ← Volver
+        &lt;/RouterLink&gt;
+      &lt;/p&gt;
+    &lt;/template&gt;
+  &lt;/AppLayout&gt;
+&lt;/template&gt;</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/views/ExplorarView.vue</code></h4>
+      <pre><code>&lt;script setup&gt;
+import { computed, ref } from 'vue'
+import AppLayout from '@/layouts/AppLayout.vue'
+import { AREAS } from '@/data/seed'
+import { useUleamStore } from '@/stores/uleam'
+import { formatDate } from '@/utils/format'
+
+const { state } = useUleamStore()
+const q = ref('')
+const area = ref('')
+const tab = ref('todos')
+
+const articulos = computed(() =&gt; {
+  const consulta = q.value.toLowerCase()
+  return state.publicaciones.filter(
+    (p) =&gt;
+      p.estado === 'Aprobada' &amp;&amp;
+      (!area.value || p.area === area.value) &amp;&amp;
+      `${p.titulo} ${p.autores} ${p.resumen}`.toLowerCase().includes(consulta),
+  )
+})
+
+const personas = computed(() =&gt; {
+  const consulta = q.value.toLowerCase()
+  return state.investigadores.filter(
+    (p) =&gt;
+      (!area.value || p.area === area.value) &amp;&amp;
+      `${p.nombre} ${p.area}`.toLowerCase().includes(consulta),
+  )
+})
+
+const showArticles = computed(() =&gt; tab.value !== 'investigadores')
+const showPeople = computed(() =&gt; tab.value !== 'articulos')
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;AppLayout title="Explorar"&gt;
+    &lt;div class="heading"&gt;
+      &lt;div&gt;
+        &lt;h1&gt;Explorar la comunidad científica&lt;/h1&gt;
+        &lt;p&gt;Descubre publicaciones de otros docentes e investigadores.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;section class="card"&gt;
+      &lt;div class="toolbar"&gt;
+        &lt;input
+          v-model="q"
+          aria-label="Buscar en la comunidad"
+          placeholder="Buscar artículos e investigadores…"
+        /&gt;
+        &lt;select v-model="area" aria-label="Área"&gt;
+          &lt;option value=""&gt;Todas las áreas&lt;/option&gt;
+          &lt;option v-for="a in AREAS" :key="a" :value="a"&gt;{{ a }}&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/div&gt;
+      &lt;div class="tabs"&gt;
+        &lt;button type="button" :class="{ active: tab === 'todos' }" @click="tab = 'todos'"&gt;
+          Todos
+        &lt;/button&gt;
+        &lt;button
+          type="button"
+          :class="{ active: tab === 'articulos' }"
+          @click="tab = 'articulos'"
+        &gt;
+          Artículos
+        &lt;/button&gt;
+        &lt;button
+          type="button"
+          :class="{ active: tab === 'investigadores' }"
+          @click="tab = 'investigadores'"
+        &gt;
+          Investigadores
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;div class="two"&gt;
+      &lt;section v-show="showArticles"&gt;
+        &lt;h2&gt;Artículos · {{ articulos.length }}&lt;/h2&gt;
+        &lt;div v-if="!articulos.length" class="card"&gt;No hay artículos aprobados que coincidan.&lt;/div&gt;
+        &lt;div v-for="p in articulos" :key="p.id" class="card" style="margin-bottom: 12px"&gt;
+          &lt;p class="hint"&gt;Artículo · {{ p.area }} · {{ formatDate(p.fecha) }}&lt;/p&gt;
+          &lt;h2&gt;{{ p.titulo }}&lt;/h2&gt;
+          &lt;p class="hint"&gt;{{ p.resumen }}&lt;/p&gt;
+          &lt;p&gt;
+            {{ p.autores }}
+            &lt;RouterLink
+              style="float: right"
+              :to="`/detalle/${encodeURIComponent(p.id)}`"
+            &gt;
+              Ver publicación →
+            &lt;/RouterLink&gt;
+          &lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      &lt;aside v-show="showPeople"&gt;
+        &lt;h2&gt;Investigadores · {{ personas.length }}&lt;/h2&gt;
+        &lt;div v-for="p in personas" :key="p.correo" class="card" style="margin-bottom: 12px"&gt;
+          &lt;b&gt;{{ p.nombre }}&lt;/b&gt;
+          &lt;p class="hint"&gt;{{ p.facultad }} · {{ p.area }}&lt;/p&gt;
+          &lt;p class="hint"&gt;{{ p.correo }}&lt;/p&gt;
+          &lt;b style="color: var(--green)"&gt;{{ p.publicaciones }} publicaciones&lt;/b&gt;
+        &lt;/div&gt;
+      &lt;/aside&gt;
+    &lt;/div&gt;
+  &lt;/AppLayout&gt;
+&lt;/template&gt;</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/views/InvestigadoresView.vue</code></h4>
+      <pre><code>&lt;script setup&gt;
+import { computed, reactive, ref } from 'vue'
+import AppLayout from '@/layouts/AppLayout.vue'
+import StatusBadge from '@/components/StatusBadge.vue'
+import { AREAS, FACULTADES } from '@/data/seed'
+import { useUleamStore } from '@/stores/uleam'
+import {
+  cleanText,
+  isValidOrcid,
+  isValidPersonName,
+  isValidUleamEmail,
+} from '@/utils/validators'
+
+const { state, isAdmin, saveInvestigador, toggleInvestigadorEstado, showToast } = useUleamStore()
+const q = ref('')
+const fac = ref('')
+const estado = ref('')
+const showForm = ref(false)
+const editingCorreo = ref(null)
+
+const form = reactive({
+  nombre: '',
+  correo: '',
+  facultad: 'FCVT',
+  area: 'Tecnología',
+  publicaciones: 0,
+  estado: 'Activo',
+  orcid: '',
+  tituloAcademico: '',
+})
+
+const errors = reactive({
+  nombre: '',
+  correo: '',
+  publicaciones: '',
+  orcid: '',
+})
+
+const facultades = computed(() =&gt; [...new Set(state.investigadores.map((p) =&gt; p.facultad))])
+
+const filtrados = computed(() =&gt; {
+  const consulta = q.value.toLowerCase()
+  return state.investigadores.filter(
+    (p) =&gt;
+      `${p.nombre} ${p.correo} ${p.tituloAcademico || ''}`.toLowerCase().includes(consulta) &amp;&amp;
+      (!fac.value || p.facultad === fac.value) &amp;&amp;
+      (!estado.value || p.estado === estado.value),
+  )
+})
+
+function openCreate() {
+  editingCorreo.value = null
+  Object.assign(form, {
+    nombre: '',
+    correo: '',
+    facultad: 'FCVT',
+    area: 'Tecnología',
+    publicaciones: 0,
+    estado: 'Activo',
+    orcid: '',
+    tituloAcademico: '',
+  })
+  Object.keys(errors).forEach((k) =&gt; {
+    errors[k] = ''
+  })
+  showForm.value = true
+}
+
+function openEdit(item) {
+  editingCorreo.value = item.correo
+  Object.assign(form, {
+    nombre: item.nombre,
+    correo: item.correo,
+    facultad: item.facultad,
+    area: item.area,
+    publicaciones: Number(item.publicaciones || 0),
+    estado: item.estado || 'Activo',
+    orcid: item.orcid || '',
+    tituloAcademico: item.tituloAcademico || '',
+  })
+  Object.keys(errors).forEach((k) =&gt; {
+    errors[k] = ''
+  })
+  showForm.value = true
+}
+
+function validate() {
+  Object.keys(errors).forEach((k) =&gt; {
+    errors[k] = ''
+  })
+
+  if (!isValidPersonName(form.nombre)) {
+    errors.nombre = 'Ingresa un nombre válido (solo letras, mínimo 2 caracteres).'
+  }
+  if (!isValidUleamEmail(form.correo)) {
+    errors.correo = 'Usa un correo institucional @uleam.edu.ec o @live.uleam.edu.ec.'
+  }
+  const pubs = Number(form.publicaciones)
+  if (Number.isNaN(pubs) || pubs &lt; 0 || !Number.isInteger(pubs)) {
+    errors.publicaciones = 'Ingresa un número entero mayor o igual a 0.'
+  }
+  if (!isValidOrcid(form.orcid)) {
+    errors.orcid = 'ORCID inválido. Ejemplo: 0000-0002-1825-0097.'
+  }
+
+  return Object.values(errors).every((e) =&gt; !e)
+}
+
+function onSubmit() {
+  if (!validate()) {
+    showToast('Corrige los errores del formulario de investigador.')
+    return
+  }
+
+  const ok = saveInvestigador(
+    {
+      ...form,
+      nombre: cleanText(form.nombre),
+      correo: cleanText(form.correo).toLowerCase(),
+      orcid: cleanText(form.orcid).toUpperCase(),
+      tituloAcademico: cleanText(form.tituloAcademico),
+    },
+    editingCorreo.value,
+  )
+  if (ok) showForm.value = false
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;AppLayout title="Investigadores"&gt;
+    &lt;div class="heading"&gt;
+      &lt;div&gt;
+        &lt;h1&gt;Investigadores&lt;/h1&gt;
+        &lt;p&gt;Conoce a quienes impulsan la producción científica de nuestra universidad.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;button v-if="isAdmin" class="btn primary" type="button" @click="openCreate"&gt;
+        ＋ Registrar investigador
+      &lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;section v-if="isAdmin &amp;&amp; showForm" class="card" style="margin-bottom: 18px"&gt;
+      &lt;h2&gt;{{ editingCorreo ? 'Editar investigador' : 'Registrar nuevo investigador' }}&lt;/h2&gt;
+      &lt;form novalidate @submit.prevent="onSubmit"&gt;
+        &lt;div class="formgrid"&gt;
+          &lt;div class="field"&gt;
+            &lt;label for="inv-nombre"&gt;Nombre completo *&lt;/label&gt;
+            &lt;input
+              id="inv-nombre"
+              v-model="form.nombre"
+              :class="{ 'input-invalid': errors.nombre }"
+              @input="errors.nombre = ''"
+            /&gt;
+            &lt;p v-if="errors.nombre" class="field-error"&gt;{{ errors.nombre }}&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div class="field"&gt;
+            &lt;label for="inv-correo"&gt;Correo institucional *&lt;/label&gt;
+            &lt;input
+              id="inv-correo"
+              v-model="form.correo"
+              type="email"
+              :disabled="Boolean(editingCorreo)"
+              placeholder="docente@uleam.edu.ec"
+              :class="{ 'input-invalid': errors.correo }"
+              @input="errors.correo = ''"
+            /&gt;
+            &lt;p v-if="errors.correo" class="field-error"&gt;{{ errors.correo }}&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div class="field"&gt;
+            &lt;label for="inv-facultad"&gt;Facultad *&lt;/label&gt;
+            &lt;select id="inv-facultad" v-model="form.facultad"&gt;
+              &lt;option v-for="f in FACULTADES" :key="f" :value="f"&gt;{{ f }}&lt;/option&gt;
+            &lt;/select&gt;
+          &lt;/div&gt;
+          &lt;div class="field"&gt;
+            &lt;label for="inv-area"&gt;Área *&lt;/label&gt;
+            &lt;select id="inv-area" v-model="form.area"&gt;
+              &lt;option v-for="a in AREAS" :key="a" :value="a"&gt;{{ a }}&lt;/option&gt;
+            &lt;/select&gt;
+          &lt;/div&gt;
+          &lt;div class="field"&gt;
+            &lt;label for="inv-pubs"&gt;Publicaciones registradas *&lt;/label&gt;
+            &lt;input
+              id="inv-pubs"
+              v-model.number="form.publicaciones"
+              type="number"
+              min="0"
+              :class="{ 'input-invalid': errors.publicaciones }"
+              @input="errors.publicaciones = ''"
+            /&gt;
+            &lt;p v-if="errors.publicaciones" class="field-error"&gt;{{ errors.publicaciones }}&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;div class="field"&gt;
+            &lt;label for="inv-estado"&gt;Estado *&lt;/label&gt;
+            &lt;select id="inv-estado" v-model="form.estado"&gt;
+              &lt;option value="Activo"&gt;Activo&lt;/option&gt;
+              &lt;option value="Inactivo"&gt;Inactivo&lt;/option&gt;
+            &lt;/select&gt;
+          &lt;/div&gt;
+          &lt;div class="field"&gt;
+            &lt;label for="inv-titulo"&gt;Título académico&lt;/label&gt;
+            &lt;input id="inv-titulo" v-model="form.tituloAcademico" placeholder="Ej. PhD. / Mgtr." /&gt;
+          &lt;/div&gt;
+          &lt;div class="field"&gt;
+            &lt;label for="inv-orcid"&gt;ORCID&lt;/label&gt;
+            &lt;input
+              id="inv-orcid"
+              v-model="form.orcid"
+              placeholder="0000-0000-0000-0000"
+              :class="{ 'input-invalid': errors.orcid }"
+              @input="errors.orcid = ''"
+            /&gt;
+            &lt;p v-if="errors.orcid" class="field-error"&gt;{{ errors.orcid }}&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="btn-group" style="justify-content: flex-end"&gt;
+          &lt;button class="btn" type="button" @click="showForm = false"&gt;Cancelar&lt;/button&gt;
+          &lt;button class="btn primary" type="submit"&gt;Guardar investigador&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+
+    &lt;section class="card"&gt;
+      &lt;div class="toolbar"&gt;
+        &lt;input
+          v-model="q"
+          aria-label="Buscar investigador"
+          placeholder="Buscar por nombre o correo institucional…"
+        /&gt;
+        &lt;select v-model="fac" aria-label="Facultad"&gt;
+          &lt;option value=""&gt;Todas las facultades&lt;/option&gt;
+          &lt;option v-for="f in facultades" :key="f" :value="f"&gt;{{ f }}&lt;/option&gt;
+        &lt;/select&gt;
+        &lt;select v-model="estado" aria-label="Estado"&gt;
+          &lt;option value=""&gt;Todos los estados&lt;/option&gt;
+          &lt;option value="Activo"&gt;Activo&lt;/option&gt;
+          &lt;option value="Inactivo"&gt;Inactivo&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/div&gt;
+
+      &lt;h2&gt;Directorio institucional&lt;/h2&gt;
+      &lt;div class="tablewrap"&gt;
+        &lt;table&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;
+              &lt;th&gt;Nombre&lt;/th&gt;
+              &lt;th&gt;Facultad&lt;/th&gt;
+              &lt;th&gt;Área&lt;/th&gt;
+              &lt;th&gt;Publicaciones&lt;/th&gt;
+              &lt;th&gt;Estado&lt;/th&gt;
+              &lt;th v-if="isAdmin"&gt;Acciones&lt;/th&gt;
+            &lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr v-if="!filtrados.length"&gt;
+              &lt;td :colspan="isAdmin ? 6 : 5"&gt;Sin resultados&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr v-for="p in filtrados" :key="p.correo"&gt;
+              &lt;td&gt;
+                &lt;b&gt;{{ p.nombre }}&lt;/b&gt;
+                &lt;small&gt;{{ p.correo }}&lt;/small&gt;
+                &lt;small v-if="p.tituloAcademico"&gt;{{ p.tituloAcademico }}&lt;/small&gt;
+              &lt;/td&gt;
+              &lt;td&gt;{{ p.facultad }}&lt;/td&gt;
+              &lt;td&gt;{{ p.area }}&lt;/td&gt;
+              &lt;td&gt;{{ p.publicaciones }}&lt;/td&gt;
+              &lt;td&gt;&lt;StatusBadge :estado="p.estado" /&gt;&lt;/td&gt;
+              &lt;td v-if="isAdmin"&gt;
+                &lt;div class="actions"&gt;
+                  &lt;button type="button" title="Editar" @click="openEdit(p)"&gt;✎&lt;/button&gt;
+                  &lt;button
+                    type="button"
+                    :title="p.estado === 'Activo' ? 'Desactivar' : 'Activar'"
+                    @click="toggleInvestigadorEstado(p.correo)"
+                  &gt;
+                    {{ p.estado === 'Activo' ? '⏸' : '▶' }}
+                  &lt;/button&gt;
+                &lt;/div&gt;
+              &lt;/td&gt;
+            &lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/AppLayout&gt;
+&lt;/template&gt;</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/views/ReportesView.vue</code></h4>
+      <pre><code>&lt;script setup&gt;
+import { computed, ref } from 'vue'
+import AppLayout from '@/layouts/AppLayout.vue'
+import BarChart from '@/components/BarChart.vue'
+import { AREAS } from '@/data/seed'
+import { useUleamStore } from '@/stores/uleam'
+
+const { state, updateReportFilters, showToast } = useUleamStore()
+
+const availableYears = computed(() =&gt; {
+  const current = new Date().getFullYear()
+  const years = []
+  for (let y = 2021; y &lt;= Math.max(2026, current); y += 1) years.push(y)
+  return years
+})
+
+const from = ref(state.reportFilters?.from || '2021')
+const to = ref(state.reportFilters?.to || String(Math.max(2026, new Date().getFullYear())))
+const area = ref(state.reportFilters?.area || '')
+const filterError = ref('')
+const applied = ref({
+  from: Number(from.value),
+  to: Number(to.value),
+  area: area.value,
+})
+
+function applyFilters() {
+  filterError.value = ''
+  const desde = Number(from.value)
+  const hasta = Number(to.value)
+  if (Number.isNaN(desde) || Number.isNaN(hasta) || desde &gt; hasta) {
+    filterError.value = 'El año inicial no puede ser mayor que el año final.'
+    showToast(filterError.value)
+    return
+  }
+  applied.value = { from: desde, to: hasta, area: area.value }
+  updateReportFilters({ from: String(desde), to: String(hasta), area: area.value })
+}
+
+const filtradas = computed(() =&gt;
+  state.publicaciones.filter((p) =&gt; {
+    const anio = Number(p.fecha.slice(0, 4))
+    return (
+      anio &gt;= applied.value.from &amp;&amp;
+      anio &lt;= applied.value.to &amp;&amp;
+      (!applied.value.area || p.area === applied.value.area)
+    )
+  }),
+)
+
+const reportTotal = computed(() =&gt; filtradas.value.length)
+const reportResearchers = computed(() =&gt; state.investigadores.length)
+const reportRate = computed(() =&gt; {
+  if (!filtradas.value.length) return '0 %'
+  const aprobadas = filtradas.value.filter((p) =&gt; p.estado === 'Aprobada').length
+  return `${Math.round((aprobadas / filtradas.value.length) * 100)} %`
+})
+const reportPending = computed(
+  () =&gt; filtradas.value.filter((p) =&gt; p.estado === 'En revisión').length,
+)
+
+const areaStats = computed(() =&gt;
+  AREAS.map((nombre) =&gt; {
+    const cantidad = filtradas.value.filter((p) =&gt; p.area === nombre).length
+    const porcentaje = filtradas.value.length ? (cantidad / filtradas.value.length) * 100 : 0
+    return { nombre, cantidad, porcentaje }
+  }),
+)
+
+const years = computed(() =&gt; {
+  const list = []
+  for (let y = applied.value.from; y &lt;= applied.value.to; y += 1) list.push(y)
+  return list
+})
+
+const barValues = computed(() =&gt;
+  years.value.map((y) =&gt; filtradas.value.filter((p) =&gt; p.fecha.startsWith(String(y))).length),
+)
+
+const tableRows = computed(() =&gt;
+  AREAS.map((nombre) =&gt; {
+    const lista = filtradas.value.filter((p) =&gt; p.area === nombre)
+    return {
+      area: nombre,
+      total: lista.length,
+      aprobadas: lista.filter((p) =&gt; p.estado === 'Aprobada').length,
+      revision: lista.filter((p) =&gt; p.estado === 'En revisión').length,
+      observadas: lista.filter((p) =&gt; p.estado === 'Observada').length,
+    }
+  }),
+)
+
+function downloadFile(content, filename, mimeType) {
+  const url = URL.createObjectURL(new Blob([content], { type: mimeType }))
+  const enlace = document.createElement('a')
+  enlace.href = url
+  enlace.download = filename
+  enlace.click()
+  setTimeout(() =&gt; URL.revokeObjectURL(url), 1000)
+}
+
+function exportCsv() {
+  const columnas = ['id', 'titulo', 'autores', 'area', 'fecha', 'estado', 'doi']
+  const csv = [
+    columnas.join(','),
+    ...filtradas.value.map((p) =&gt;
+      columnas.map((c) =&gt; `"${String(p[c] || '').replace(/"/g, '""')}"`).join(','),
+    ),
+  ].join('\r\n')
+
+  downloadFile('\ufeff' + csv, 'reporte_uleam.csv', 'text/csv;charset=utf-8')
+  showToast('Reporte CSV exportado')
+}
+
+function exportJson() {
+  const payload = {
+    institucion: 'Universidad Laica Eloy Alfaro de Manabí (ULEAM)',
+    filtros: applied.value,
+    generadoEn: new Date().toISOString(),
+    resumen: {
+      totalPublicaciones: reportTotal.value,
+      investigadores: reportResearchers.value,
+      tasaAprobacion: reportRate.value,
+      enRevision: reportPending.value,
+      porArea: tableRows.value,
+    },
+    publicaciones: filtradas.value,
+  }
+
+  downloadFile(JSON.stringify(payload, null, 2), 'reporte_uleam.json', 'application/json;charset=utf-8')
+  showToast('Reporte JSON exportado')
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;AppLayout title="Reportes"&gt;
+    &lt;div class="heading"&gt;
+      &lt;div&gt;
+        &lt;h1&gt;Reportes de producción científica&lt;/h1&gt;
+        &lt;p&gt;Una visión consolidada de los registros disponibles.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="btn-group"&gt;
+        &lt;button class="btn" type="button" @click="exportJson"&gt;{ } Exportar JSON&lt;/button&gt;
+        &lt;button class="btn primary" type="button" @click="exportCsv"&gt;↓ Exportar CSV&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;section class="card"&gt;
+      &lt;div class="toolbar"&gt;
+        &lt;select v-model="from" aria-label="Desde" @change="filterError = ''"&gt;
+          &lt;option v-for="y in availableYears" :key="'f' + y" :value="String(y)"&gt;
+            {{ y }}
+          &lt;/option&gt;
+        &lt;/select&gt;
+        &lt;select v-model="to" aria-label="Hasta" @change="filterError = ''"&gt;
+          &lt;option v-for="y in availableYears" :key="'t' + y" :value="String(y)"&gt;
+            {{ y }}
+          &lt;/option&gt;
+        &lt;/select&gt;
+        &lt;select v-model="area" aria-label="Área"&gt;
+          &lt;option value=""&gt;Todas las áreas&lt;/option&gt;
+          &lt;option v-for="a in AREAS" :key="a" :value="a"&gt;{{ a }}&lt;/option&gt;
+        &lt;/select&gt;
+        &lt;button class="btn" type="button" @click="applyFilters"&gt;Aplicar filtros&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;p v-if="filterError" class="field-error"&gt;{{ filterError }}&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;div class="grid" style="margin-top: 18px"&gt;
+      &lt;div class="card stat"&gt;
+        &lt;span&gt;Publicaciones del periodo&lt;/span&gt;
+        &lt;strong&gt;{{ reportTotal }}&lt;/strong&gt;
+      &lt;/div&gt;
+      &lt;div class="card stat"&gt;
+        &lt;span&gt;Investigadores registrados&lt;/span&gt;
+        &lt;strong&gt;{{ reportResearchers }}&lt;/strong&gt;
+      &lt;/div&gt;
+      &lt;div class="card stat"&gt;
+        &lt;span&gt;Tasa de aprobación&lt;/span&gt;
+        &lt;strong&gt;{{ reportRate }}&lt;/strong&gt;
+      &lt;/div&gt;
+      &lt;div class="card stat"&gt;
+        &lt;span&gt;En revisión&lt;/span&gt;
+        &lt;strong&gt;{{ reportPending }}&lt;/strong&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class="two"&gt;
+      &lt;section class="card"&gt;
+        &lt;h2&gt;Distribución por área&lt;/h2&gt;
+        &lt;div&gt;
+          &lt;div v-for="item in areaStats" :key="item.nombre" style="margin-bottom: 12px"&gt;
+            &lt;p&gt;
+              {{ item.nombre }}
+              &lt;b style="float: right"&gt;{{ item.cantidad }}&lt;/b&gt;
+            &lt;/p&gt;
+            &lt;div class="progress"&gt;
+              &lt;div :style="{ width: item.porcentaje + '%' }"&gt;&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+      &lt;section class="card"&gt;
+        &lt;h2&gt;Publicaciones por año&lt;/h2&gt;
+        &lt;BarChart :values="barValues" :labels="years" /&gt;
+      &lt;/section&gt;
+    &lt;/div&gt;
+
+    &lt;section class="card" style="margin-top: 18px"&gt;
+      &lt;h2&gt;Resumen por área&lt;/h2&gt;
+      &lt;div class="tablewrap"&gt;
+        &lt;table&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;
+              &lt;th&gt;Área&lt;/th&gt;
+              &lt;th&gt;Total&lt;/th&gt;
+              &lt;th&gt;Aprobadas&lt;/th&gt;
+              &lt;th&gt;En revisión&lt;/th&gt;
+              &lt;th&gt;Observadas&lt;/th&gt;
+            &lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            &lt;tr v-for="row in tableRows" :key="row.area"&gt;
+              &lt;td&gt;{{ row.area }}&lt;/td&gt;
+              &lt;td&gt;{{ row.total }}&lt;/td&gt;
+              &lt;td&gt;{{ row.aprobadas }}&lt;/td&gt;
+              &lt;td&gt;{{ row.revision }}&lt;/td&gt;
+              &lt;td&gt;{{ row.observadas }}&lt;/td&gt;
+            &lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/AppLayout&gt;
+&lt;/template&gt;</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/views/CuentaView.vue</code></h4>
+      <pre><code>&lt;script setup&gt;
+import { onMounted, reactive, ref } from 'vue'
+import AppLayout from '@/layouts/AppLayout.vue'
+import { AREAS, FACULTADES } from '@/data/seed'
+import { useUleamStore } from '@/stores/uleam'
+import {
+  cleanText,
+  isValidOrcid,
+  isValidPersonName,
+} from '@/utils/validators'
+
+const {
+  state,
+  updateSesion,
+  updatePreferencias,
+  exportRepositoryJson,
+  importRepositoryJson,
+  resetDemoData,
+  showToast,
+} = useUleamStore()
+
+const jsonInput = ref(null)
+
+const form = reactive({
+  nombres: '',
+  apellidos: '',
+  facultad: 'FCVT',
+  area: 'Tecnología',
+  tituloAcademico: '',
+  orcid: '',
+  bio: '',
+})
+
+const errors = reactive({
+  nombres: '',
+  apellidos: '',
+  facultad: '',
+  area: '',
+  tituloAcademico: '',
+  orcid: '',
+  bio: '',
+})
+
+const prefs = reactive({
+  notificaciones: false,
+  visible: false,
+  resumen: false,
+})
+
+onMounted(() =&gt; {
+  Object.assign(form, {
+    nombres: state.sesion?.nombres || '',
+    apellidos: state.sesion?.apellidos || '',
+    facultad: state.sesion?.facultad || 'FCVT',
+    area: state.sesion?.area || 'Tecnología',
+    tituloAcademico: state.sesion?.tituloAcademico || '',
+    orcid: state.sesion?.orcid || '',
+    bio: state.sesion?.bio || '',
+  })
+  Object.assign(prefs, {
+    notificaciones: !!state.preferencias?.notificaciones,
+    visible: !!state.preferencias?.visible,
+    resumen: !!state.preferencias?.resumen,
+  })
+})
+
+function validate() {
+  Object.keys(errors).forEach((k) =&gt; {
+    errors[k] = ''
+  })
+
+  if (!isValidPersonName(form.nombres)) {
+    errors.nombres = 'Ingresa nombres válidos (solo letras, mínimo 2 caracteres).'
+  }
+  if (!isValidPersonName(form.apellidos)) {
+    errors.apellidos = 'Ingresa apellidos válidos (solo letras, mínimo 2 caracteres).'
+  }
+  if (!FACULTADES.includes(form.facultad)) {
+    errors.facultad = 'Selecciona una facultad válida.'
+  }
+  if (!AREAS.includes(form.area)) {
+    errors.area = 'Selecciona un área de investigación válida.'
+  }
+  const titulo = cleanText(form.tituloAcademico)
+  if (titulo &amp;&amp; titulo.length &lt; 3) {
+    errors.tituloAcademico = 'Si ingresas título académico, debe tener al menos 3 caracteres.'
+  }
+  if (!isValidOrcid(form.orcid)) {
+    errors.orcid = 'Formato ORCID inválido. Ejemplo: 0000-0002-1825-0097.'
+  }
+  if (cleanText(form.bio).length &gt; 500) {
+    errors.bio = 'La biografía no puede superar los 500 caracteres.'
+  }
+
+  return Object.values(errors).every((e) =&gt; !e)
+}
+
+function onSubmit() {
+  if (!validate()) {
+    showToast('Revisa los campos señalados en tu perfil.')
+    return
+  }
+
+  updateSesion({
+    nombres: cleanText(form.nombres),
+    apellidos: cleanText(form.apellidos),
+    facultad: form.facultad,
+    area: form.area,
+    tituloAcademico: cleanText(form.tituloAcademico),
+    orcid: cleanText(form.orcid).toUpperCase(),
+    bio: cleanText(form.bio),
+  })
+  updatePreferencias({ ...prefs })
+  showToast('Cambios guardados y sincronizados')
+}
+
+function downloadBackupJson() {
+  const json = exportRepositoryJson()
+  const url = URL.createObjectURL(new Blob([json], { type: 'application/json;charset=utf-8' }))
+  const enlace = document.createElement('a')
+  enlace.href = url
+  enlace.download = 'respaldo_publicaciones_uleam.json'
+  enlace.click()
+  setTimeout(() =&gt; URL.revokeObjectURL(url), 1000)
+  showToast('Respaldo JSON descargado')
+}
+
+function onImportJsonChange(event) {
+  const file = event.target.files?.[0]
+  if (!file) return
+  if (!file.name.toLowerCase().endsWith('.json') &amp;&amp; file.type !== 'application/json') {
+    showToast('Selecciona un archivo con extensión .json.')
+    return
+  }
+  const reader = new FileReader()
+  reader.onload = () =&gt; {
+    importRepositoryJson(String(reader.result || ''))
+    if (jsonInput.value) jsonInput.value.value = ''
+  }
+  reader.readAsText(file, 'utf-8')
+}
+
+function onResetDemo() {
+  if (confirm('¿Restaurar publicaciones e investigadores iniciales desde los archivos JSON?')) {
+    resetDemoData()
+  }
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;AppLayout title="Cuenta"&gt;
+    &lt;div class="heading"&gt;
+      &lt;div&gt;
+        &lt;h1&gt;Configuración de cuenta&lt;/h1&gt;
+        &lt;p&gt;Mantén tu información actualizada y gestiona tus preferencias y respaldos JSON.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;form novalidate @submit.prevent="onSubmit"&gt;
+      &lt;div class="split"&gt;
+        &lt;div&gt;
+          &lt;section class="card"&gt;
+            &lt;h2&gt;Perfil personal&lt;/h2&gt;
+            &lt;div class="formgrid"&gt;
+              &lt;div class="field"&gt;
+                &lt;label for="nombres"&gt;Nombres *&lt;/label&gt;
+                &lt;input
+                  id="nombres"
+                  v-model="form.nombres"
+                  :class="{ 'input-invalid': errors.nombres }"
+                  @input="errors.nombres = ''"
+                /&gt;
+                &lt;p v-if="errors.nombres" class="field-error"&gt;{{ errors.nombres }}&lt;/p&gt;
+              &lt;/div&gt;
+              &lt;div class="field"&gt;
+                &lt;label for="apellidos"&gt;Apellidos *&lt;/label&gt;
+                &lt;input
+                  id="apellidos"
+                  v-model="form.apellidos"
+                  :class="{ 'input-invalid': errors.apellidos }"
+                  @input="errors.apellidos = ''"
+                /&gt;
+                &lt;p v-if="errors.apellidos" class="field-error"&gt;{{ errors.apellidos }}&lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/section&gt;
+
+          &lt;section class="card" style="margin-top: 18px"&gt;
+            &lt;h2&gt;Información académica&lt;/h2&gt;
+            &lt;div class="formgrid"&gt;
+              &lt;div class="field"&gt;
+                &lt;label for="facultad"&gt;Facultad *&lt;/label&gt;
+                &lt;select id="facultad" v-model="form.facultad"&gt;
+                  &lt;option v-for="f in FACULTADES" :key="f" :value="f"&gt;{{ f }}&lt;/option&gt;
+                &lt;/select&gt;
+                &lt;p v-if="errors.facultad" class="field-error"&gt;{{ errors.facultad }}&lt;/p&gt;
+              &lt;/div&gt;
+              &lt;div class="field"&gt;
+                &lt;label for="area"&gt;Área de investigación *&lt;/label&gt;
+                &lt;select id="area" v-model="form.area"&gt;
+                  &lt;option v-for="a in AREAS" :key="a" :value="a"&gt;{{ a }}&lt;/option&gt;
+                &lt;/select&gt;
+                &lt;p v-if="errors.area" class="field-error"&gt;{{ errors.area }}&lt;/p&gt;
+              &lt;/div&gt;
+              &lt;div class="field"&gt;
+                &lt;label for="tituloAcademico"&gt;Título académico&lt;/label&gt;
+                &lt;input
+                  id="tituloAcademico"
+                  v-model="form.tituloAcademico"
+                  placeholder="Ej. Mgtr. en Ingeniería de Software"
+                  :class="{ 'input-invalid': errors.tituloAcademico }"
+                  @input="errors.tituloAcademico = ''"
+                /&gt;
+                &lt;p v-if="errors.tituloAcademico" class="field-error"&gt;
+                  {{ errors.tituloAcademico }}
+                &lt;/p&gt;
+              &lt;/div&gt;
+              &lt;div class="field"&gt;
+                &lt;label for="orcid"&gt;ORCID&lt;/label&gt;
+                &lt;input
+                  id="orcid"
+                  v-model="form.orcid"
+                  placeholder="0000-0000-0000-0000"
+                  :class="{ 'input-invalid': errors.orcid }"
+                  @input="errors.orcid = ''"
+                /&gt;
+                &lt;p v-if="errors.orcid" class="field-error"&gt;{{ errors.orcid }}&lt;/p&gt;
+              &lt;/div&gt;
+              &lt;div class="field full"&gt;
+                &lt;label for="bio"&gt;Sobre mí ({{ cleanText(form.bio).length }}/500)&lt;/label&gt;
+                &lt;textarea
+                  id="bio"
+                  v-model="form.bio"
+                  rows="5"
+                  :class="{ 'input-invalid': errors.bio }"
+                  @input="errors.bio = ''"
+                /&gt;
+                &lt;p v-if="errors.bio" class="field-error"&gt;{{ errors.bio }}&lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/section&gt;
+        &lt;/div&gt;
+
+        &lt;aside&gt;
+          &lt;section class="card"&gt;
+            &lt;h2&gt;Correo y seguridad&lt;/h2&gt;
+            &lt;label for="accountEmail"&gt;Correo institucional&lt;/label&gt;
+            &lt;input id="accountEmail" :value="state.sesion?.correo || ''" disabled /&gt;
+            &lt;p class="hint"&gt;
+              Los cambios de perfil y preferencias se guardan en &lt;code&gt;localStorage&lt;/code&gt;.
+            &lt;/p&gt;
+          &lt;/section&gt;
+
+          &lt;section class="card" style="margin-top: 18px"&gt;
+            &lt;h2&gt;Preferencias&lt;/h2&gt;
+            &lt;label class="check"&gt;
+              &lt;input v-model="prefs.notificaciones" type="checkbox" /&gt;
+              Recibir notificaciones de revisión
+            &lt;/label&gt;
+            &lt;label class="check"&gt;
+              &lt;input v-model="prefs.visible" type="checkbox" /&gt;
+              Perfil visible en el directorio
+            &lt;/label&gt;
+            &lt;label class="check"&gt;
+              &lt;input v-model="prefs.resumen" type="checkbox" /&gt;
+              Resumen semanal por correo
+            &lt;/label&gt;
+          &lt;/section&gt;
+
+          &lt;section class="card" style="margin-top: 18px"&gt;
+            &lt;h2&gt;Respaldo en formato JSON&lt;/h2&gt;
+            &lt;p class="hint"&gt;
+              Exporta o restaura tus publicaciones e investigadores almacenados localmente en JSON.
+            &lt;/p&gt;
+            &lt;div class="btn-group" style="margin-top: 12px"&gt;
+              &lt;button class="btn" type="button" @click="downloadBackupJson"&gt;
+                ↓ Exportar respaldo JSON
+              &lt;/button&gt;
+              &lt;label class="btn" style="margin: 0; cursor: pointer"&gt;
+                ↑ Importar JSON
+                &lt;input
+                  ref="jsonInput"
+                  accept="application/json,.json"
+                  type="file"
+                  style="display: none"
+                  @change="onImportJsonChange"
+                /&gt;
+              &lt;/label&gt;
+              &lt;button class="btn danger" type="button" @click="onResetDemo"&gt;
+                Restaurar datos base
+              &lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/section&gt;
+        &lt;/aside&gt;
+      &lt;/div&gt;
+
+      &lt;div style="display: flex; justify-content: flex-end; margin-top: 20px"&gt;
+        &lt;button class="btn primary" type="submit"&gt;Guardar cambios&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/form&gt;
+  &lt;/AppLayout&gt;
+&lt;/template&gt;</code></pre>
+    </div>
+
+    <div class="code-block">
+      <h4>Archivo: <code>src/assets/main.css</code></h4>
+      <pre><code>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap');
+
+:root {
+    --green: #167453;
+    --pale: #e9f4ef;
+    --bg: #f6f8fa;
+    --ink: #25333b;
+    --muted: #79858c;
+    --border: #e4e9eb
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    font-family: Inter, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px
+}
+
+a {
+    color: var(--green);
+    text-decoration: none
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit
+}
+
+button {
+    cursor: pointer
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: 100vh
+}
+
+.sidebar {
+    background: white;
+    border-right: 1px solid var(--border);
+    padding: 27px 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px
+}
+
+.brand {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--green)
+}
+
+.brand small {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 5px
+}
+
+.side-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    margin: 0 10px 12px
+}
+
+.nav {
+    display: grid;
+    gap: 7px
+}
+
+.nav a {
+    padding: 13px;
+    border-radius: 9px;
+    color: #56656c;
+    display: flex;
+    gap: 11px;
+    align-items: center
+}
+
+.nav a:hover,
+.nav a.active {
+    background: var(--pale);
+    color: var(--green);
+    font-weight: 700
+}
+
+.side-bottom {
+    margin-top: auto;
+    font-size: 12px;
+    color: var(--muted)
+}
+
+.side-bottom .card {
+    padding: 15px
+}
+
+.topbar {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 19px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 12px
+}
+
+.avatar {
+    display: inline-grid;
+    place-items: center;
+    background: var(--pale);
+    color: var(--green);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-weight: 700
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink)
+}
+
+main {
+    padding: 32px;
+    max-width: 1450px;
+    margin: auto
+}
+
+.heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 24px
+}
+
+.heading h1 {
+    font-size: 27px;
+    font-weight: 600;
+    margin: 0 0 9px
+}
+
+.heading p,
+.muted {
+    color: var(--muted)
+}
+
+.heading p {
+    margin: 0
+}
+
+.card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 14px #1b3c2b06
+}
+
+.card h2 {
+    font-size: 16px;
+    margin: 0 0 20px
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px
+}
+
+.two {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 18px;
+    margin-top: 20px
+}
+
+.three {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px
+}
+
+.stat strong {
+    display: block;
+    font-size: 30px;
+    font-weight: 600;
+    margin: 12px 0
+}
+
+.stat small {
+    color: var(--muted)
+}
+
+.btn {
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 11px 17px;
+    background: white;
+    color: var(--ink);
+    display: inline-block
+}
+
+.btn.primary {
+    background: var(--green);
+    color: white;
+    border-color: var(--green)
+}
+
+.btn.danger {
+    color: #b34a4a
+}
+
+.btn:hover {
+    filter: brightness(.96)
+}
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px
+}
+
+.toolbar input {
+    flex: 2;
+    min-width: 200px
+}
+
+.toolbar select {
+    flex: 1;
+    min-width: 130px
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #fff;
+    color: var(--ink)
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #91c9b0
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px
+}
+
+.field {
+    margin-bottom: 18px
+}
+
+.field-error {
+    color: #b34a4a;
+    font-size: 12px;
+    margin: 6px 0 0;
+    line-height: 1.4
+}
+
+.input-invalid {
+    border-color: #c95858 !important;
+    background: #fff9f9
+}
+
+.input-invalid:focus {
+    outline: 2px solid #eab3b3
+}
+
+.btn-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center
+}
+
+.formgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px
+}
+
+.full {
+    grid-column: 1/-1
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6
+}
+
+.tablewrap {
+    overflow-x: auto
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    text-align: left
+}
+
+th {
+    background: #f7f9fa;
+    color: #65727a;
+    font-size: 11px;
+    text-transform: uppercase
+}
+
+th,
+td {
+    padding: 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle
+}
+
+td small {
+    display: block;
+    color: var(--muted);
+    margin-top: 5px
+}
+
+.pill {
+    display: inline-block;
+    border-radius: 30px;
+    padding: 7px 10px;
+    font-size: 11px;
+    background: #e8f5ef;
+    color: #167453;
+    white-space: nowrap
+}
+
+.pill.revision {
+    background: #fff4e4;
+    color: #94631d
+}
+
+.pill.observada {
+    background: #fceced;
+    color: #a34444
+}
+
+.actions {
+    display: flex;
+    gap: 7px
+}
+
+.actions button {
+    border: 0;
+    background: transparent;
+    color: var(--green);
+    padding: 6px
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px
+}
+
+.tabs button {
+    border: 0;
+    background: transparent;
+    padding: 12px;
+    color: var(--muted)
+}
+
+.tabs button.active {
+    color: var(--green);
+    border-bottom: 2px solid var(--green);
+    font-weight: 700
+}
+
+.rowitem {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 15px
+}
+
+.rowitem:last-child {
+    border: 0
+}
+
+.bar-chart {
+    height: 240px;
+    display: flex;
+    align-items: end;
+    gap: 18px;
+    padding: 15px 4px 0;
+    border-bottom: 1px solid var(--border)
+}
+
+.bar-unit {
+    flex: 1;
+    text-align: center;
+    min-width: 0
+}
+
+.bar {
+    background: #a5c8b8;
+    border-radius: 5px 5px 0 0;
+    margin: auto;
+    width: 75%;
+    max-width: 65px
+}
+
+.bar-unit:last-child .bar {
+    background: var(--green)
+}
+
+.bar-unit small {
+    display: block;
+    margin: 8px 0;
+    color: var(--muted)
+}
+
+.bar-unit b {
+    font-size: 11px;
+    color: var(--green)
+}
+
+.empty {
+    padding: 25px;
+    text-align: center;
+    color: var(--muted)
+}
+
+.notice {
+    background: var(--pale);
+    padding: 14px;
+    border-radius: 8px;
+    color: var(--green);
+    margin: 15px 0
+}
+
+.auth {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 46% 54%;
+    background: white
+}
+
+.auth-left {
+    background: #f5f7f8;
+    padding: 8vw 6vw
+}
+
+.auth-left h1 {
+    font-size: 35px;
+    line-height: 1.25;
+    margin-top: 65px
+}
+
+.auth-right {
+    display: grid;
+    place-items: center;
+    padding: 45px 25px
+}
+
+.auth-box {
+    width: min(100%, 480px)
+}
+
+.auth-box h1 {
+    font-size: 27px;
+    font-weight: 600
+}
+
+.auth-box .btn {
+    width: 100%;
+    text-align: center
+}
+
+.auth-links {
+    text-align: center;
+    display: grid;
+    gap: 17px;
+    margin-top: 20px
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 400
+}
+
+.check input {
+    width: auto
+}
+
+.toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #203d31;
+    color: white;
+    padding: 14px 20px;
+    border-radius: 9px;
+    box-shadow: 0 8px 30px #0002;
+    z-index: 10
+}
+
+.split {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 18px
+}
+
+.progress {
+    background: #e9eeeb;
+    height: 9px;
+    border-radius: 9px;
+    overflow: hidden
+}
+
+.progress&gt;div {
+    height: 100%;
+    background: var(--green)
+}
+
+.mobile-toggle {
+    display: none
+}
+
+@media(max-width:1050px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr)
+    }
+
+    .two,
+    .split {
+        grid-template-columns: 1fr
+    }
+
+    .layout {
+        grid-template-columns: 195px 1fr
+    }
+
+    main {
+        padding: 22px
+    }
+}
+
+@media(max-width:700px) {
+    .layout {
+        display: block
+    }
+
+    .sidebar {
+        display: none
+    }
+
+    .sidebar.open {
+        display: flex;
+        position: absolute;
+        z-index: 5;
+        box-shadow: 0 8px 25px #0002;
+        width: 240px
+    }
+
+    .mobile-toggle {
+        display: inline-block
+    }
+
+    .topbar {
+        padding: 14px
+    }
+
+    .topbar&gt;span {
+        display: none
+    }
+
+    .grid,
+    .three,
+    .formgrid {
+        grid-template-columns: 1fr
+    }
+
+    .auth {
+        grid-template-columns: 1fr
+    }
+
+    .auth-left {
+        padding: 25px
+    }
+
+    .auth-left h1 {
+        font-size: 22px;
+        margin: 15px 0
+    }
+
+    .auth-right {
+        padding: 25px
+    }
+
+    .heading {
+        align-items: start;
+        flex-direction: column
+    }
+
+    .card {
+        padding: 16px
+    }
+
+    main {
+        padding: 17px
+    }
+
+    th,
+    td {
+        padding: 11px
+    }
+}</code></pre>
+    </div>
+
+    <h2>7. Manual de usuario del sistema web</h2>
+    <ol>
+      <li><strong>Ejecución local:</strong> En la carpeta <code>Publicaciones_Uleam</code>, ejecuta <code>npm install</code> (si aún no se han instalado dependencias) y luego <code>npm run dev</code>; abre en el navegador la dirección local indicada por Vite (<code>http://localhost:5173</code>).</li>
+      <li><strong>Inicio de sesión y registro:</strong> En la pantalla principal (<code>/</code>), ingresa con tu correo institucional ULEAM o utiliza los botones de acceso rápido (<em>Administrador demo</em> o <em>Docente demo</em>). Para registrar un usuario nuevo, pulsa <em>Crear cuenta</em>, llena el formulario validado (incluyendo cédula ecuatoriana de 10 dígitos) y guarda.</li>
+      <li><strong>Panel Inicio:</strong> Visualiza los indicadores clave, envíos recientes y gráfico anual dinámico de publicaciones.</li>
+      <li><strong>Nueva publicación y corrección:</strong> Accede a <em>Nueva publicación</em>, llena los campos obligatorios, selecciona opcionalmente un PDF (≤ 20 MB, validado localmente guardando su nombre) y guarda. Si el administrador marca el artículo como <em>Observada</em>, corrígelo desde <em>Mis publicaciones</em> para reenviarlo automáticamente a <em>En revisión</em>.</li>
+      <li><strong>Catálogo, Detalle y Revisión:</strong> Filtra publicaciones en <em>Publicaciones</em>, entra al detalle (<code>/detalle/:id</code>) para copiar la cita APA o exportar la ficha JSON. Como Administrador, utiliza el panel lateral de revisión para aprobar u observar con justificación.</li>
+      <li><strong>Explorar e Investigadores:</strong> Consulta artículos aprobados en <em>Explorar</em> y administra el directorio en <em>Investigadores</em> (el Administrador puede crear, editar y activar/inactivar investigadores).</li>
+      <li><strong>Reportes:</strong> Como Administrador, filtra por rango de años y área, consulta las gráficas y exporta en formato CSV o JSON.</li>
+      <li><strong>Cuenta y respaldo JSON:</strong> Actualiza tu perfil académico (ORCID, título, biografía), gestiona tu visibilidad en el directorio y exporta o importa respaldos completos en formato JSON.</li>
+    </ol>
+
+    <h2>8. Conclusión del proyecto</h2>
+    <p>
+      El sistema web desarrollado para la gestión de publicaciones científicas de la ULEAM cumple con los requerimientos
+      de una aplicación moderna del lado del cliente basada en Vue.js 3, Vite, Vue Router y JSON. La sincronización
+      integral en <code>localStorage</code> y las validaciones completas en JavaScript en cada formulario consolidan una
+      herramienta funcional, escalable y alineada con las necesidades académicas de la comunidad universitaria de Manta, Ecuador.
+    </p>
+
+    <h2>9. Bibliografía</h2>
+    <ul>
+      <li>Crockford, D., &amp; ECMA International. (2017). <em>Standard ECMA-404: The JSON Data Interchange Syntax</em> (2.ª ed.). https://ecma-international.org/publications-and-standards/standards/ecma-404/</li>
+      <li>Mozilla Developer Network (MDN). (2025). <em>Window: localStorage property</em>. https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage</li>
+      <li>Mozilla Developer Network (MDN). (2025). <em>Client-side form validation</em>. https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation</li>
+      <li>Universidad Laica Eloy Alfaro de Manabí (ULEAM). (2025). <em>Portal institucional</em>. https://www.uleam.edu.ec/</li>
+      <li>Vite Contributors. (2025). <em>Vite Getting Started</em>. https://vite.dev/guide/</li>
+      <li>Vue.js Core Team. (2025). <em>Vue.js 3 Official Documentation</em>. https://vuejs.org/guide/introduction.html</li>
+      <li>Vue Router Core Team. (2025). <em>Vue Router Official Documentation</em>. https://router.vuejs.org/guide/</li>
+    </ul>
+  </div>
+</body>
+</html>

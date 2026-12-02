@@ -32,11 +32,10 @@ Abrir la URL que muestre Vite (normalmente `http://localhost:5173`).
 - **Reportes** con filtros persistentes por periodo/área y exportación a **CSV** y **JSON**.
 - **Detalle bibliográfico** con copia de cita **APA** y exportación individual en **JSON**.
 - **Respaldo JSON** (exportar, importar y restaurar datos semilla) en `Cuenta`.
-- **Configuración lista para hosting gratuito** (`vercel.json`, `netlify.toml`, `public/_redirects`).
 
 ## Documentación completa
 
-Consulta el documento técnico y funcional completo del proyecto en [`DOCUMENTACION.md`](./DOCUMENTACION.md).
+Consulta el documento del trabajo autónomo en [`DOCUMENTACION.md`](./DOCUMENTACION.md).
 
 ## Scripts
 
@@ -50,8 +49,6 @@ Consulta el documento técnico y funcional completo del proyecto en [`DOCUMENTAC
 ## Estructura
 
 ```text
-public/
-  _redirects        # Regla SPA para Netlify
 src/
   components/       # Badge, gráficos, panel de revisión, toast
   data/             # Datasets en JSON (catalogos, publicaciones, investigadores) + seed.js
